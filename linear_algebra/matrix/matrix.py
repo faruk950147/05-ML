@@ -56,7 +56,18 @@ B = [[1, 2], [3, 5]]
 print(matrix_addition(A, B))
 
 """
+def scalar_multiplication(A=None, scalar=None):
+    if A is None or scalar is None:
+        return None
 
+    for i in range(len(A)):
+        for j in range(len(A[i])):
+            A[i][j] *= scalar
 
+    return A
+
+A = [[1, 2], [3, 4]]
+scalar = 2
+print(scalar_multiplication(A, scalar))
 
 
