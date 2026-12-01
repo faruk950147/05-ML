@@ -722,6 +722,84 @@ Types of Matrix:
 
 36. Inverse of Matrix
      The inverse of a matrix A is a matrix A⁻¹ such that A * A⁻¹ = I, where I is the identity matrix.
+
+     # Matrix Inverse: A × A⁻¹ = I
+
+     ### Given Matrix:
+
+     A = [
+          1   2
+          3   4
+     ]
+
+     ### Step 1: Find Determinant
+
+     det(A) = (1 × 4) − (2 × 3)
+
+          = 4 − 6
+
+          = -2
+
+     Since det(A) ≠ 0, the inverse exists.
+
+     ### Step 2: Find Inverse Matrix
+
+     Formula:
+
+     A⁻¹ = 1/det(A) × [
+                    d   -b
+                    -c    a
+                    ]
+
+     For,
+
+     A = [ 1   2 ]
+     [ 3   4 ]
+
+     A⁻¹ = 1/(-2) × [
+                    4   -2
+                    -3    1
+                    ]
+
+     A⁻¹ = [
+          -2     1
+          3/2  -1/2
+          ]
+
+     ### Step 3: Multiply A × A⁻¹
+
+     A × A⁻¹ =
+
+     [ 1   2 ] × [ -2     1   ]
+     [ 3   4 ]   [  3/2  -1/2 ]
+
+     = [
+     (1 × -2) + (2 × 3/2)     (1 × 1) + (2 × -1/2)
+     (3 × -2) + (4 × 3/2)     (3 × 1) + (4 × -1/2)
+     ]
+
+     = [
+          -2 + 3       1 - 1
+          -6 + 6       3 - 2
+     ]
+
+     = [
+          1   0
+          0   1
+     ]
+
+     ### Final Answer:
+
+     A × A⁻¹ = I
+
+     I = [
+          1   0
+          0   1
+     ]
+
+     Therefore, A × A⁻¹ = Identity Matrix.
+
+
      A⁻¹ = (1/det(A)) * adj(A)
      A⁻¹ = (1/(ad-bc)) * [d, -b
                          -c, a]
