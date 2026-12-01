@@ -1036,7 +1036,6 @@ prediction = model.predict(X_test)
 ---
 
 # Intermediate Level
-
 # 21. Vector Form
 
 Multiple Linear Regression can be represented as:
@@ -1064,8 +1063,6 @@ Y =
 ```
 
 Feature matrix including an intercept column:
-column 0 is house area
-column 1 is Intercept
 
 ```text
 X =
@@ -1082,13 +1079,11 @@ Coefficient vector:
  0]
 ```
 
-Then:
+Calculation:
 
 ```text
 1000(0.2) + 1(0) = 200
-
 1500(0.2) + 1(0) = 300
-
 2000(0.2) + 1(0) = 400
 ```
 
@@ -1098,61 +1093,162 @@ Therefore:
 Y = Xβ
 ```
 
+Since predicted values equal actual values:
+
+```text
+ε = 0
+```
+
 ---
 
 # 22. Normal Equation
 
-Normal Equation directly calculates the coefficients for Ordinary Least Squares.
+Normal Equation directly calculates the coefficients for Ordinary Least Squares (OLS).
 
 Formula:
 
 ```text
-β = (XᵀX)⁻¹Xᵀy
+β = (XᵀX)⁻¹XᵀY
 ```
 
-Here X normally includes a column for the intercept.
-
-Example:
+Given:
 
 ```text
-X =
-[1 1
- 1 2
- 1 3]
+X = [1 1
+     1 2
+     1 3]
+
+Y = [2
+     4
+     5]
+```
+
+Step 1: Transpose X
+
+```text
+Xᵀ = [1 1 1
+      1 2 3]
+```
+
+Step 2: Calculate XᵀX
+
+```text
+XᵀX = [3  6
+       6 14]
+```
+
+Step 3: Calculate (XᵀX)⁻¹
+
+```text
+det(XᵀX) = (3 × 14) - (6 × 6)
+
+         = 42 - 36
+
+         = 6
 ```
 
 ```text
-y =
-[2
- 4
- 6]
+(XᵀX)⁻¹ = 1/6 × [14  -6
+                  -6   3]
 ```
 
-Result:
+```text
+(XᵀX)⁻¹ = [7/3  -1
+           -1    1/2]
+```
+
+Step 4: Calculate XᵀY
 
 ```text
-β =
-[0
- 2]
+XᵀY = [1 1 1     [2
+       1 2 3]  ×   4
+                    5]
+```
+
+```text
+XᵀY = [11
+       25]
+```
+
+Step 5: Calculate β
+
+```text
+β = (XᵀX)⁻¹XᵀY
+```
+
+```text
+β = [7/3  -1     [11
+     -1    1/2] × 25]
+```
+
+```text
+β = [(7/3 × 11) - 25
+     (-1 × 11) + (1/2 × 25)]
+```
+
+```text
+β = [2/3
+     3/2]
+```
+
+Final Answer:
+
+```text
+β = [2/3
+     3/2]
 ```
 
 Therefore:
 
 ```text
-y = 0 + 2x
-
-y = 2x
+y = 2/3 + (3/2)x
 ```
 
-Advantages:
+---
 
-• No learning rate
-• No iterative updates
+# 23. Intercept Column
 
-Disadvantages:
+In Linear Regression, X normally includes a column of ones for the intercept.
 
-• Computational cost can become high with many features
-• Direct matrix inversion is not numerically ideal; practical implementations often use more stable linear algebra methods
+Example:
+
+```text
+X =
+[1 1000
+ 1 1500
+ 1 2000]
+```
+
+Where:
+
+```text
+Column 0 = Intercept
+Column 1 = House Area
+```
+
+The coefficient vector follows the same order:
+
+```text
+β =
+[Intercept
+ Slope]
+```
+
+Note: The intercept column can also be placed last, provided the coefficient order matches.
+
+---
+
+# 24. Advantages of Normal Equation
+
+1. No learning rate required.
+2. No iterative updates required.
+3. Directly calculates model coefficients.
+
+# 25. Disadvantages of Normal Equation
+
+1. Computational cost increases with many features.
+2. Matrix inversion can be expensive.
+3. Singular matrices do not have a direct inverse.
 
 Important:
 
@@ -1160,9 +1256,12 @@ Important:
 (XᵀX)⁻¹
 ```
 
-requires the matrix to be invertible. If it is singular, a pseudoinverse or another numerical method can be used.
+Requires XᵀX to be invertible.
 
----
+If it is singular, a pseudoinverse or another suitable numerical method can be used.
+
+In practical Machine Learning, QR decomposition or SVD is often preferred over explicitly calculating the inverse.
+
 
 # 23. Gradient Descent
 
