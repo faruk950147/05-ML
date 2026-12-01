@@ -765,8 +765,20 @@ Types of Matrix:
      A⁻¹ = (1/det(A)) * adj(A)
      A⁻¹ = (1/(-2)) * [4, -2
                       -3, 1]
-     A⁻¹ = [-2, 1
-           1.5, -0.5]
+     A⁻¹ = [ 4/(-2)    -2/(-2) 
+          -3/(-2)    1/(-2) ]
+
+     Here:
+
+     1.  4 ÷ (-2)  = -2
+     2. -2 ÷ (-2)  =  1
+     3. -3 ÷ (-2)  =  1.5
+     4.  1 ÷ (-2)  = -0.5
+
+     So,
+
+     A⁻¹ = [ -2    1
+              1.5 -0.5 ]     
 
 40. Elementary Method
      A Elementary method is a method for finding the inverse of a matrix.
