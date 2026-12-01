@@ -1,4 +1,4 @@
-{\rtf1}# Natural Language Processing (NLP)
+# Natural Language Processing (NLP)
 ## Complete Learning Roadmap: Beginner to Advanced
 
 **Language:** Bangla + English Technical Terms  

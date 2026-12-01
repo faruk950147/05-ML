@@ -1,9 +1,7 @@
-Complete Vector Roadmap (Beginner → Advanced)
-=============================================
+# Complete Vector Roadmap (Beginner → Advanced)
 
-Module 1: Introduction
-======================
-1. What is a Vector?
+## Module 1: Introduction
+### 1. What is a Vector?
 
    Mathematical Definition
 
@@ -15,15 +13,14 @@ Module 1: Introduction
 
    Physical Examples
 
-   - Displacement (সরণ) 
+   - Displacement (সরণ)
    - Velocity (বেগ)
    - Acceleration (ত্বরণ)
    - Force (বল)
    - Momentum (সংবেদনশীলতা)
 
-    --------------------------------------------------
 
-2. What is a Scalar?
+### 2. What is a Scalar?
 
    Mathematical Definition
 
@@ -43,9 +40,8 @@ Module 1: Introduction
    - Speed (গতি)
    - Volume
 
-    --------------------------------------------------
 
-3. Scalar vs Vector
+### 3. Scalar vs Vector
 
     | Scalar | Vector |
     |--------|--------|
@@ -55,9 +51,8 @@ Module 1: Introduction
     | Can be added algebraically | Follows vector addition rules |
     | Examples: Mass, Time, Temperature | Examples: Force, Velocity, Displacement |
 
-    --------------------------------------------------
 
-4. Magnitude
+### 4. Magnitude
 
     Definition
 
@@ -68,7 +63,7 @@ Module 1: Introduction
     For vector A
 
     |A| or ||A||
-    
+
     Example
 
     A = (3, 4)
@@ -77,9 +72,8 @@ Module 1: Introduction
         = √25
         = 5
 
-    --------------------------------------------------
 
-5. Direction
+### 5. Direction
 
     Definition
 
@@ -105,9 +99,8 @@ Module 1: Introduction
     - 180°
     - 270°
 
-    --------------------------------------------------
 
-6. Components
+### 6. Components
 
     Definition
 
@@ -129,9 +122,8 @@ Module 1: Introduction
 
     y-component = -5
 
-    --------------------------------------------------
 
-7. Coordinate System
+### 7. Coordinate System
 
     Definition
 
@@ -157,7 +149,6 @@ Module 1: Introduction
 
     (2, -1, 5)
 
-    --------------------------------
 
     B. Polar Coordinate System
 
@@ -170,7 +161,6 @@ Module 1: Introduction
 
     (r, θ) = (5, 30°)
 
-    --------------------------------
 
     C. Cylindrical Coordinate System
 
@@ -183,7 +173,6 @@ Module 1: Introduction
     - Engineering
     - Physics
 
-    --------------------------------
 
     D. Spherical Coordinate System
 
@@ -197,16 +186,14 @@ Module 1: Introduction
     - Astronomy
     - Electromagnetics
 
-    --------------------------------------------------
 
-8. Vector Notation
+### 8. Vector Notation
 
     Vectors can be represented in several ways.
 
     Arrow Notation
      𝐴⃗
 
-    --------------------------------
 
     Bold Notation
 
@@ -214,7 +201,6 @@ Module 1: Introduction
 
     (Bold font)
 
-    --------------------------------
 
     Component Form
 
@@ -226,7 +212,6 @@ Module 1: Introduction
 
     (2, -1, 5)
 
-    --------------------------------
 
     Column Matrix Form
 
@@ -241,7 +226,6 @@ Module 1: Introduction
     [-1 ]
     [ 5 ]
 
-    --------------------------------
 
     Unit Vector Form
 
@@ -253,9 +237,8 @@ Module 1: Introduction
 
     2i - j + 5k
 
-    --------------------------------------------------
 
-9. Ordered Pair & Ordered Triple
+### 9. Ordered Pair & Ordered Triple
 
     Ordered Pair (2D)
 
@@ -271,7 +254,6 @@ Module 1: Introduction
 
     (-2, 4)
 
-    --------------------------------
 
     Ordered Triple (3D)
 
@@ -287,13 +269,10 @@ Module 1: Introduction
 
     (5, 0, -3)
 
-    --------------------------------------------------
 
 
-=========================
-Module 2: Types of Vectors
-=========================
-1. Zero Vector (Null Vector)
+## Module 2: Types of Vectors
+### 1. Zero Vector (Null Vector)
 
     Definition
 
@@ -363,9 +342,8 @@ Module 2: Types of Vectors
     3. It has no unique direction.
     4. It is the additive identity in vector algebra.
 
-    --------------------------------------------------
 
-2. Unit Vector
+### 2. Unit Vector
 
     Definition
 
@@ -506,9 +484,8 @@ Module 2: Types of Vectors
     Key Point
 
     A unit vector always has a magnitude of 1 and points in the same direction as the original vector.
-    --------------------------------------------------
 
-3. Position Vector
+### 3. Position Vector
 
     Definition
 
@@ -578,9 +555,8 @@ Module 2: Types of Vectors
     3. The components of the position vector are the same as the coordinates of the point.
     4. The direction is from the origin to the point.
 
-    --------------------------------------------------
 
-4. Equal Vectors
+### 4. Equal Vectors
 
     Definition
 
@@ -616,9 +592,8 @@ Module 2: Types of Vectors
     • Same direction
     • Position does not matter
 
-    --------------------------------------------------
 
-5. Negative Vector
+### 5. Negative Vector
 
     Definition
 
@@ -656,9 +631,8 @@ Module 2: Types of Vectors
     • Opposite direction
     • 𝐴 ⃗ + (−𝐴 ⃗) = 0⃗
 
-    --------------------------------------------------
 
-6. Parallel Vectors
+### 6. Parallel Vectors
 
     Definition
 
@@ -693,9 +667,8 @@ Module 2: Types of Vectors
     • Scalar multiples of each other
     • May have different magnitudes
 
-    --------------------------------------------------
 
-7. Collinear Vectors
+### 7. Collinear Vectors
 
     Definition
 
@@ -716,9 +689,8 @@ Module 2: Types of Vectors
     • Lie on the same line or parallel lines
     • Directions may be the same or opposite
 
-    --------------------------------------------------
 
-8. Coinitial Vectors
+### 8. Coinitial Vectors
 
     Definition
 
@@ -727,7 +699,7 @@ Module 2: Types of Vectors
     Example
 
      𝑂𝐴 ⃗ and 𝑂𝐵 ⃗ both start from the origin O.
-     
+
      Example:
      𝑂𝐴 ⃗ = (1, 0)
      𝑂𝐵 ⃗ = (0, 1)
@@ -739,9 +711,8 @@ Module 2: Types of Vectors
     • End points may be different
     • Directions may be different
 
-    --------------------------------------------------
 
-9. Coplanar Vectors
+### 9. Coplanar Vectors
 
     Definition
 
@@ -762,9 +733,8 @@ Module 2: Types of Vectors
     • All vectors lie in one plane
     • Any two 2D vectors are always coplanar
 
-    --------------------------------------------------
 
-10. Like & Unlike Vectors
+### 10. Like & Unlike Vectors
 
     Like Vectors
 
@@ -795,9 +765,8 @@ Module 2: Types of Vectors
     • Like vectors → Same direction
     • Unlike vectors → Opposite direction
 
-    --------------------------------------------------
 
-11. Free Vector
+### 11. Free Vector
 
     Definition
 
@@ -814,9 +783,8 @@ Module 2: Types of Vectors
     • Position is not fixed
     • Only magnitude and direction matter
 
-    --------------------------------------------------
 
-12. Bound (Fixed) Vector
+### 12. Bound (Fixed) Vector
 
     Definition
 
@@ -833,9 +801,8 @@ Module 2: Types of Vectors
     • Starting point is fixed
     • Position is important
 
-    --------------------------------------------------
 
-13. Sliding Vector
+### 13. Sliding Vector
 
     Definition
 
@@ -850,9 +817,8 @@ Module 2: Types of Vectors
     • Can slide along the same line
     • Magnitude and direction remain unchanged
 
-    --------------------------------------------------
 
-14. Polar Vector
+### 14. Polar Vector
 
     Definition
 
@@ -873,9 +839,8 @@ Module 2: Types of Vectors
     • Represents linear motion
     • Follows normal vector addition rules
 
-    --------------------------------------------------
 
-15. Axial (Pseudo) Vector
+### 15. Axial (Pseudo) Vector
 
     Definition
 
@@ -898,10 +863,8 @@ Module 2: Types of Vectors
     • Also called a pseudo vector
 
 
-=========================
-Module 3: Vector Representation
-=========================
-1. Cartesian Form
+## Module 3: Vector Representation
+### 1. Cartesian Form
 
     Definition
 
@@ -932,9 +895,8 @@ Module 3: Vector Representation
     - Computer Graphics
     - Engineering
 
-    --------------------------------------------------
 
-2. Component Form
+### 2. Component Form
 
     Definition
 
@@ -974,9 +936,8 @@ Module 3: Vector Representation
 
     z-component = 5
 
-    --------------------------------------------------
 
-3. Column Vector
+### 3. Column Vector
 
     Definition
 
@@ -1010,9 +971,8 @@ Module 3: Vector Representation
     - Linear Algebra
     - Computer Science
 
-    --------------------------------------------------
 
-4. Row Vector
+### 4. Row Vector
 
     Definition
 
@@ -1040,9 +1000,8 @@ Module 3: Vector Representation
     - Statistics
     - Data Science
 
-    --------------------------------------------------
 
-5. Unit Vector Form
+### 5. Unit Vector Form
 
     Definition
 
@@ -1076,9 +1035,8 @@ Module 3: Vector Representation
 
     2i - j + 5k
 
-    --------------------------------------------------
 
-6. Polar Coordinates
+### 6. Polar Coordinates
 
     Definition
 
@@ -1130,9 +1088,8 @@ Module 3: Vector Representation
     - Robotics
     - Physics
 
-    --------------------------------------------------
 
-7. Cylindrical Coordinates
+### 7. Cylindrical Coordinates
 
     Definition
 
@@ -1176,9 +1133,8 @@ Module 3: Vector Representation
     - Fluid Mechanics
     - Electromagnetics
 
-    --------------------------------------------------
 
-8. Spherical Coordinates
+### 8. Spherical Coordinates
 
     Definition
 
@@ -1223,13 +1179,10 @@ Module 3: Vector Representation
     - 3D Graphics
     - Electromagnetic Theory
 
-    --------------------------------------------------
-    
 
-===========================
-Module 4: Magnitude & Direction
-===========================
-1. Magnitude Formula (2D)
+
+## Module 4: Magnitude & Direction
+### 1. Magnitude Formula (2D)
 
     Definition
 
@@ -1257,9 +1210,8 @@ Module 4: Magnitude & Direction
     - Physics
     - Engineering
 
-    --------------------------------------------------
 
-2. Magnitude Formula (3D)
+### 2. Magnitude Formula (3D)
 
     Definition
 
@@ -1287,9 +1239,8 @@ Module 4: Magnitude & Direction
     - Engineering
     - Physics
 
-    --------------------------------------------------
 
-3. Magnitude Formula (nD)
+### 3. Magnitude Formula (nD)
 
     Definition
 
@@ -1318,9 +1269,8 @@ Module 4: Magnitude & Direction
     - Linear Algebra
     - Artificial Intelligence
 
-    --------------------------------------------------
 
-4. Direction Cosines
+### 4. Direction Cosines
 
     Definition
 
@@ -1367,9 +1317,8 @@ Module 4: Magnitude & Direction
     - Engineering
     - Computer Graphics
 
-    --------------------------------------------------
 
-5. Direction Ratios
+### 5. Direction Ratios
 
     Definition
 
@@ -1415,9 +1364,8 @@ Module 4: Magnitude & Direction
     - Analytic Geometry
     - Engineering
 
-    --------------------------------------------------
 
-6. Unit Direction Vector
+### 6. Unit Direction Vector
 
     Definition
 
@@ -1478,13 +1426,10 @@ Module 4: Magnitude & Direction
     - Robotics
     - Computer Graphics
 
-    --------------------------------------------------
 
 
-===========================
-Module 5: Vector Algebra
-===========================
-1. Vector Addition
+## Module 5: Vector Algebra
+### 1. Vector Addition
 
     Definition
 
@@ -1539,9 +1484,8 @@ Module 5: Vector Algebra
     - Displacement
     - Engineering
 
-    --------------------------------------------------
 
-2. Vector Subtraction
+### 2. Vector Subtraction
 
     Definition
 
@@ -1596,9 +1540,8 @@ Module 5: Vector Algebra
     - Physics
     - Navigation
 
-    --------------------------------------------------
 
-3. Scalar Multiplication
+### 3. Scalar Multiplication
 
     Definition
 
@@ -1647,9 +1590,8 @@ Module 5: Vector Algebra
     - Physics
     - Engineering
 
-    --------------------------------------------------
 
-4. Linear Combination
+### 4. Linear Combination
 
     Definition
 
@@ -1692,9 +1634,8 @@ Module 5: Vector Algebra
     - Data Science
     - Engineering
 
-    --------------------------------------------------
 
-5. Properties of Vector Addition
+### 5. Properties of Vector Addition
 
     Definition
 
@@ -1714,7 +1655,6 @@ Module 5: Vector Algebra
 
     (A + B) + C
 
-    =
 
     A + (B + C)
 
@@ -1736,9 +1676,8 @@ Module 5: Vector Algebra
     - Mathematical Proofs
     - Engineering
 
-    --------------------------------------------------
 
-6. Properties of Scalar Multiplication
+### 6. Properties of Scalar Multiplication
 
     Definition
 
@@ -1748,7 +1687,6 @@ Module 5: Vector Algebra
 
     k(A + B)
 
-    =
 
     kA + kB
 
@@ -1756,7 +1694,6 @@ Module 5: Vector Algebra
 
     (k + m)A
 
-    =
 
     kA + mA
 
@@ -1764,7 +1701,6 @@ Module 5: Vector Algebra
 
     k(mA)
 
-    =
 
     (km)A
 
@@ -1783,12 +1719,9 @@ Module 5: Vector Algebra
     - Computer Graphics
     - Physics
 
-    --------------------------------------------------
 
-===========================
-Module 6: Dot Product
-===========================
-1. Definition
+## Module 6: Dot Product
+### 1. Definition
 
     The dot product (also called the scalar product) is an operation between two vectors that produces a scalar (real number).
 
@@ -1800,9 +1733,8 @@ Module 6: Dot Product
 
     A • B
 
-    --------------------------------------------------
 
-2. Formula
+### 2. Formula
 
     Component Form (2D)
 
@@ -1854,9 +1786,8 @@ Module 6: Dot Product
 
     = 26
 
-    --------------------------------------------------
 
-3. Properties
+### 3. Properties
 
     A. Commutative Property
 
@@ -1866,7 +1797,6 @@ Module 6: Dot Product
 
     A · (B + C)
 
-    =
 
     A · B + A · C
 
@@ -1874,7 +1804,6 @@ Module 6: Dot Product
 
     (kA) · B
 
-    =
 
     k(A · B)
 
@@ -1886,9 +1815,8 @@ Module 6: Dot Product
 
     A · A = |A|²
 
-    --------------------------------------------------
 
-4. Geometric Interpretation
+### 4. Geometric Interpretation
 
     The dot product measures how much one vector points in the direction of another vector.
 
@@ -1912,9 +1840,8 @@ Module 6: Dot Product
 
     Vectors point in opposite directions.
 
-    --------------------------------------------------
 
-5. Angle Between Two Vectors
+### 5. Angle Between Two Vectors
 
     Formula
 
@@ -1940,9 +1867,8 @@ Module 6: Dot Product
 
     θ ≈ 36.87°
 
-    --------------------------------------------------
 
-6. Projection
+### 6. Projection
 
     Definition
 
@@ -1952,7 +1878,6 @@ Module 6: Dot Product
 
     compB(A)
 
-    =
 
     (A · B) / |B|
 
@@ -1960,7 +1885,6 @@ Module 6: Dot Product
 
     projB(A)
 
-    =
 
     [(A · B) / |B|²] B
 
@@ -1980,9 +1904,8 @@ Module 6: Dot Product
 
     = 3
 
-    --------------------------------------------------
 
-7. Work Done
+### 7. Work Done
 
     Definition
 
@@ -2022,9 +1945,8 @@ Module 6: Dot Product
 
     = 50 J
 
-    --------------------------------------------------
 
-8. Orthogonality
+### 8. Orthogonality
 
     Definition
 
@@ -2059,12 +1981,9 @@ Module 6: Dot Product
     - Engineering
     - Physics
 
-    --------------------------------------------------
 
-===========================
-Module 7: Cross Product
-===========================
-1. Definition
+## Module 7: Cross Product
+### 1. Definition
 
     The cross product (also called the vector product) is an operation between two vectors that produces another vector.
 
@@ -2074,9 +1993,8 @@ Module 7: Cross Product
 
     Applicable only to three-dimensional vectors.
 
-    --------------------------------------------------
 
-2. Formula
+### 2. Formula
 
     Component Form
 
@@ -2116,9 +2034,8 @@ Module 7: Cross Product
 
     = (-3, 6, -3)
 
-    --------------------------------------------------
 
-3. Right-Hand Rule
+### 3. Right-Hand Rule
 
     Definition
 
@@ -2135,9 +2052,8 @@ Module 7: Cross Product
     - Determines the direction of the resulting vector.
     - Used in Physics and Engineering.
 
-    --------------------------------------------------
 
-4. Properties
+### 4. Properties
 
     A. Anti-Commutative Property
 
@@ -2147,7 +2063,6 @@ Module 7: Cross Product
 
     A × (B + C)
 
-    =
 
     A × B + A × C
 
@@ -2155,7 +2070,6 @@ Module 7: Cross Product
 
     (kA) × B
 
-    =
 
     k(A × B)
 
@@ -2171,9 +2085,8 @@ Module 7: Cross Product
 
     |A × B| = |A||B| sinθ
 
-    --------------------------------------------------
 
-5. Area of Parallelogram
+### 5. Area of Parallelogram
 
     Definition
 
@@ -2193,9 +2106,8 @@ Module 7: Cross Product
 
     Area of Parallelogram = 24 square units
 
-    --------------------------------------------------
 
-6. Area of Triangle
+### 6. Area of Triangle
 
     Definition
 
@@ -2217,9 +2129,8 @@ Module 7: Cross Product
 
     = 12 square units
 
-    --------------------------------------------------
 
-7. Normal Vector
+### 7. Normal Vector
 
     Definition
 
@@ -2243,9 +2154,8 @@ Module 7: Cross Product
 
     N = (0, 0, 1)
 
-    --------------------------------------------------
 
-8. Torque
+### 8. Torque
 
     Definition
 
@@ -2277,9 +2187,8 @@ Module 7: Cross Product
     - Mechanical Engineering
     - Robotics
 
-    --------------------------------------------------
 
-9. Angular Momentum
+### 9. Angular Momentum
 
     Definition
 
@@ -2312,13 +2221,10 @@ Module 7: Cross Product
     - Quantum Mechanics
     - Mechanical Engineering
 
-    --------------------------------------------------
 
 
-===========================
-Module 8: Triple Products
-===========================
-1. Scalar Triple Product
+## Module 8: Triple Products
+### 1. Scalar Triple Product
 
     Definition
 
@@ -2332,7 +2238,6 @@ Module 8: Triple Products
 
     A · (B × C)
 
-    =
 
     | x₁  y₁  z₁ |
     | x₂  y₂  z₂ |
@@ -2345,11 +2250,9 @@ Module 8: Triple Products
 
     A · (B × C)
 
-    =
 
     B · (C × A)
 
-    =
 
     C · (A × B)
 
@@ -2357,7 +2260,6 @@ Module 8: Triple Products
 
     A · (B × C)
 
-    =
 
     −A · (C × B)
 
@@ -2380,9 +2282,8 @@ Module 8: Triple Products
     - Computer Graphics
     - Physics
 
-    --------------------------------------------------
 
-2. Vector Triple Product
+### 2. Vector Triple Product
 
     Definition
 
@@ -2396,7 +2297,6 @@ Module 8: Triple Products
 
     A × (B × C)
 
-    =
 
     (A · C)B − (A · B)C
 
@@ -2430,9 +2330,8 @@ Module 8: Triple Products
     - Physics
     - Engineering
 
-    --------------------------------------------------
 
-3. BAC-CAB Rule
+### 3. BAC-CAB Rule
 
     Definition
 
@@ -2442,7 +2341,6 @@ Module 8: Triple Products
 
     A × (B × C)
 
-    =
 
     B(A · C)
 
@@ -2474,7 +2372,6 @@ Module 8: Triple Products
 
     A × (B × C)
 
-    =
 
     5B − 2C
 
@@ -2485,9 +2382,8 @@ Module 8: Triple Products
     - Engineering
     - Computer Graphics
 
-    --------------------------------------------------
 
-4. Volume of Parallelepiped
+### 4. Volume of Parallelepiped
 
     Definition
 
@@ -2497,7 +2393,6 @@ Module 8: Triple Products
 
     Volume
 
-    =
 
     |A · (B × C)|
 
@@ -2529,13 +2424,10 @@ Module 8: Triple Products
     - Architecture
     - Computer Graphics
 
-    --------------------------------------------------
 
 
-===========================
-Module 9: Projection
-===========================
-1. Scalar Projection
+## Module 9: Projection
+### 1. Scalar Projection
 
     Definition
 
@@ -2549,7 +2441,6 @@ Module 9: Projection
 
     compB(A)
 
-    =
 
     (A · B) / |B|
 
@@ -2590,9 +2481,8 @@ Module 9: Projection
     - Force Analysis
     - Computer Graphics
 
-    --------------------------------------------------
 
-2. Vector Projection
+### 2. Vector Projection
 
     Definition
 
@@ -2606,7 +2496,6 @@ Module 9: Projection
 
     projB(A)
 
-    =
 
     [(A · B) / |B|²] B
 
@@ -2614,7 +2503,6 @@ Module 9: Projection
 
     projB(A)
 
-    =
 
     [(A · B) / |B|] B̂
 
@@ -2651,9 +2539,8 @@ Module 9: Projection
     - Robotics
     - Computer Graphics
 
-    --------------------------------------------------
 
-3. Orthogonal Projection
+### 3. Orthogonal Projection
 
     Definition
 
@@ -2663,7 +2550,6 @@ Module 9: Projection
 
     Orthogonal Projection
 
-    =
 
     [(A · B) / |B|²] B
 
@@ -2673,7 +2559,6 @@ Module 9: Projection
 
     A⊥
 
-    =
 
     A − projB(A)
 
@@ -2700,7 +2585,6 @@ Module 9: Projection
 
     A
 
-    =
 
     projB(A) + A⊥
 
@@ -2712,12 +2596,9 @@ Module 9: Projection
     - Machine Learning
     - Signal Processing
 
-    --------------------------------------------------
 
-===========================
-Module 10: Vector Equations
-===========================
-1. Line Equation
+## Module 10: Vector Equations
+### 1. Line Equation
 
     Definition
 
@@ -2762,9 +2643,8 @@ Module 10: Vector Equations
     - Robotics
     - Physics
 
-    --------------------------------------------------
 
-2. Plane Equation
+### 2. Plane Equation
 
     Definition
 
@@ -2817,9 +2697,8 @@ Module 10: Vector Equations
     - Computer Graphics
     - CAD
 
-    --------------------------------------------------
 
-3. Ray Equation
+### 3. Ray Equation
 
     Definition
 
@@ -2860,9 +2739,8 @@ Module 10: Vector Equations
     - Optics
     - Geometry
 
-    --------------------------------------------------
 
-4. Segment Equation
+### 4. Segment Equation
 
     Definition
 
@@ -2909,12 +2787,9 @@ Module 10: Vector Equations
     - CAD
     - Geometry
 
-    --------------------------------------------------
 
 
-===========================
-Module 11: Vector Space
-===========================
+## Module 11: Vector Space
 Vector Space
 Subspace
 Span
@@ -2925,9 +2800,7 @@ Linear Dependence
 Coordinate Vector
 
 
-===========================
-Module 12: Matrix & Vectors
-===========================
+## Module 12: Matrix & Vectors
 Matrix as Vectors
 Matrix-Vector Multiplication
 Column Space
@@ -2936,9 +2809,7 @@ Null Space
 Rank
 
 
-===========================
-Module 13: Transformations
-===========================
+## Module 13: Transformations
 Translation
 Rotation
 Scaling
@@ -2947,9 +2818,7 @@ Shearing
 Projection Matrix
 
 
-===========================
-Module 14: Norms
-===========================
+## Module 14: Norms
 L₀ Norm
 L₁ Norm
 L₂ Norm
@@ -2957,9 +2826,7 @@ L∞ Norm
 p-Norm
 
 
-===========================
-Module 15: Distance Metrics
-===========================
+## Module 15: Distance Metrics
 Euclidean Distance
 Manhattan Distance
 Chebyshev Distance
@@ -2967,25 +2834,19 @@ Minkowski Distance
 Cosine Distance
 
 
-===========================
-Module 16: Orthogonality
-===========================
+## Module 16: Orthogonality
 Orthogonal Vectors
 Orthonormal Vectors
 Gram-Schmidt Process
 
-===========================
-Module 17: Eigen Topics
-===========================
+## Module 17: Eigen Topics
 Eigenvalues
 Eigenvectors
 Spectral Decomposition
 Principal Components
 
 
-===========================
-Module 18: Machine Learning Applications
-===========================
+## Module 18: Machine Learning Applications
 Feature Vector
 Input Vector
 Weight Vector
@@ -2998,9 +2859,7 @@ Sentence Embedding
 Latent Vector
 
 
-===========================
-Module 19: Computer Graphics
-===========================
+## Module 19: Computer Graphics
 Normal Vector
 Light Vector
 Camera Vector
@@ -3008,9 +2867,7 @@ Reflection Vector
 View Vector
 Texture Coordinates
 
-===========================
-Module 20: Physics Applications
-===========================
+## Module 20: Physics Applications
 Force
 Velocity
 Acceleration
@@ -3022,9 +2879,7 @@ Angular Momentum
 Electric Field
 Magnetic Field
 
-===========================
-Module 21: Advanced Topics
-===========================
+## Module 21: Advanced Topics
 Inner Product Space
 Outer Product
 Tensor
@@ -3035,9 +2890,7 @@ Metric Space
 Hilbert Space
 Banach Space
 
-===========================
-Module 22: Important Theorems
-===========================
+## Module 22: Important Theorems
 Triangle Inequality
 Cauchy-Schwarz Inequality
 Parallelogram Law
@@ -3046,9 +2899,7 @@ Distributive Law
 Associative Law
 Commutative Law
 
-===========================
-Module 23: Practice Problems
-=========================== 
+## Module 23: Practice Problems
 Magnitude
 Direction
 Addition
@@ -3062,9 +2913,7 @@ Distance
 Matrix Problems
 Machine Learning Problems
 
-===========================
-Module 24: Complex Vectors
-===========================
+## Module 24: Complex Vectors
 Complex Numbers
 Complex Vector
 Conjugate Vector
@@ -3072,9 +2921,7 @@ Hermitian Inner Product
 Unitary Vector
 Complex Normal
 
-===========================
-Module 25: Vector Calculus
-===========================
+## Module 25: Vector Calculus
 Vector-Valued Functions
 Limits
 Continuity
@@ -3093,9 +2940,7 @@ Green's Theorem
 Stokes' Theorem
 Gauss Divergence Theorem
 
-===========================
-Module 26: Numerical Linear Algebra
-===========================
+## Module 26: Numerical Linear Algebra
 LU Decomposition
 QR Decomposition
 Cholesky Decomposition
@@ -3104,9 +2949,7 @@ Singular Value Decomposition (SVD)
 Pseudo Inverse
 Condition Number
 
-===========================
-Module 27: Optimization
-===========================
+## Module 27: Optimization
 Gradient Descent
 Stochastic Gradient Descent (SGD)
 Mini-Batch Gradient Descent
@@ -3117,9 +2960,7 @@ RMSProp
 AdaGrad
 Loss Surface
 
-===========================
-Module 28: Deep Learning
-===========================
+## Module 28: Deep Learning
 Weight Matrix
 Bias Vector
 Activation Vector
@@ -3132,9 +2973,7 @@ Positional Embedding
 Transformer Embedding
 Backpropagation Gradient
 
-===========================
-Module 29: Computer Vision
-===========================
+## Module 29: Computer Vision
 Pixel Vector
 Color Vector
 Feature Map
@@ -3143,9 +2982,7 @@ Optical Flow Vector
 Normal Map
 Depth Vector
 
-===========================
-Module 30: Robotics & Engineering
-===========================
+## Module 30: Robotics & Engineering
 Pose Vector
 Twist Vector
 Wrench Vector
@@ -3155,18 +2992,14 @@ Homogeneous Transformation Matrix
 Forward Kinematics
 Inverse Kinematics
 
-===========================
-Module 31: Competitive Mathematics
-===========================
+## Module 31: Competitive Mathematics
 Vector Identities
 Geometric Proofs
 Olympiad Problems
 JEE Advanced Problems
 University Problems
 
-===========================
-Module 32: Programming
-===========================
+## Module 32: Programming
 NumPy Arrays
 PyTorch Tensor
 TensorFlow Tensor
@@ -3176,9 +3009,7 @@ SIMD
 GPU Vector Operations
 CUDA Basics
 
-===========================
-Module 33: Projects
-===========================
+## Module 33: Projects
 2D Physics Engine
 3D Graphics Engine
 Ray Tracer

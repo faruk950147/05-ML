@@ -1,8 +1,7 @@
 # MATRIX — ALL TOPICS (Complete Roadmap)
 
-=========================
-PART-1 : INTRODUCTION
-=====================
+# PART-1 : INTRODUCTION
+
 
 1. Matrix is a square or rectangular array of numbers in rows and columns.
 
@@ -179,9 +178,8 @@ Types of Matrix:
      AᵀA = I
 
 
-=========================
-PART-2 : BASIC OPERATIONS     
-=========================
+# PART-2 : BASIC OPERATIONS
+
 
 20. Matrix Equality
      Two matrices are equal if they have the same dimensions and corresponding elements are equal.
@@ -297,9 +295,8 @@ PART-2 : BASIC OPERATIONS
      (kA)ᵀ = kAᵀ
      (AB)ᵀ = BᵀAᵀ
 
-=========================
-PART-3 : DETERMINANT
-=========================
+# PART-3 : DETERMINANT
+
 
 27. Determinant
      The determinant of a square matrix is a scalar value that provides important information about the matrix.
@@ -431,25 +428,206 @@ PART-3 : DETERMINANT
 
    
 
-32. Adjoint / Adjugate
-     The adjoint (or adjugate) of a matrix is the transpose of the cofactor matrix.
-     adj(A) = Cᵀ
 
-     A = [
-          1, 2, 3
-          4, 5, 6
-          7, 8, 9
-          ]
-     C = [
-          -3, 6, -3
-          6, -12, 6
-          -3, 6, -3
-          ]
-     adj(A) = Cᵀ = [
-          -3, 6, -3
-          6, -12, 6
-          -3, 6, -3
-          ]
+# 32. Adjoint / Adjugate of a Matrix
+	The adjoint (or adjugate) of a square matrix is the transpose of its cofactor matrix.
+
+	In simple words:
+	- First, calculate the cofactor of every element.
+	- Form the cofactor matrix.
+	- Then transpose the cofactor matrix.
+	- The resulting matrix is called the adjoint matrix.
+
+	## Matrix-Adjoint Formula
+
+	**Formula:**
+
+	adj(A) = Cᵀ
+
+	Where:
+	- A = Original matrix
+	- C = Cofactor matrix
+	- Cᵀ = Transpose of the cofactor matrix
+	- adj(A) = Adjoint matrix
+
+	## General Formula for a 2×2 Matrix
+
+	If,
+
+	A = [
+		a, b
+		c, d
+	]
+
+	Then,
+
+	adj(A) = [
+		 d, -b
+		-c,  a
+	]
+
+	**Shortcut:**
+	1. Swap the diagonal elements (a and d).
+	2. Change the signs of the other two elements (b and c).
+
+	## General Formula for a 3×3 Matrix
+
+	If,
+
+	A = [
+		a, b, c
+		d, e, f
+		g, h, i
+	]
+
+	Then,
+
+	adj(A) = [
+		ei-fh,  ch-bi,  bf-ce
+		fg-di,  ai-cg,  cd-af
+		dh-eg,  bg-ah,  ae-bd
+	]
+
+	## Example: Calculate the Adjoint of a 3×3 Matrix
+
+	Given,
+
+	A = [
+		1, 2, 3
+		4, 5, 6
+		7, 8, 9
+	]
+
+	**Step 1: Calculate the Cofactor Matrix**
+
+	The cofactor formula is:
+
+	Cij = (-1)^(i+j) × Mij
+
+	Where:
+	- Mij = Minor of an element.
+	- Cij = Cofactor of an element.
+
+	The cofactor matrix is:
+
+	C = [
+		-3,   6, -3
+		 6, -12,  6
+		-3,   6, -3
+	]
+
+	**Step 2: Transpose the Cofactor Matrix**
+
+	Transpose means converting rows into columns and columns into rows.
+
+	adj(A) = Cᵀ
+
+	adj(A) = [
+		-3,   6, -3
+		 6, -12,  6
+		-3,   6, -3
+	]
+
+	**Final Answer:**
+
+	adj(A) = [
+		-3,   6, -3
+		 6, -12,  6
+		-3,   6, -3
+	]
+
+	Note: In this example, the cofactor matrix is symmetric, so its transpose remains unchanged.
+
+	## Important Properties of Adjoint Matrix
+
+	**Property 1:**
+
+	adj(A) = Cᵀ
+
+	**Property 2:**
+
+	A × adj(A) = det(A) × I
+
+	**Property 3:**
+
+	adj(Aᵀ) = [adj(A)]ᵀ
+
+	**Property 4:**
+
+	For an n×n matrix:
+
+	det(adj(A)) = (det(A))^(n-1)
+
+	**Property 5:**
+
+	For an identity matrix:
+
+	adj(I) = I
+
+	## Connection Between Adjoint and Matrix Inverse
+
+	Adjoint is used to calculate the inverse of a square matrix.
+
+	**Matrix Inverse Formula:**
+
+	A⁻¹ = adj(A) / det(A)
+
+	Where:
+	- A⁻¹ = Inverse matrix
+	- adj(A) = Adjoint matrix
+	- det(A) = Determinant of matrix
+
+	**Important Condition:**
+
+	Matrix inverse exists only when:
+
+	det(A) ≠ 0
+
+	If,
+
+	det(A) = 0
+
+	Then the matrix is singular and its inverse does not exist.
+
+	## Difference Between Minor, Cofactor and Adjoint
+
+	| Term | Meaning |
+	|---|---|
+	| Minor | Determinant after deleting the corresponding row and column |
+	| Cofactor | Minor multiplied by (-1)^(i+j) |
+	| Cofactor Matrix | Matrix containing all cofactors |
+	| Adjoint | Transpose of the cofactor matrix |
+	| Inverse | Adjoint divided by determinant |
+
+	## Quick Revision (Exam Preparation)
+
+	- Adjoint = Transpose of Cofactor Matrix.
+	- Formula: adj(A) = Cᵀ.
+	- Adjoint is defined for square matrices.
+	- First calculate the cofactor matrix, then transpose it.
+	- Adjoint is used to calculate the inverse of a matrix.
+	- Matrix inverse exists only when determinant is non-zero.
+	- A × adj(A) = det(A) × I.
+
+	## Important Formulas at a Glance
+
+	adj(A) = Cᵀ
+
+	A × adj(A) = det(A) × I
+
+	A⁻¹ = adj(A) / det(A)
+
+	For a 2×2 matrix:
+
+	adj(A) = [
+		 d, -b
+		-c,  a
+	]
+
+	**Remember:**
+
+	Cofactor Matrix → Transpose → Adjoint Matrix → Divide by Determinant → Inverse Matrix.
+
 
 33. Determinant Properties
      det(A) = det(Aᵀ)
@@ -539,9 +717,8 @@ PART-3 : DETERMINANT
 
 
 
-=========================
-PART-4 : MATRIX INVERSE
-=======================
+# PART-4 : MATRIX INVERSE
+
 
 36. Inverse of Matrix
      The inverse of a matrix A is a matrix A⁻¹ such that A * A⁻¹ = I, where I is the identity matrix.
@@ -836,9 +1013,8 @@ PART-4 : MATRIX INVERSE
           0, 0, 1
           ]
 
-=========================
-PART-5 : MATRIX RANK
-=========================
+# PART-5 : MATRIX RANK
+
      """
      Independent rows are those rows that cannot be created from other rows.
      Dependent rows are those rows that can be created from other rows.
@@ -1102,9 +1278,8 @@ Important Exam Rules
      Rank = Number of Non-Zero Rows
      (after converting the matrix into Row Echelon Form).
 
-=========================
-PART-6 : TYPES OF LINEAR EQUATIONS
-=========================
+# PART-6 : TYPES OF LINEAR EQUATIONS
+
 
 49. System of Linear Equations
 
@@ -1863,9 +2038,8 @@ PART-6 : TYPES OF LINEAR EQUATIONS
 
      A block matrix is a matrix that is partitioned into submatrices, or blocks.
 
-=========================
-PART-7 : ADVANCED LINEAR ALGEBRA
-=================================
+# PART-7 : ADVANCED LINEAR ALGEBRA
+
 
 65. Vector Space
      A vector space (or linear space) is a collection of objects called vectors, 
@@ -1918,9 +2092,8 @@ PART-7 : ADVANCED LINEAR ALGEBRA
 74. Spectral Decomposition
      A Spectral Decomposition is a factorization of a matrix into a product of eigenvalues and eigenvectors.
 
-=========================
-PART-8 : NUMERICAL MATRIX
-==========================
+# PART-8 : NUMERICAL MATRIX
+
 
 75. Iterative Method
      An Iterative Method is a method for solving a problem through repeated application of an operator.
@@ -1937,9 +2110,8 @@ PART-8 : NUMERICAL MATRIX
 79. Numerical Stability
      Numerical Stability is a property of an algorithm that ensures that small changes in the input do not lead to large changes in the output.
 
-=========================
-PART-9 : MATRIX IN PROGRAMMING
-===============================
+# PART-9 : MATRIX IN PROGRAMMING
+
 
 80. Array vs Matrix
 81. NumPy Matrix
@@ -1950,9 +2122,8 @@ PART-9 : MATRIX IN PROGRAMMING
 86. Matrix in Kotlin
 87. Matrix Time Complexity
 
-=========================
-PART-10 : MATRIX IN MACHINE LEARNING
-====================================
+# PART-10 : MATRIX IN MACHINE LEARNING
+
 
 88. Feature Matrix
 89. Covariance Matrix
@@ -1963,18 +2134,16 @@ PART-10 : MATRIX IN MACHINE LEARNING
 94. Embedding Matrix
 95. Recommendation Matrix
 
-=========================
-PART-11 : IMPORTANT THEOREMS
-============================
+# PART-11 : IMPORTANT THEOREMS
+
 
 96. Cayley-Hamilton Theorem
 97. Rank-Nullity Theorem
 98. Invertible Matrix Theorem
 99. Spectral Theorem
 
-=========================
-EXAM SHORT LIST
-===============
+# EXAM SHORT LIST
+
 
 ✓ Matrix Types
 ✓ Addition
