@@ -1278,15 +1278,17 @@ Where I is the identity matrix.
 #### Example
 
 Given:
+
 ```text
 A =
 [ 1  2 ]
 [ 3  4 ]
 ```
 
-Step 1: General Inverse Matrix Formula
+**Step 1: General Inverse Matrix Formula**
 
 For a 2 × 2 matrix:
+
 ```text
 A =
 [ a  b ]
@@ -1294,6 +1296,7 @@ A =
 ```
 
 The general inverse formula is:
+
 ```text
 A⁻¹ = 1/(ad - bc) ×
 
@@ -1302,16 +1305,19 @@ A⁻¹ = 1/(ad - bc) ×
 ```
 
 Where:
+
 ```text
 det(A) = ad - bc
 ```
 
 And:
+
 ```text
 A⁻¹ = adj(A)/det(A)
 ```
 
-Step 2: Find the Determinant
+**Step 2: Find the Determinant**
+
 ```text
 det(A) = (1×4) - (2×3)
 
@@ -1322,14 +1328,16 @@ det(A) = (1×4) - (2×3)
 
 Since det(A) ≠ 0, the inverse exists.
 
-Step 3: Find the Adjugate Matrix
+**Step 3: Find the Adjugate Matrix**
+
 ```text
 adj(A) =
 [  4  -2 ]
 [ -3   1 ]
 ```
 
-Step 4: Apply the Inverse Formula
+**Step 4: Apply the Inverse Formula**
+
 ```text
 A⁻¹ = (1/det(A)) × adj(A)
 
@@ -1339,21 +1347,36 @@ A⁻¹ = (1/-2) ×
 [ -3   1 ]
 ```
 
-Step 5: Divide Each Element by -2
+Simplify the fraction:
+
 ```text
-A⁻¹ =
-[ 4/(-2)  -2/(-2) ]
-[ -3/(-2)  1/(-2) ]
+1 / -2 = -0.5
 ```
 
-Therefore:
+Multiply each matrix element by -0.5:
+
+```text
+= [ 4 × (-0.5)    -2 × (-0.5) ]
+  [ -3 × (-0.5)    1 × (-0.5) ]
+```
+
+Calculate each element:
+
+```text
+= [ -2     1   ]
+  [  1.5  -0.5 ]
+```
+
+**Step 5: Final Answer**
+
 ```text
 A⁻¹ =
 [ -2     1   ]
 [  3/2  -1/2 ]
 ```
 
-Step 6: Verify A × A⁻¹ = I
+**Step 6: Verify A × A⁻¹ = I**
+
 ```text
 A × A⁻¹ =
 
@@ -1362,23 +1385,31 @@ A × A⁻¹ =
 ```
 
 Multiplying:
+
 ```text
 =
 [ (1×-2)+(2×3/2)  (1×1)+(2×-1/2) ]
 [ (3×-2)+(4×3/2)  (3×1)+(4×-1/2) ]
 ```
 
+Simplifying:
+
 ```text
 =
 [ -2+3   1-1 ]
 [ -6+6   3-2 ]
+```
 
+Therefore:
+
+```text
 =
 [ 1  0 ]
 [ 0  1 ]
 ```
 
-Step 7: Final Answer
+**Step 7: Final Conclusion**
+
 ```text
 A⁻¹ =
 [ -2     1   ]
@@ -1386,9 +1417,12 @@ A⁻¹ =
 ```
 
 And:
+
 ```text
 A × A⁻¹ = I
 ```
+
+Since the result is the identity matrix, the inverse is verified successfully.
 
 ### 37. Singular Matrix
 A singular matrix is a square matrix whose determinant is zero.
