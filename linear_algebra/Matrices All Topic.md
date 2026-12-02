@@ -1493,6 +1493,21 @@ Start with:
 Step 1:
 ```text
 R₂ → R₂ - 3R₁
+Step 1: Identify the Rows
+
+R1 = [1, 2, 1, 0]
+
+R2 = [3, 4, 0, 1]
+
+Step 2: Multiply the First Row by 3
+
+3R1 = [3, 6, 3, 0]
+
+Step 3: Subtract
+
+R2 = [3, 4, 0, 1] - [3, 6, 3, 0]
+
+R2 = [0, -2, -3, 1]
 ```
 
 Result:
