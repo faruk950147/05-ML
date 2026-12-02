@@ -437,13 +437,22 @@ kA =
 [ 6  8 ]
 ```
 
-### 24. Matrix Multiplication
+# 24. Matrix Multiplication
+
 Matrix multiplication is defined for two matrices where the number of columns in the first matrix equals the number of rows in the second matrix.
 
 If A is an m × n matrix and B is an n × p matrix, then AB is defined and the resulting matrix has order m × p.
 
-For two 2 × 2 matrices:
-```text
+### Condition for Matrix Multiplication
+
+Number of columns of A = Number of rows of B.
+
+If A = m × n and B = n × p, then AB = m × p.
+
+### Formula for 2 × 2 Matrix Multiplication
+
+Let,
+
 A =
 [ a₁₁  a₁₂ ]
 [ a₂₁  a₂₂ ]
@@ -452,13 +461,16 @@ B =
 [ b₁₁  b₁₂ ]
 [ b₂₁  b₂₂ ]
 
-AB =
-[ a₁₁b₁₁+a₁₂b₂₁  a₁₁b₁₂+a₁₂b₂₂ ]
-[ a₂₁b₁₁+a₂₂b₂₁  a₂₁b₁₂+a₂₂b₂₂ ]
-```
+Then,
 
-Example:
-```text
+AB =
+[ a₁₁b₁₁+a₁₂b₂₁    a₁₁b₁₂+a₁₂b₂₂ ]
+[ a₂₁b₁₁+a₂₂b₂₁    a₂₁b₁₂+a₂₂b₂₂ ]
+
+### Example 1: 2 × 2 Matrix Multiplication
+
+Let,
+
 A =
 [ 1  2 ]
 [ 3  4 ]
@@ -467,37 +479,209 @@ B =
 [ 5  6 ]
 [ 7  8 ]
 
+Now,
+
 AB =
-[ (1×5)+(2×7)  (1×6)+(2×8) ]
-[ (3×5)+(4×7)  (3×6)+(4×8) ]
+[ (1×5)+(2×7)    (1×6)+(2×8) ]
+[ (3×5)+(4×7)    (3×6)+(4×8) ]
+
+AB =
+[ 5+14    6+16 ]
+[ 15+28   18+32 ]
+
+Therefore,
 
 AB =
 [ 19  22 ]
 [ 43  50 ]
-```
 
-Important properties:
-- Generally, AB ≠ BA.
-- A(BC) = (AB)C.
-- A(B+C) = AB+AC.
-- (A+B)C = AC+BC.
-- AI = IA = A, when dimensions are compatible.
+### Example 2: 3 × 3 Matrix Multiplication
 
-### 25. Transpose of Matrix
-The transpose of a matrix is obtained by converting its rows into columns and its columns into rows.
+Let,
 
-Notation: Aᵀ
+A =
+[ 1  2  3 ]
+[ 4  5  6 ]
+[ 7  8  9 ]
 
-Example:
-```text
+B =
+[ 9  8  7 ]
+[ 6  5  4 ]
+[ 3  2  1 ]
+
+Now,
+
+AB =
+
+[ (1×9)+(2×6)+(3×3)   (1×8)+(2×5)+(3×2)   (1×7)+(2×4)+(3×1) ]
+
+[ (4×9)+(5×6)+(6×3)   (4×8)+(5×5)+(6×2)   (4×7)+(5×4)+(6×1) ]
+
+[ (7×9)+(8×6)+(9×3)   (7×8)+(8×5)+(9×2)   (7×7)+(8×4)+(9×1) ]
+
+AB =
+
+[ 9+12+9    8+10+6    7+8+3  ]
+[ 36+30+18  32+25+12  28+20+6 ]
+[ 63+48+27  56+40+18  49+32+9 ]
+
+Therefore,
+
+AB =
+[ 30   24   18 ]
+[ 84   69   54 ]
+[ 138  114  90 ]
+
+### Important Properties of Matrix Multiplication
+
+1. Non-Commutative Property:
+
+   Generally, AB ≠ BA.
+
+2. Associative Property:
+
+   A(BC) = (AB)C
+
+3. Distributive Property:
+
+   A(B+C) = AB+AC
+
+   (A+B)C = AC+BC
+
+4. Identity Property:
+
+   AI = IA = A, when dimensions are compatible.
+
+5. Zero Matrix Property:
+
+   A × O = O and O × A = O, when dimensions are compatible.
+
+### Identity Matrix Example
+
+Let,
+
 A =
 [ 1  2 ]
 [ 3  4 ]
 
+I =
+[ 1  0 ]
+[ 0  1 ]
+
+Then,
+
+AI =
+[ 1  2 ]
+[ 3  4 ]
+
+Similarly,
+
+IA =
+[ 1  2 ]
+[ 3  4 ]
+
+Therefore,
+
+AI = IA = A
+
+---
+
+# 25. Transpose of Matrix
+
+The transpose of a matrix is obtained by converting its rows into columns and its columns into rows.
+
+The transpose of matrix A is denoted by Aᵀ.
+
+### Example 1: 2 × 2 Matrix Transpose
+
+Let,
+
+A =
+[ 1  2 ]
+[ 3  4 ]
+
+Then,
+
 Aᵀ =
 [ 1  3 ]
 [ 2  4 ]
-```
+
+Explanation:
+
+- First row becomes the first column.
+- Second row becomes the second column.
+- Rows are converted into columns.
+- Columns are converted into rows.
+
+### Example 2: 3 × 3 Matrix Transpose
+
+Let,
+
+A =
+[ 1  2  3 ]
+[ 4  5  6 ]
+[ 7  8  9 ]
+
+Then,
+
+Aᵀ =
+
+[ 1  4  7 ]
+[ 2  5  8 ]
+[ 3  6  9 ]
+
+Explanation:
+
+- First row [1 2 3] becomes first column.
+- Second row [4 5 6] becomes second column.
+- Third row [7 8 9] becomes third column.
+
+### Transpose of a 2 × 3 Matrix
+
+Let,
+
+A =
+[ 1  2  3 ]
+[ 4  5  6 ]
+
+Then,
+
+Aᵀ =
+[ 1  4 ]
+[ 2  5 ]
+[ 3  6 ]
+
+If the order of A is m × n, then the order of Aᵀ is n × m.
+
+### Important Properties of Transpose
+
+Double Transpose Property:
+
+   (Aᵀ)ᵀ = A
+
+Addition Property:
+
+   (A+B)ᵀ = Aᵀ+Bᵀ
+
+Subtraction Property:
+
+   (A-B)ᵀ = Aᵀ-Bᵀ
+
+Scalar Multiplication Property:
+
+   (kA)ᵀ = kAᵀ
+
+Multiplication Property:
+
+   (AB)ᵀ = BᵀAᵀ
+
+### Important Notes
+
+- Transpose changes rows into columns and columns into rows.
+- The number of rows and columns are interchanged.
+- A square matrix remains square after transpose.
+- A symmetric matrix satisfies Aᵀ = A.
+- A matrix and its transpose have the same elements, but their positions are interchanged.
 
 ### 26. Properties of Transpose
 Important properties:
