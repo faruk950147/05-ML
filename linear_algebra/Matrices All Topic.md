@@ -720,115 +720,131 @@ Types of Matrix:
 # PART-4 : MATRIX INVERSE
 
 
-36. Inverse of Matrix
-     The inverse of a matrix A is a matrix A⁻¹ such that A * A⁻¹ = I, where I is the identity matrix.
+     36. INVERSE OF MATRIX
+
+     The inverse of a matrix A is a matrix A⁻¹ such that:
+
+     A × A⁻¹ = I
+
+     Where I is the Identity Matrix.
 
      # Matrix Inverse: A × A⁻¹ = I
 
-     ### Given Matrix:
+     Given Matrix:
 
-     A = [
-          1   2
-          3   4
-     ]
+               [ 1   2 ]
+     A =       [ 3   4 ]
 
-     ### Step 1: Find Determinant
+     Step 1: General Inverse Matrix Formula
 
-     det(A) = (1 × 4) − (2 × 3)
+     For a 2 × 2 matrix,
 
-          = 4 − 6
+               [ a   b ]
+     A =       [ c   d ]
+
+     The general inverse formula is:
+
+                    1             [  d   -b ]
+     A⁻¹ =       -------------  ×    [ -c    a ]
+               (ad - bc)
+
+     Where,
+
+     det(A) = ad - bc
+
+     And,
+
+     A⁻¹ = (1/det(A)) × adj(A)
+
+     Step 2: Find the Determinant
+
+     det(A) = (1 × 4) - (2 × 3)
+
+          = 4 - 6
 
           = -2
 
      Since det(A) ≠ 0, the inverse exists.
 
-     ### Step 2: Find Inverse Matrix
-
-     Formula:
-
-     A⁻¹ = 1/det(A) × [
-                    d   -b
-                    -c    a
-                    ]
+     Step 3: Find the Adjoint Matrix
 
      For,
 
-     A = [ 1   2 
-           3   4 ]
+               [ 1   2 ]
+     A =       [ 3   4 ]
 
-     A⁻¹ = 1/(-2) × [
-                    4   -2
-                    -3    1
-                    ]
+     Using the formula:
 
-     A⁻¹ = [
-          -2     1
-          3/2  -1/2
-          ]
+               [  d   -b ]
+     adj(A) =  [ -c    a ]
 
-     ### Step 3: Multiply A × A⁻¹
+     Therefore,
 
-     A × A⁻¹ =
+               [  4   -2 ]
+     adj(A) =  [ -3    1 ]
 
-     [ 1   2 ] × [ -2     1   ]
-     [ 3   4 ]   [  3/2  -1/2 ]
+     Step 4: Apply the Inverse Matrix Formula
 
-     = [
-     (1 × -2) + (2 × 3/2)     (1 × 1) + (2 × -1/2)
-     (3 × -2) + (4 × 3/2)     (3 × 1) + (4 × -1/2)
-     ]
+     A⁻¹ = (1/det(A)) × adj(A)
 
-     = [
-          -2 + 3       1 - 1
-          -6 + 6       3 - 2
-     ]
+               1             [  4   -2 ]
+     A⁻¹ =  -----      ×     [ -3    1 ]
+          -2
 
-     = [
-          1   0
-          0   1
-     ]
+     Step 5: Divide Each Element by -2
 
-     ### Final Answer:
+               [  4/(-2)   -2/(-2) ]
+     A⁻¹ =     [ -3/(-2)    1/(-2) ]
 
-     A × A⁻¹ = I
-
-     I = [
-          1   0
-          0   1
-     ]
-
-     Therefore, A × A⁻¹ = Identity Matrix.
-
-
-     A⁻¹ = (1/det(A)) * adj(A)
-     A⁻¹ = (1/(ad-bc)) * [d, -b
-                         -c, a]
-     A = [
-          1, 2
-          3, 4
-          ]
-
-     adj(A) = [4, -2
-              -3, 1]
-
-     A⁻¹ = (1/(-2)) * [4, -2
-                      -3, 1]
-
-     A⁻¹ = [ 4/(-2)    -2/(-2) 
-          -3/(-2)    1/(-2) ]
-
-     Here:
+     Now, calculate:
 
      1.  4 ÷ (-2)  = -2
      2. -2 ÷ (-2)  =  1
-     3. -3 ÷ (-2)  =  1.5
-     4.  1 ÷ (-2)  = -0.5
+     3. -3 ÷ (-2)  =  3/2
+     4.  1 ÷ (-2)  = -1/2
 
-     So,
+     Therefore,
 
-     A⁻¹ = [ -2    1
-              1.5 -0.5 ] 
-     
+               [ -2     1   ]
+     A⁻¹ =     [ 3/2  -1/2 ]
+
+     Step 6: Multiply A × A⁻¹
+
+     A × A⁻¹ = I
+
+               [ 1   2 ]       [ -2     1   ]
+               [ 3   4 ]   ×   [ 3/2  -1/2 ]
+
+     Using matrix multiplication:
+
+               [ (1 × -2) + (2 × 3/2)     (1 × 1) + (2 × -1/2) ]
+               [ (3 × -2) + (4 × 3/2)     (3 × 1) + (4 × -1/2) ]
+
+               [ -2 + 3     1 - 1 ]
+          = [ -6 + 6     3 - 2 ]
+
+               [ 1   0 ]
+          = [ 0   1 ]
+
+     Step 7: Final Answer
+
+     The Identity Matrix is:
+
+               [ 1   0 ]
+     I =       [ 0   1 ]
+
+     Therefore,
+
+     A × A⁻¹ = I
+
+     Hence, the inverse matrix is:
+
+               [ -2     1   ]
+     A⁻¹ =     [ 3/2  -1/2 ]
+
+     And,
+
+     A × A⁻¹ = Identity Matrix.
 
 
 37. Singular Matrix
