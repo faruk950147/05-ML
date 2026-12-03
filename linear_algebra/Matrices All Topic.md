@@ -1526,78 +1526,121 @@ A⁻¹ =
 [  1.5  -0.5 ]
 ```
 
-### 40. Elementary Row Operation Method for Inverse
-The elementary row operation method is used to find the inverse of a matrix by converting [A | I] into [I | A⁻¹].
+40. Elementary Row Operation Method for Finding the Inverse of a Matrix
+
+The Elementary Row Operation Method is used to find the inverse of a square matrix by transforming [A | I] into [I | A⁻¹].
 
 Example:
-```text
+
 A =
 [ 1  2 ]
 [ 3  4 ]
-```
 
-Start with:
-```text
+Step 1: Form the Augmented Matrix
+
 [A | I] =
 
-[ 1  2 | 1  0 ]
-[ 3  4 | 0  1 ]
-```
+[ 1   2 | 1   0 ]
+[ 3   4 | 0   1 ]
 
-Step 1:
-```text
+
+Step 2: Make the First Column's Second Element Zero
+
+Apply the row operation:
+
 R₂ → R₂ - 3R₁
-Step 1: Identify the Rows
 
-R1 = [1, 2, 1, 0]
+Identify the rows:
 
-R2 = [3, 4, 0, 1]
+R1 = [ 1   2 | 1   0 ]
 
-Step 2: Multiply the First Row by 3
+R2 = [ 3   4 | 0   1 ]
 
-3R1 = [3, 6, 3, 0]
+Multiply the first row by 3:
 
-Step 3: Subtract
+3R1 = [ 3   6 | 3   0 ]
 
-R2 = [3, 4, 0, 1] - [3, 6, 3, 0]
+Subtract:
 
-R2 = [0, -2, -3, 1]
-```
+R2 = [ 3   4 | 0   1 ]
+   - [ 3   6 | 3   0 ]
+   -------------------
+     [ 0  -2 | -3  1 ]
 
 Result:
-```text
-[ 1  2 |  1   0 ]
-[ 0 -2 | -3   1 ]
-```
 
-Step 2:
-```text
+[ 1   2 |  1   0 ]
+[ 0  -2 | -3   1 ]
+
+
+Step 3: Make the Second Column's Second Element One
+
+Apply the row operation:
+
 R₂ → (-1/2)R₂
-```
+
+Multiply every element of the second row by -1/2.
+
+R2 = [ 0  -2 | -3   1 ]
+
+R2 = [ 0   1 | 3/2 -1/2 ]
 
 Result:
-```text
-[ 1  2 |  1    0   ]
-[ 0  1 |  3/2 -1/2 ]
-```
 
-Step 3:
-```text
+[ 1   2 |  1    0   ]
+[ 0   1 |  3/2 -1/2 ]
+
+
+Step 4: Make the First Row's Second Element Zero
+
+Apply the row operation:
+
 R₁ → R₁ - 2R₂
-```
+
+Identify the rows:
+
+R1 = [ 1   2 | 1    0   ]
+
+R2 = [ 0   1 | 3/2 -1/2 ]
+
+Multiply the second row by 2:
+
+2R2 = [ 0   2 | 3  -1 ]
+
+Subtract:
+
+R1 = [ 1   2 | 1   0 ]
+   - [ 0   2 | 3  -1 ]
+   --------------------
+     [ 1   0 | -2   1 ]
 
 Result:
-```text
-[ 1  0 | -2    1   ]
-[ 0  1 |  3/2 -1/2 ]
-```
 
-Therefore:
-```text
+[ 1   0 | -2    1   ]
+[ 0   1 |  3/2 -1/2 ]
+
+
+Step 5: Obtain the Inverse Matrix
+
+Now the left side has become the identity matrix I.
+
+[A | I] → [I | A⁻¹]
+
+Therefore, the inverse matrix is:
+
 A⁻¹ =
+
 [ -2     1   ]
 [  3/2  -1/2 ]
-```
+
+
+Important Points to Remember:
+
+1. Write the identity matrix beside the given matrix.
+2. Convert the left side into an identity matrix using elementary row operations.
+3. Apply every row operation to the entire augmented matrix.
+4. When the left side becomes I, the right side gives A⁻¹.
+5. If the left side cannot be converted into I, the matrix has no inverse.
 
 ### 41. Row Operations
 Row operations are methods for transforming a matrix into a simpler form.
