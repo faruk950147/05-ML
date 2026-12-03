@@ -1491,17 +1491,6 @@ det(A) = -2
 Inverse formula:
 ```text
 A⁻¹ = (1/det(A)) × adj(A)
-```
-
-```text
-A⁻¹ = (1/-2) ×
-
-[  4  -2 ]
-[ -3   1 ]
-```
-
-```text
-A⁻¹ = (1/det(A)) × adj(A)
 
 A⁻¹ = (1/-2) ×
 
