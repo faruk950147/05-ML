@@ -1501,9 +1501,40 @@ A⁻¹ = (1/-2) ×
 ```
 
 ```text
+A⁻¹ = (1/det(A)) × adj(A)
+
+A⁻¹ = (1/-2) ×
+
+[  4  -2 ]
+[ -3   1 ]
+```
+
+Simplify the fraction:
+
+```text
+1 / -2 = -0.5
+```
+
+Multiply each matrix element by -0.5:
+
+```text
+= [ 4 × (-0.5)    -2 × (-0.5) ]
+  [ -3 × (-0.5)    1 × (-0.5) ]
+```
+
+Calculate each element:
+
+```text
+= [ -2     1   ]
+  [  1.5  -0.5 ]
+```
+
+**Final Answer**
+
+```text
 A⁻¹ =
 [ -2     1   ]
-[  3/2  -1/2 ]
+[  1.5  -0.5 ]
 ```
 
 ### 40. Elementary Row Operation Method for Inverse
