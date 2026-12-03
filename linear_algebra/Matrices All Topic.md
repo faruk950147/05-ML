@@ -1,9 +1,11 @@
 # MATRIX — ALL TOPICS (COMPLETE ROADMAP)
 
+> **Number format:** All numerical fractions are written in decimal form. Recurring decimals are shown with `...` (for example, `1/3 = 0.333...`). These ellipses indicate repeating decimals, not rounded exact values.
+
 # PART-1: INTRODUCTION
 
 ### 1. Matrix
-A matrix is a rectangular array of numbers or elements arranged in rows and columns.
+A matrix is a rectangular array of numbers or other mathematical elements arranged in rows and columns.
 
 Example:
 ```text
@@ -554,7 +556,7 @@ AB =
 
 5. Zero Matrix Property:
 
-   A × O = O and O × A = O, when dimensions are compatible.
+   A × O = O and O × A = O, whenever the corresponding products are defined.
 
 ### Identity Matrix Example
 
@@ -1250,9 +1252,9 @@ det(A₂) = (1×8) - (5×2)
 
 Therefore:
 ```text
-x = det(A₁)/det(A) = 7/1 = 7
+x = det(A₁)/det(A) = 7
 
-y = det(A₂)/det(A) = -2/1 = -2
+y = det(A₂)/det(A) = -2
 ```
 
 Final Answer:
@@ -1528,113 +1530,154 @@ A⁻¹ =
 
 ### 40. Elementary Row Operation Method for Finding the Inverse of a Matrix
 
-The Elementary Row Operation Method is used to find the inverse of a square matrix by transforming [A | I] into [I | A⁻¹].
+The Elementary Row Operation Method is used to find the inverse of a square matrix by transforming the augmented matrix **[A | I]** into **[I | A⁻¹]**.
 
-Example:
+#### Example
 
+Given Matrix:
+
+```text
 A =
 [ 1  2 ]
 [ 3  4 ]
+```
 
-Step 1: Form the Augmented Matrix
+### Step 1: Form the Augmented Matrix
 
+Write the identity matrix beside the given matrix.
+
+```text
 [A | I] =
 
 [ 1   2 | 1   0 ]
 [ 3   4 | 0   1 ]
+```
 
-
-Step 2: Make the First Column's Second Element Zero
+### Step 2: Make the First Column's Second Element Zero
 
 Apply the row operation:
 
+```text
 R₂ → R₂ - 3R₁
+```
 
 Identify the rows:
 
-R1 = [ 1   2 | 1   0 ]
+```text
+R₁ = [ 1   2 | 1   0 ]
 
-R2 = [ 3   4 | 0   1 ]
+R₂ = [ 3   4 | 0   1 ]
+```
 
 Multiply the first row by 3:
 
-3R1 = [ 3   6 | 3   0 ]
+```text
+3R₁ = [ 3   6 | 3   0 ]
+```
 
 Subtract:
 
-R2 = [ 3   4 | 0   1 ]
+```text
+R₂ = [ 3   4 | 0   1 ]
    - [ 3   6 | 3   0 ]
    -------------------
-     [ 0  -2 | -3  1 ]
+     [ 0  -2 | -3   1 ]
+```
 
 Result:
 
+```text
 [ 1   2 |  1   0 ]
 [ 0  -2 | -3   1 ]
+```
 
-
-Step 3: Make the Second Column's Second Element One
+### Step 3: Make the Second Column's Second Element One
 
 Apply the row operation:
 
-R₂ → (-1/2)R₂
+```text
+R₂ → (-0.5)R₂
+```
 
-Multiply every element of the second row by -1/2.
+Multiply every element of the second row by -0.5.
 
-R2 = [ 0  -2 | -3   1 ]
+```text
+R₂ = [ 0  -2 | -3   1 ]
 
-R2 = [ 0   1 | 3/2 -1/2 ]
+R₂ = [ 0   1 | 1.5 -0.5 ]
+```
 
 Result:
 
+```text
 [ 1   2 |  1    0   ]
-[ 0   1 |  3/2 -1/2 ]
+[ 0   1 |  1.5 -0.5 ]
+```
 
-
-Step 4: Make the First Row's Second Element Zero
+### Step 4: Make the First Row's Second Element Zero
 
 Apply the row operation:
 
+```text
 R₁ → R₁ - 2R₂
+```
 
 Identify the rows:
 
-R1 = [ 1   2 | 1    0   ]
+```text
+R₁ = [ 1   2 | 1    0   ]
 
-R2 = [ 0   1 | 3/2 -1/2 ]
+R₂ = [ 0   1 | 1.5 -0.5 ]
+```
 
 Multiply the second row by 2:
 
-2R2 = [ 0   2 | 3  -1 ]
+```text
+2R₂ = [ 0   2 | 3  -1 ]
+```
 
 Subtract:
 
-R1 = [ 1   2 | 1   0 ]
+```text
+R₁ = [ 1   2 | 1   0 ]
    - [ 0   2 | 3  -1 ]
    --------------------
      [ 1   0 | -2   1 ]
+```
 
 Result:
 
+```text
 [ 1   0 | -2    1   ]
-[ 0   1 |  3/2 -1/2 ]
+[ 0   1 |  1.5 -0.5 ]
+```
 
-
-Step 5: Obtain the Inverse Matrix
+### Step 5: Obtain the Inverse Matrix
 
 Now the left side has become the identity matrix I.
 
+```text
 [A | I] → [I | A⁻¹]
+```
 
 Therefore, the inverse matrix is:
 
+```text
 A⁻¹ =
 
 [ -2     1   ]
-[  3/2  -1/2 ]
+[  1.5  -0.5 ]
+```
 
+### Final Answer
 
-Important Points to Remember:
+```text
+A⁻¹ =
+[ -2     1   ]
+[  1.5  -0.5 ]
+```
+
+### Important Points to Remember
 
 1. Write the identity matrix beside the given matrix.
 2. Convert the left side into an identity matrix using elementary row operations.
@@ -2291,70 +2334,70 @@ Make 7 equal to 0.
 
 Row operation:
 ```text
-R₃ → R₃ + (7/2)R₂
+R₃ → R₃ + 3.5R₂
 ```
 
 Calculation:
 ```text
-R₃ = [0  7  2  3] + (7/2)[0  -2  1  5]
+R₃ = [0  7  2  3] + (3.5)[0  -2  1  5]
 
-   = [0  7  2  3] + [0  -7  7/2  35/2]
+   = [0  7  2  3] + [0  -7  3.5  17.5]
 
-   = [0  0  11/2  41/2]
+   = [0  0  5.5  20.5]
 ```
 
 Final Row Echelon Form:
 ```text
 [ 1   2     0    | -1   ]
 [ 0  -2     1    |  5   ]
-[ 0   0    11/2  | 41/2 ]
+[ 0   0    5.5  | 20.5 ]
 ```
 
 #### Step 3: Back Substitution
 
 Third row:
 ```text
-(11/2)z = 41/2
+5.5z = 20.5
 
 11z = 41
 
-z = 41/11
+z = 3.727272...
 ```
 
 Second row:
 ```text
 -2y + z = 5
 
--2y + 41/11 = 5
+-2y + 3.727272... = 5
 
--2y = 55/11 - 41/11
+-2y = 5 - 3.727272...
 
--2y = 14/11
+-2y = 1.272727...
 
-y = -7/11
+y = -0.636363...
 ```
 
 First row:
 ```text
 x + 2y = -1
 
-x + 2(-7/11) = -1
+x + 2(-0.636363...) = -1
 
-x - 14/11 = -1
+x - 1.272727... = -1
 
-x = -1 + 14/11
+x = -1 + 1.272727...
 
-x = 3/11
+x = 0.272727...
 ```
 
 #### Final Answer
 
 ```text
-x = 3/11
+x = 0.272727...
 
-y = -7/11
+y = -0.636363...
 
-z = 41/11
+z = 3.727272...
 ```
 
 This is called Row Echelon Form (REF).
@@ -2688,7 +2731,7 @@ Homogeneous:
 AX = 0
 
 Non-Homogeneous:
-AX = B, where B ≠ 0
+AX = B, where at least one entry of B is non-zero
 ```
 
 ### 57. Eigenvalue
