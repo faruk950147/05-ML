@@ -1526,7 +1526,7 @@ A⁻¹ =
 [  1.5  -0.5 ]
 ```
 
-40. Elementary Row Operation Method for Finding the Inverse of a Matrix
+### 40. Elementary Row Operation Method for Finding the Inverse of a Matrix
 
 The Elementary Row Operation Method is used to find the inverse of a square matrix by transforming [A | I] into [I | A⁻¹].
 
