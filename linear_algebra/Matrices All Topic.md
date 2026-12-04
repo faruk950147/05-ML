@@ -306,42 +306,185 @@ Therefore, Aᵀ = -A.
 
 Important: Every diagonal element of a real skew-symmetric matrix is zero.
 
-### 19. Orthogonal Matrix
-A real square matrix is orthogonal if its transpose is equal to its inverse.
+# 19. Orthogonal Matrix
 
-Formula:
+A real square matrix is called an **orthogonal matrix** if its transpose is equal to its inverse.
+
+## Formula
+
 ```text
 Aᵀ = A⁻¹
 ```
 
 Equivalently:
+
 ```text
 AᵀA = AAᵀ = I
 ```
 
-Example:
+Where:
+- Aᵀ = Transpose of matrix A
+- A⁻¹ = Inverse of matrix A
+- I = Identity matrix
+
+## Example 1
+
+Given,
+
 ```text
-A =
-[ cos(θ)  -sin(θ) ]
-[ sin(θ)   cos(θ) ]
+       [  0   1 ]
+A  =   [ -1   0 ]
 ```
 
-Transpose:
+**Transpose:**
+
 ```text
-Aᵀ =
-[ cos(θ)   sin(θ) ]
-[ -sin(θ)  cos(θ) ]
+       [  0  -1 ]
+Aᵀ =   [  1   0 ]
 ```
 
-Since sin²(θ) + cos²(θ) = 1:
+Now,
+
+```text
+AᵀA =
+
+[  0  -1 ] [  0   1 ]
+[  1   0 ] [ -1   0 ]
+
+=
+
+[ 1   0 ]
+[ 0   1 ]
+
+= I
+```
+
+Therefore, A is an **orthogonal matrix**.
+
+## Example 2
+
+Given,
+
+```text
+       [  0.6   0.8 ]
+A  =   [ -0.8   0.6 ]
+```
+
+**Transpose:**
+
+```text
+       [ 0.6  -0.8 ]
+Aᵀ =   [ 0.8   0.6 ]
+```
+
+We know,
+
+```text
+(0.6)² + (0.8)² = 1
+
+0.36 + 0.64 = 1
+```
+
+Now,
+
+```text
+AᵀA =
+
+[ 0.6  -0.8 ] [ 0.6   0.8 ]
+[ 0.8   0.6 ] [-0.8   0.6 ]
+
+=
+
+[ 1.0   0.0 ]
+[ 0.0   1.0 ]
+
+= I
+```
+
+Therefore, A is an **orthogonal matrix**.
+
+## Example 3: Rotation Matrix
+
+Given,
+
+```text
+       [ cos(θ)  -sin(θ) ]
+A  =   [ sin(θ)   cos(θ) ]
+```
+
+**Transpose:**
+
+```text
+       [ cos(θ)   sin(θ) ]
+Aᵀ =   [ -sin(θ)  cos(θ) ]
+```
+
+We know,
+
+```text
+sin²(θ) + cos²(θ) = 1
+```
+
+Now,
+
+```text
+AᵀA =
+
+[ cos(θ)   sin(θ) ] [ cos(θ)  -sin(θ) ]
+[ -sin(θ)  cos(θ) ] [ sin(θ)   cos(θ) ]
+
+=
+
+[ cos²(θ) + sin²(θ)       0          ]
+[          0          sin²(θ) + cos²(θ) ]
+
+=
+
+[ 1   0 ]
+[ 0   1 ]
+
+= I
+```
+
+Therefore, A is an **orthogonal matrix**.
+
+## Important Properties of Orthogonal Matrix
+
+1. The transpose of an orthogonal matrix is equal to its inverse.
+
+   ```text
+   Aᵀ = A⁻¹
+   ```
+
+2. The product of a matrix and its transpose is the identity matrix.
+
+   ```text
+   AᵀA = AAᵀ = I
+   ```
+
+3. The rows and columns are orthonormal.
+
+4. The determinant of an orthogonal matrix is either +1 or -1.
+
+   ```text
+   det(A) = ±1
+   ```
+
+5. Each row and column vector has a length of 1.
+
+6. Different rows are mutually perpendicular, and different columns are mutually perpendicular.
+
+## Remember
+
+An orthogonal matrix has mutually perpendicular rows and columns, and each row and column has a length of 1.
+
+**Main condition:**
 
 ```text
 AᵀA = I
 ```
 
-Therefore, A is an orthogonal matrix.
-
----
+If this condition is satisfied, the square matrix is orthogonal.
 
 # PART-2: BASIC OPERATIONS
 
