@@ -5,7 +5,7 @@
 # PART-1: INTRODUCTION
 
 ### 1. Matrix
-A matrix is a rectangular array of numbers or other mathematical elements arranged in rows and columns.
+   A Matrix is a two-dimensional (2D) array consisting of rows and columns. It is used to store data in a tabular format.
 
 Example:
 ```text
