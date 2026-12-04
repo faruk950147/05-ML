@@ -1,12 +1,15 @@
-# Linear Regression — Full Notes
-
+# Linear Regression — Complete Notes
 ## Beginner → Intermediate → Advanced
 
 ---
 
 # 1. Regression Models
 
-```text
+Regression is a Supervised Machine Learning technique used to predict continuous numerical values.
+
+Important regression models available in Scikit-learn:
+
+```python
 LinearRegression
 Ridge
 Lasso
@@ -29,16 +32,16 @@ GammaRegressor
 
 # 2. What is Regression?
 
-Regression is a **Supervised Machine Learning technique** used to predict a **continuous numerical value**.
+Regression is a Supervised Machine Learning technique used to predict a continuous numerical value.
 
 Examples:
 
-• House Price Prediction
-• Salary Prediction
-• Temperature Prediction
-• Sales Prediction
-• Student Marks Prediction
-• Car Price Prediction
+- House Price Prediction
+- Salary Prediction
+- Temperature Prediction
+- Sales Prediction
+- Student Marks Prediction
+- Car Price Prediction
 
 Example:
 
@@ -57,13 +60,13 @@ Input  = Area
 Output = Price
 ```
 
-Because Price is a continuous numerical value, this is a Regression problem.
+Because Price is a numerical continuous target, this is a Regression problem.
 
 ---
 
 # 3. What is Linear Regression?
 
-Linear Regression finds a **linear relationship** between input X and output Y.
+Linear Regression is a supervised learning algorithm that models a linear relationship between input features and a numerical target.
 
 Basic equation:
 
@@ -105,7 +108,7 @@ Prediction = 25
 
 # 4. Simple Linear Regression
 
-Simple Linear Regression is used when there is **one independent variable**.
+Simple Linear Regression uses one independent variable to predict one dependent variable.
 
 Formula:
 
@@ -145,19 +148,22 @@ If a student studies 5 hours:
 
 Predicted marks = 100
 
+Note: This is a mathematical example, not a guarantee that real exam marks increase linearly with study hours.
+
 ---
 
 # 5. Independent and Dependent Variables
 
 ## Independent Variable
 
-The input used to make a prediction.
+The input variable used to make a prediction.
 
 Also called:
 
-• Feature
-• Predictor
-• X
+- Feature
+- Predictor
+- Input
+- X
 
 Example:
 
@@ -167,13 +173,13 @@ House Area
 
 ## Dependent Variable
 
-The value we want to predict.
+The numerical value we want to predict.
 
 Also called:
 
-• Target
-• Output
-• Y
+- Target
+- Output
+- Y
 
 Example:
 
@@ -194,12 +200,12 @@ Area → Price
 
 ## What is Slope?
 
-Slope (`m`) tells us how much the dependent variable (`Y`) changes when the independent variable (`X`) changes by 1 unit.
+Slope tells us how much the predicted Y changes when X increases by one unit.
 
-Linear Regression-formula:
+Formula:
 
 ```text
-m = Σ(xi − x̄)(yi − ȳ) / Σ(xi − x̄)²
+m = Σ[(xi - x̄)(yi - ȳ)] / Σ[(xi - x̄)²]
 ```
 
 Where:
@@ -211,8 +217,6 @@ yi = Individual Y value
 x̄ = Mean of X
 ȳ = Mean of Y
 ```
-
----
 
 ## Example
 
@@ -244,25 +248,35 @@ x̄ = 1500
 ȳ = 300
 ```
 
-### Step 3: Calculate the values
+### Step 3: Calculate Deviations
 
-Mean and Deviation Table
+| xi - x̄ | yi - ȳ | Product | Squared X deviation |
+|---:|---:|---:|---:|
+| -500 | -100 | 50000 | 250000 |
+| 0 | 0 | 0 | 0 |
+| 500 | 100 | 50000 | 250000 |
 
-xi - x̄           yi - ȳ         (xi - x̄)(yi - ȳ)      (xi - x̄)^2
-1000-1500=-500 | 200-300=-100 | (-500)(-100)=50,000 | (-500)^2=250,000 
-1500-1500=0    | 300-300=0    | (0)(0)=0            | (0)^2=0
-2000-1500=500  | 400-300=100  | (500)(100)=50,000   | (500)^2=250,000
+Calculate numerator:
 
+```text
+Σ[(xi - x̄)(yi - ȳ)]
 
-Total:
+= 50000 + 0 + 50000
 
-Σ(xi - x̄)(yi - ȳ) = 50,000 + 0 + 50,000
-                    = 100,000
+= 100000
+```
 
-Σ(xi - x̄)^2 = 250,000 + 0 + 250,000
-              = 500,000
+Calculate denominator:
 
-Therefore:
+```text
+Σ[(xi - x̄)²]
+
+= 250000 + 0 + 250000
+
+= 500000
+```
+
+Calculate slope:
 
 ```text
 m = 100000 / 500000
@@ -270,7 +284,7 @@ m = 100000 / 500000
 m = 0.2
 ```
 
-So:
+Therefore:
 
 ```text
 Slope = 0.2
@@ -278,11 +292,9 @@ Slope = 0.2
 
 ### Interpretation
 
-For every 1-unit increase in X, the predicted Y increases by approximately **0.2 units**, according to this model.
+For every 1-unit increase in X, the predicted Y increases by 0.2 units.
 
----
-
-## Python
+## Python Implementation
 
 ```python
 x = [1000, 1500, 2000]
@@ -303,18 +315,20 @@ denominator = sum(
 
 m = numerator / denominator
 
-print(m)
+print("Slope:", m)
 ```
 
 Output:
 
 ```text
-0.2
+Slope: 0.2
 ```
 
 ---
 
-# 7. Intercept
+# 7. Intercept (c)
+
+## What is Intercept?
 
 Intercept is the predicted value of Y when X = 0.
 
@@ -327,16 +341,12 @@ c = ȳ - mx̄
 Using the previous example:
 
 ```text
-x = [1000, 1500, 2000]
-
-y = [200, 300, 400]
-
 x̄ = 1500
 ȳ = 300
 m = 0.2
 ```
 
-Therefore:
+Calculation:
 
 ```text
 c = 300 - (0.2 × 1500)
@@ -346,13 +356,13 @@ c = 300 - 300
 c = 0
 ```
 
-So:
+Therefore:
 
 ```text
 Intercept = 0
 ```
 
-Therefore, the Linear Regression equation is:
+Final Regression Equation:
 
 ```text
 ŷ = mx + c
@@ -364,21 +374,11 @@ Therefore, the Linear Regression equation is:
 
 ### Interpretation
 
-When:
+When X = 0, the model predicts Y = 0.
 
-```text
-X = 0
-```
+The intercept is where the regression line crosses the Y-axis.
 
-the model predicts:
-
-```text
-Y = 0
-```
-
-The intercept is the point where the regression line crosses the Y-axis.
-
-Python:
+## Python
 
 ```python
 m = 0.2
@@ -387,13 +387,13 @@ y_mean = 300
 
 c = y_mean - m * x_mean
 
-print(c)
+print("Intercept:", c)
 ```
 
 Output:
 
 ```text
-0.0
+Intercept: 0.0
 ```
 
 ---
@@ -429,7 +429,7 @@ Then:
 
 Prediction = 500
 
-Python:
+## Python
 
 ```python
 m = 0.2
@@ -438,20 +438,20 @@ x = 2500
 
 prediction = m * x + c
 
-print(prediction)
+print("Prediction:", prediction)
 ```
 
 Output:
 
 ```text
-500.0
+Prediction: 500.0
 ```
 
 ---
 
 # 9. Residual / Error
 
-Residual is the difference between the actual and predicted values.
+Residual is the difference between the actual value and predicted value.
 
 Formula:
 
@@ -466,11 +466,12 @@ Actual = 100
 Predicted = 90
 ```
 
-Therefore:
+Calculation:
 
 ```text
 Residual = 100 - 90
-         = 10
+
+Residual = 10
 ```
 
 Python:
@@ -481,43 +482,50 @@ predicted = 90
 
 residual = actual - predicted
 
-print(residual)
+print("Residual:", residual)
 ```
 
 Output:
 
 ```text
-10
+Residual: 10
 ```
 
 Important:
 
 ```text
-Positive residual
-→ Actual > Predicted
+Positive residual:
+Actual > Predicted
 
-Negative residual
-→ Actual < Predicted
+Negative residual:
+Actual < Predicted
+
+Zero residual:
+Actual = Predicted
 ```
 
 ---
 
 # 10. Cost Function
 
-Cost Function measures how far predictions are from actual values.
+A Cost Function measures how far predictions are from actual values.
 
-The goal of Linear Regression is:
+The goal of Linear Regression is to minimize the cost function.
 
-```text
-Minimize Cost
-```
-
-A common cost function is MSE.
+A common cost function is Mean Squared Error (MSE).
 
 Formula:
 
 ```text
-J(m,c) = (1/n) Σ(yᵢ - ŷᵢ)²
+J(m,c) = (1/n) Σ(yi - ŷi)²
+```
+
+Where:
+
+```text
+n  = Number of observations
+yi = Actual value
+ŷi = Predicted value
 ```
 
 Example:
@@ -540,15 +548,16 @@ Errors:
 Squared errors:
 
 ```text
-4
-4
+(-2)² = 4
+2² = 4
 ```
 
-Therefore:
+Calculation:
 
 ```text
 MSE = (4 + 4) / 2
-    = 4
+
+MSE = 4
 ```
 
 Cost = 4
@@ -557,12 +566,12 @@ Cost = 4
 
 # 11. MAE — Mean Absolute Error
 
-MAE measures the average absolute error.
+MAE measures the average absolute difference between actual and predicted values.
 
 Formula:
 
 ```text
-MAE = (1/n) Σ|yᵢ - ŷᵢ|
+MAE = (1/n) Σ|yi - ŷi|
 ```
 
 Example:
@@ -582,14 +591,13 @@ Absolute errors:
 |20 - 18| = 2
 ```
 
-Therefore:
+Calculation:
 
 ```text
 MAE = (2 + 2) / 2
-    = 2
-```
 
 MAE = 2
+```
 
 Python:
 
@@ -601,33 +609,37 @@ y_pred = [12, 18]
 
 mae = mean_absolute_error(y_true, y_pred)
 
-print(mae)
+print("MAE:", mae)
 ```
 
 Output:
 
 ```text
-2.0
+MAE: 2.0
 ```
 
 Interpretation:
 
 ```text
 MAE = 0
-→ Perfect prediction
+→ Perfect predictions on these observations.
 
 Lower MAE
-→ Smaller average absolute error
+→ Smaller average absolute prediction error.
 ```
+
+MAE is expressed in the same unit as the target.
 
 ---
 
 # 12. MSE — Mean Squared Error
 
+MSE measures the average squared difference between actual and predicted values.
+
 Formula:
 
 ```text
-MSE = (1/n) Σ(yᵢ - ŷᵢ)²
+MSE = (1/n) Σ(yi - ŷi)²
 ```
 
 Example:
@@ -652,11 +664,12 @@ Squared errors:
 [4, 4]
 ```
 
-MSE:
+Calculation:
 
 ```text
 MSE = (4 + 4) / 2
-    = 4
+
+MSE = 4
 ```
 
 Python:
@@ -669,21 +682,20 @@ y_pred = [12, 18]
 
 mse = mean_squared_error(y_true, y_pred)
 
-print(mse)
+print("MSE:", mse)
 ```
 
 Output:
 
 ```text
-4.0
+MSE: 4.0
 ```
 
 Important:
 
-```text
-MSE penalizes large errors more heavily
-because the errors are squared.
-```
+MSE penalizes large errors more heavily because the errors are squared.
+
+MSE is expressed in squared target units.
 
 ---
 
@@ -703,7 +715,8 @@ Example:
 MSE = 4
 
 RMSE = √4
-     = 2
+
+RMSE = 2
 ```
 
 Python:
@@ -715,20 +728,20 @@ mse = 4
 
 rmse = math.sqrt(mse)
 
-print(rmse)
+print("RMSE:", rmse)
 ```
 
 Output:
 
 ```text
-2.0
+RMSE: 2.0
 ```
 
 Advantage:
 
-```text
 RMSE is expressed in the same unit as the target.
-```
+
+It penalizes large errors more heavily than MAE.
 
 ---
 
@@ -739,7 +752,15 @@ R² measures how much variation in the target is explained by the model relative
 Formula:
 
 ```text
-R² = 1 - [Σ(yᵢ - ŷᵢ)² / Σ(yᵢ - ȳ)²]
+R² = 1 - (SSres / SStot)
+```
+
+Where:
+
+```text
+SSres = Σ(yi - ŷi)²
+
+SStot = Σ(yi - ȳ)²
 ```
 
 Example:
@@ -752,34 +773,35 @@ Predicted:
 [12, 18, 28]
 ```
 
-Mean:
+Calculate mean:
 
 ```text
 ȳ = (10 + 20 + 30) / 3
-  = 20
+
+ȳ = 20
 ```
 
-SSE:
+Calculate SSres:
 
 ```text
-(10-12)² + (20-18)² + (30-28)²
+SSres = (10-12)² + (20-18)² + (30-28)²
 
-= 4 + 4 + 4
+      = 4 + 4 + 4
 
-= 12
+      = 12
 ```
 
-SST:
+Calculate SStot:
 
 ```text
-(10-20)² + (20-20)² + (30-20)²
+SStot = (10-20)² + (20-20)² + (30-20)²
 
-= 100 + 0 + 100
+      = 100 + 0 + 100
 
-= 200
+      = 200
 ```
 
-Therefore:
+Calculate R²:
 
 ```text
 R² = 1 - (12 / 200)
@@ -789,27 +811,28 @@ R² = 1 - (12 / 200)
    = 0.94
 ```
 
+Therefore:
+
+```text
 R² = 0.94
+```
 
 Interpretation:
 
 ```text
 R² = 1
-→ Perfect fit
+→ Perfect fit on the evaluated observations.
 
 R² = 0
-→ Same performance as predicting the mean
-  on that evaluation set
+→ Same performance as predicting the evaluation-set mean.
 
 R² < 0
-→ Worse than predicting the mean
+→ Worse than predicting the evaluation-set mean.
 ```
 
 Important:
 
-```text
-R² can be negative.
-```
+R² can be negative, especially when the model performs poorly on unseen data.
 
 Python:
 
@@ -821,20 +844,20 @@ y_pred = [12, 18, 28]
 
 r2 = r2_score(y_true, y_pred)
 
-print(r2)
+print("R2 Score:", r2)
 ```
 
 Output:
 
 ```text
-0.94
+R2 Score: 0.94
 ```
 
 ---
 
 # 15. Train-Test Split
 
-We divide data into:
+We divide a dataset into:
 
 ```text
 Training Data
@@ -863,9 +886,22 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 ```
 
+Explanation:
+
+```text
+test_size=0.2
+→ 20% testing data.
+
+Remaining 80%
+→ Training data.
+
+random_state=42
+→ Makes the split reproducible.
+```
+
 Why?
 
-Because we want to evaluate how the model performs on **unseen data**.
+We use testing data to evaluate how the model performs on unseen observations.
 
 ---
 
@@ -881,21 +917,21 @@ model = LinearRegression()
 model.fit(X_train, y_train)
 ```
 
-`fit()` means:
+Explanation:
 
 ```text
-Learn the relationship between X and Y
-from the training data.
+LinearRegression()
+→ Creates an Ordinary Least Squares regression model.
+
+fit()
+→ Learns the model parameters from training data.
 ```
 
 Important:
 
-```text
-LinearRegression()
-→ Ordinary Least Squares (OLS)
+Scikit-learn's LinearRegression uses Ordinary Least Squares (OLS).
 
 It does not use Gradient Descent by default.
-```
 
 ---
 
@@ -917,18 +953,18 @@ Predicted:
 [210, 290, 390]
 ```
 
-The model produces predictions for unseen X values.
+The model predicts target values using the input features.
 
 ---
 
 # 18. Coefficients
 
-A coefficient represents the change in the predicted target associated with a 1-unit increase in a feature, **holding the other features constant**.
+A coefficient represents the expected change in the predicted target when a feature increases by one unit, holding all other features constant.
 
 Python:
 
 ```python
-print(model.coef_)
+print("Coefficients:", model.coef_)
 ```
 
 Example:
@@ -937,19 +973,18 @@ Example:
 Coefficient = 0.2
 ```
 
-Interpretation in a one-feature model:
+For a one-feature model:
 
 ```text
 If X increases by 1 unit,
-predicted Y increases by approximately 0.2 units.
+predicted Y increases by 0.2 units.
 ```
 
-In multiple regression:
+For Multiple Linear Regression, each coefficient is interpreted while holding the other features constant.
 
-```text
-The interpretation is made while holding
-the other features constant.
-```
+Important:
+
+Coefficient interpretation describes the model's relationship. It does not automatically prove causation.
 
 ---
 
@@ -958,7 +993,7 @@ the other features constant.
 Python:
 
 ```python
-print(model.intercept_)
+print("Intercept:", model.intercept_)
 ```
 
 Example:
@@ -981,46 +1016,52 @@ The intercept is the predicted target when all input features are zero.
 
 ## What is Multiple Linear Regression?
 
-Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using multiple input features.
+Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using two or more input features.
 
-### Formula
+Formula:
 
 ```text
-y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ
+y = b0 + b1x1 + b2x2 + ... + bnxn
 ```
 
-### Explanation
+Explanation:
 
-- `y` → Output / Target we want to predict
-- `b₀` → Intercept (Bias)
-- `x₁, x₂, ..., xₙ` → Input Features
-- `b₁, b₂, ..., bₙ` → Coefficients / Weights
-- `n` → Total number of features
+```text
+y  → Output / Target
+b0 → Intercept (Bias)
+x1, x2, ..., xn → Input Features
+b1, b2, ..., bn → Coefficients / Weights
+n  → Total number of features
+```
 
 ## Real-World Example: House Price Prediction
 
 Suppose we want to predict house prices using two features:
 
-- Age → Age of the house
-- Size → Size of the house (sqft)
-- Price → House price (Target)
+```text
+Age  → Age of the house
+Size → Size of the house (sqft)
+Price → House price (Target)
+```
 
-### Dataset
+Dataset:
 
-| House | Age | Size (sqft)| Price  |
-|-------|-----|------------|--------|
-| 1     | 5   | 1000       | 300000 |
-| 2     | 10  | 1200       | 350000 |
-| 3     | 15  | 1500       | 425000 |
-| 4     | 20  | 1800       | 500000 |
-| 5     | 25  | 2000       | 550000 |
-| 6     | 8   | 1100       | 325000 |
-| 7     | 12  | 1400       | 400000 |
-| 8     | 18  | 1600       | 450000 |
-| 9     | 22  | 1900       | 525000 |
-| 10    | 30  | 2200       | 600000 |
+| House | Age | Size (sqft) | Price |
+|---:|---:|---:|---:|
+| 1 | 5 | 1000 | 300000 |
+| 2 | 10 | 1200 | 350000 |
+| 3 | 15 | 1500 | 425000 |
+| 4 | 20 | 1800 | 500000 |
+| 5 | 25 | 2000 | 550000 |
+| 6 | 8 | 1100 | 325000 |
+| 7 | 12 | 1400 | 400000 |
+| 8 | 18 | 1600 | 450000 |
+| 9 | 22 | 1900 | 525000 |
+| 10 | 30 | 2200 | 600000 |
 
-**Goal:** Predict the price of a new house.
+Goal:
+
+Predict the price of a new house.
 
 Given:
 
@@ -1029,7 +1070,158 @@ Age = 10
 Size = 1300
 ```
 
+## Mathematical Calculation
+
+Regression equation:
+
+```text
+Price = b0 + b1(Age) + b2(Size)
+```
+
+Normal Equation:
+
+```text
+β = (XᵀX)⁻¹XᵀY
+```
+
+Where:
+
+```text
+β = [b0, b1, b2]ᵀ
+```
+
+### Feature Matrix (X)
+
+```text
+X =
+
+[1   5   1000]
+[1  10   1200]
+[1  15   1500]
+[1  20   1800]
+[1  25   2000]
+[1   8   1100]
+[1  12   1400]
+[1  18   1600]
+[1  22   1900]
+[1  30   2200]
+```
+
+### Target Vector (Y)
+
+```text
+Y =
+
+[300000]
+[350000]
+[425000]
+[500000]
+[550000]
+[325000]
+[400000]
+[450000]
+[525000]
+[600000]
+```
+
+### Calculate XᵀX
+
+```text
+XᵀX =
+
+[   10      165       15700  ]
+[  165     3291      287700  ]
+[15700   287700    26110000  ]
+```
+
+### Calculate XᵀY
+
+```text
+XᵀY =
+
+[4425000]
+[80175000]
+[7312500000]
+```
+
+### Calculate Beta (β)
+
+Using the Normal Equation:
+
+```text
+β = (XᵀX)⁻¹XᵀY
+```
+
+The coefficients are:
+
+```text
+b0 = 50000
+b1 = 0
+b2 = 250
+```
+
+### Final Regression Equation
+
+```text
+Price = 50000 + 0(Age) + 250(Size)
+```
+
+Simplified:
+
+```text
+Price = 50000 + 250(Size)
+```
+
+### Prediction Calculation
+
+Given:
+
+```text
+Age = 10
+Size = 1300
+```
+
+Substitute:
+
+```text
+Price = 50000 + 0(10) + 250(1300)
+
+Price = 50000 + 0 + 325000
+
+Price = 375000
+```
+
+Final Prediction:
+
+```text
+Predicted Price = 375000
+```
+
+### Final Results
+
+```text
+Intercept (b0) = 50000
+
+Age Coefficient (b1) = 0
+
+Size Coefficient (b2) = 250
+
+Predicted Price = 375000
+```
+
+Conclusion:
+
+```text
+Price = 50000 + 0X1 + 250X2
+```
+
+In this particular dataset, Age has a zero coefficient because all target prices follow an exact linear relationship with Size.
+
+This does not mean Age is unimportant in real-world house-price prediction.
+
 ## Python Implementation
+
+### Step 1: Import Libraries
 
 ```python
 import pandas as pd
@@ -1038,6 +1230,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
 ```
+
+### Step 2: Create Dataset
 
 ```python
 data = {
@@ -1055,7 +1249,7 @@ df = pd.DataFrame(data)
 print(df)
 ```
 
-### Separate Features and Target
+### Step 3: Separate Features and Target
 
 ```python
 X = df[["Age", "Size"]]
@@ -1063,12 +1257,22 @@ X = df[["Age", "Size"]]
 y = df["Price"]
 ```
 
-- `X` → Input Features
-- `y` → Target Variable
+Explanation:
 
-Here, we have two input features: Age and Size.
+```text
+X → Input Features
 
-### Split Dataset
+y → Target Variable
+
+Features:
+Age
+Size
+
+Target:
+Price
+```
+
+### Step 4: Split Dataset
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
@@ -1079,13 +1283,20 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 ```
 
-**Explanation:**
+Explanation:
 
-- `test_size=0.2` → 20% Testing Data
-- Remaining 80% → Training Data
-- `random_state=42` → Ensures reproducible splitting
+```text
+test_size=0.2
+→ 20% Testing Data
 
-### Create and Train Model
+Remaining 80%
+→ Training Data
+
+random_state=42
+→ Reproducible splitting
+```
+
+### Step 5: Create and Train Model
 
 ```python
 model = LinearRegression()
@@ -1093,13 +1304,19 @@ model = LinearRegression()
 model.fit(X_train, y_train)
 ```
 
-**Explanation:**
+Explanation:
 
-- `LinearRegression()` → Creates the ML model.
-- `fit()` → Trains the model using training data.
-- The model automatically learns the coefficients and intercept.
+```text
+LinearRegression()
+→ Creates the model.
 
-### Get Coefficients and Intercept
+fit()
+→ Trains the model.
+
+The model learns the coefficients and intercept.
+```
+
+### Step 6: Get Coefficients and Intercept
 
 ```python
 print("Intercept:", model.intercept_)
@@ -1107,23 +1324,21 @@ print("Intercept:", model.intercept_)
 print("Coefficients:", model.coef_)
 ```
 
-Suppose the learned parameters are:
+Expected values, approximately:
 
 ```text
-b₀ = 100000
-b₁ = 5000
-b₂ = 200
+Intercept: 50000
+
+Coefficients: [0, 250]
 ```
 
-Then the equation becomes:
+The coefficient order follows the feature order:
 
 ```text
-Price = 100000 + 5000(Age) + 200(Size)
+Age, Size
 ```
 
-###  Make Prediction
-
-Let's predict the price of a new house.
+### Step 7: Make Prediction
 
 ```python
 new_house = pd.DataFrame({
@@ -1136,25 +1351,33 @@ prediction = model.predict(new_house)
 print("Predicted Price:", prediction[0])
 ```
 
-### Manual Calculation
-
-Using the illustrative coefficients:
+Output:
 
 ```text
-Price = 100000 + 5000(10) + 200(1300)
-
-      = 100000 + 50000 + 260000
-
-      = 410000
+Predicted Price: 375000.0
 ```
 
-**Predicted Price = 410000**
+### Step 8: Manual Calculation
 
-> Note: This is an illustrative calculation. Actual predictions use the coefficients learned from the training dataset.
+Using the learned coefficients:
 
-## Model Evaluation
+```text
+b0 = 50000
+b1 = 0
+b2 = 250
+```
 
-We can evaluate the model using MAE and R² Score.
+Calculation:
+
+```text
+Price = 50000 + 0(10) + 250(1300)
+
+Price = 50000 + 0 + 325000
+
+Price = 375000
+```
+
+### Step 9: Model Evaluation
 
 ```python
 y_pred = model.predict(X_test)
@@ -1172,132 +1395,25 @@ print("MAE:", mae)
 print("R2 Score:", r2)
 ```
 
-### Evaluation Metrics
+Because the dataset follows an exact linear relationship:
 
-| Metric | Description |
-|---|---|
-| MAE | Measures the average absolute prediction error. |
-| R² Score | Measures how much variation in the target is explained by the model. |
+```text
+MAE = 0
 
-## Complete Python Code
-
-```python
-import pandas as pd
-
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, r2_score
-
-# 1. Create Dataset
-data = {
-    "Age": [5, 10, 15, 20, 25, 8, 12, 18, 22, 30],
-    "Size": [1000, 1200, 1500, 1800, 2000,
-             1100, 1400, 1600, 1900, 2200],
-    "Price": [300000, 350000, 425000, 500000, 550000,
-              325000, 400000, 450000, 525000, 600000]
-}
-
-df = pd.DataFrame(data)
-
-# 2. Separate Features and Target
-X = df[["Age", "Size"]]
-y = df["Price"]
-
-# 3. Split Dataset
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
-
-# 4. Create Model
-model = LinearRegression()
-
-# 5. Train Model
-model.fit(X_train, y_train)
-
-# 6. Display Model Parameters
-print("Intercept:", model.intercept_)
-print("Coefficients:", model.coef_)
-
-# 7. Test Prediction
-y_pred = model.predict(X_test)
-
-print("Predictions:", y_pred)
-
-# 8. Model Evaluation
-print("MAE:", mean_absolute_error(y_test, y_pred))
-print("R2 Score:", r2_score(y_test, y_pred))
-
-# 9. Predict New House Price
-new_house = pd.DataFrame({
-    "Age": [10],
-    "Size": [1300]
-})
-
-prediction = model.predict(new_house)
-
-print("New House Price:", prediction[0])
+R² = 1
 ```
 
-## How Multiple Linear Regression Works
-
-1. Collect the dataset.
-2. Separate input features (X) and target (y).
-3. Split the dataset into training and testing data.
-4. Create a Linear Regression model.
-5. Train the model using `fit()`.
-6. The model learns coefficients and intercept.
-7. Predict new values using `predict()`.
-8. Evaluate model performance.
-
-## Practice Problem
-
-Use the following dataset to build a Multiple Linear Regression model.
-
-### Dataset
-
-| Experience (Years) | Projects | Salary |
-|---:|---:|---:|
-| 1 | 2 | 15000 |
-| 2 | 3 | 20000 |
-| 3 | 4 | 28000 |
-| 4 | 5 | 35000 |
-| 5 | 7 | 45000 |
-| 6 | 8 | 52000 |
-
-### Tasks
-
-1. Create a Pandas DataFrame.
-2. Separate Features (X) and Target (y).
-3. Split the dataset into training and testing data.
-4. Create a Linear Regression model.
-5. Train the model using `fit()`.
-6. Predict salary using `predict()`.
-7. Evaluate the model using MAE and R² Score.
-8. Predict salary for a person with 3 years of experience and 5 projects.
-
-## Important Notes
-
-- Simple Linear Regression → Uses one input feature.
-- Multiple Linear Regression → Uses two or more input features.
-- `fit()` → Trains the model.
-- `predict()` → Makes predictions.
-- `coef_` → Returns learned coefficients.
-- `intercept_` → Returns the intercept.
-
-### Applications
-
-- House Price Prediction
-- Salary Prediction
-- Sales Forecasting
-- Business Revenue Prediction
-- Demand Forecasting
+The train-test split does not change this exact relationship.
 
 ---
 
 # Intermediate Level
+
 # 21. Vector Form
 
-Multiple Linear Regression can be represented as:
+Multiple Linear Regression can be represented using matrix notation.
+
+Formula:
 
 ```text
 Y = Xβ + ε
@@ -1316,6 +1432,7 @@ Example:
 
 ```text
 Y =
+
 [200
  300
  400]
@@ -1325,24 +1442,28 @@ Feature matrix including an intercept column:
 
 ```text
 X =
-[1000 1
- 1500 1
- 2000 1]
+
+[1  1000]
+[1  1500]
+[1  2000]
 ```
 
 Coefficient vector:
 
 ```text
 β =
-[0.2
- 0]
+
+[0
+ 0.2]
 ```
 
 Calculation:
 
 ```text
 1000(0.2) + 1(0) = 200
+
 1500(0.2) + 1(0) = 300
+
 2000(0.2) + 1(0) = 400
 ```
 
@@ -1373,30 +1494,40 @@ Formula:
 Given:
 
 ```text
-X = [1 1
-     1 2
-     1 3]
+X =
 
-Y = [2
-     4
-     5]
+[1  1]
+[1  2]
+[1  3]
 ```
-
-Step 1: Transpose X
 
 ```text
-Xᵀ = [1 1 1
-      1 2 3]
+Y =
+
+[2
+ 4
+ 5]
 ```
 
-Step 2: Calculate XᵀX
+### Step 1: Transpose X
 
 ```text
-XᵀX = [3  6
-       6 14]
+Xᵀ =
+
+[1  1  1]
+[1  2  3]
 ```
 
-Step 3: Calculate (XᵀX)⁻¹
+### Step 2: Calculate XᵀX
+
+```text
+XᵀX =
+
+[3   6]
+[6  14]
+```
+
+### Step 3: Calculate Determinant
 
 ```text
 det(XᵀX) = (3 × 14) - (6 × 6)
@@ -1406,108 +1537,138 @@ det(XᵀX) = (3 × 14) - (6 × 6)
          = 6
 ```
 
+### Step 4: Calculate Inverse
+
 ```text
-(XᵀX)⁻¹ = 1/6 × [14  -6
-                  -6   3]
+(XᵀX)⁻¹ = 1/6 ×
+
+[14  -6]
+[-6   3]
+```
+
+Simplified:
+
+```text
+(XᵀX)⁻¹ =
+
+[7/3  -1]
+[-1    1/2]
+```
+
+### Step 5: Calculate XᵀY
+
+```text
+XᵀY =
+
+[1  1  1]   [2]
+[1  2  3] × [4]
+             [5]
 ```
 
 ```text
-(XᵀX)⁻¹ = [7/3  -1
-           -1    1/2]
+XᵀY =
+
+[11]
+[25]
 ```
 
-Step 4: Calculate XᵀY
-
-```text
-XᵀY = [1 1 1     [2
-       1 2 3]  ×   4
-                    5]
-```
-
-```text
-XᵀY = [11
-       25]
-```
-
-Step 5: Calculate β
+### Step 6: Calculate Beta
 
 ```text
 β = (XᵀX)⁻¹XᵀY
 ```
 
 ```text
-β = [7/3  -1     [11
-     -1    1/2] × 25]
+β =
+
+[7/3  -1  ]   [11]
+[-1    1/2] × [25]
 ```
 
 ```text
-β = [(7/3 × 11) - 25
-     (-1 × 11) + (1/2 × 25)]
+b0 = (7/3 × 11) - 25
+
+   = 77/3 - 75/3
+
+   = 2/3
 ```
 
 ```text
-β = [2/3
-     3/2]
+b1 = (-1 × 11) + (1/2 × 25)
+
+   = -11 + 12.5
+
+   = 1.5
 ```
 
-Final Answer:
+Final coefficients:
 
 ```text
-β = [2/3
-     3/2]
+β =
+
+[2/3]
+[3/2]
 ```
 
 Therefore:
 
 ```text
-y = 2/3 + (3/2)x
+y = 2/3 + 1.5x
 ```
 
 ---
 
 # 23. Intercept Column
 
-In Linear Regression, X normally includes a column of ones for the intercept.
+In Linear Regression, the feature matrix normally includes a column of ones for the intercept.
 
 Example:
 
 ```text
 X =
-[1 1000
- 1 1500
- 1 2000]
+
+[1  1000]
+[1  1500]
+[1  2000]
 ```
 
 Where:
 
 ```text
-Column 0 = Intercept
-Column 1 = House Area
+Column 1 → Intercept
+Column 2 → House Area
 ```
 
-The coefficient vector follows the same order:
+Coefficient vector:
 
 ```text
 β =
-[Intercept
- Slope]
+
+[Intercept]
+[Slope]
 ```
 
-Note: The intercept column can also be placed last, provided the coefficient order matches.
+Important:
+
+The position of the intercept column must match the coefficient order.
+
+In Scikit-learn, LinearRegression automatically handles the intercept by default.
 
 ---
 
 # 24. Advantages of Normal Equation
 
-1. No learning rate required.
-2. No iterative updates required.
-3. Directly calculates model coefficients.
+1. No learning rate is required.
+2. No iterative parameter updates are required.
+3. Directly calculates OLS coefficients.
+4. Useful for understanding the mathematical solution of Linear Regression.
 
 # 25. Disadvantages of Normal Equation
 
 1. Computational cost increases with many features.
 2. Matrix inversion can be expensive.
-3. Singular matrices do not have a direct inverse.
+3. A singular matrix does not have an ordinary inverse.
+4. Can be numerically unstable when features are poorly conditioned.
 
 Important:
 
@@ -1515,16 +1676,17 @@ Important:
 (XᵀX)⁻¹
 ```
 
-Requires XᵀX to be invertible.
+requires XᵀX to be invertible.
 
-If it is singular, a pseudoinverse or another suitable numerical method can be used.
+If it is singular, a pseudoinverse or another numerical method can be used.
 
-In practical Machine Learning, QR decomposition or SVD is often preferred over explicitly calculating the inverse.
+In practical Machine Learning, QR decomposition or SVD is often preferred over explicitly calculating the matrix inverse.
 
+---
 
-# 23. Gradient Descent
+# 26. Gradient Descent
 
-Gradient Descent is an iterative optimization algorithm.
+Gradient Descent is an iterative optimization algorithm used to minimize a cost function.
 
 Goal:
 
@@ -1544,6 +1706,7 @@ Where:
 
 ```text
 α = Learning Rate
+J = Cost Function
 ```
 
 Example:
@@ -1552,24 +1715,25 @@ Example:
 Current m = 1
 
 Gradient = 4
+
 Learning Rate = 0.1
 ```
 
-Then:
+Calculation:
 
 ```text
 New m = 1 - 0.1(4)
 
-      = 0.6
+New m = 0.6
 ```
 
 The parameter moves in the direction that reduces the cost.
 
 ---
 
-# 24. Learning Rate
+# 27. Learning Rate
 
-Learning Rate controls the size of each update.
+Learning Rate controls the size of each parameter update.
 
 Example:
 
@@ -1577,7 +1741,7 @@ Example:
 Learning Rate = 0.01
 ```
 
-Small update.
+This produces relatively small updates.
 
 Large learning rate:
 
@@ -1593,37 +1757,37 @@ Very small learning rate:
 0.000001
 ```
 
-May converge very slowly.
+May make convergence very slow.
 
 ---
 
-# 25. Partial Derivative
+# 28. Partial Derivatives
 
-MSE:
+For Mean Squared Error:
 
 ```text
-J(m,c) = (1/n)Σ(yᵢ - ŷᵢ)²
+J(m,c) = (1/n)Σ(yi - ŷi)²
 ```
 
-Since:
+Where:
 
 ```text
-ŷᵢ = mxᵢ + c
+ŷi = mxi + c
 ```
 
 Derivative with respect to m:
 
 ```text
-∂J/∂m = -(2/n)Σxᵢ(yᵢ - ŷᵢ)
+∂J/∂m = -(2/n)Σxi(yi - ŷi)
 ```
 
 Derivative with respect to c:
 
 ```text
-∂J/∂c = -(2/n)Σ(yᵢ - ŷᵢ)
+∂J/∂c = -(2/n)Σ(yi - ŷi)
 ```
 
-Why `2`?
+Why 2?
 
 Because:
 
@@ -1631,17 +1795,17 @@ Because:
 d(x²)/dx = 2x
 ```
 
-Why negative sign?
+Why the negative sign?
 
 Because:
 
 ```text
-d(y - mx - c)/dm = -x
+d(yi - mxi - c)/dm = -xi
 ```
 
 ---
 
-# 26. Feature Scaling
+# 29. Feature Scaling
 
 Feature Scaling puts features into comparable numerical ranges.
 
@@ -1649,6 +1813,7 @@ Two common methods:
 
 ```text
 Standardization
+
 Min-Max Scaling
 ```
 
@@ -1656,10 +1821,11 @@ Example:
 
 ```text
 Age = 25
+
 Salary = 500000
 ```
 
-The scales are very different.
+These features have very different numerical scales.
 
 Scaling is especially useful for optimization-based models such as:
 
@@ -1668,7 +1834,7 @@ SGDRegressor
 PassiveAggressiveRegressor
 ```
 
-and is generally important for regularized models such as:
+It is also important for regularized models such as:
 
 ```text
 Ridge
@@ -1680,7 +1846,9 @@ Tree-based models usually do not require feature scaling.
 
 ---
 
-# 27. Standardization
+# 30. Standardization
+
+Standardization transforms a feature using its mean and standard deviation.
 
 Formula:
 
@@ -1703,6 +1871,7 @@ from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 
 X_train_scaled = scaler.fit_transform(X_train)
+
 X_test_scaled = scaler.transform(X_test)
 ```
 
@@ -1716,11 +1885,13 @@ transform()
 → Test data
 ```
 
-Never fit the scaler separately on the test set.
+Never fit the scaler separately on the test data.
 
 ---
 
-# 28. Min-Max Scaling
+# 31. Min-Max Scaling
+
+Min-Max Scaling transforms values into a specified range, normally 0 to 1.
 
 Formula:
 
@@ -1732,16 +1903,18 @@ Example:
 
 ```text
 x = 50
+
 min = 0
+
 max = 100
 ```
 
-Therefore:
+Calculation:
 
 ```text
 x' = (50 - 0) / (100 - 0)
 
-   = 0.5
+x' = 0.5
 ```
 
 Python:
@@ -1752,25 +1925,24 @@ from sklearn.preprocessing import MinMaxScaler
 scaler = MinMaxScaler()
 
 X_train_scaled = scaler.fit_transform(X_train)
+
 X_test_scaled = scaler.transform(X_test)
 ```
 
 Important:
 
-```text
-Fit only on training data.
-```
+Fit the scaler only on training data.
 
 ---
 
-# 29. Polynomial Regression
+# 32. Polynomial Regression
 
-Polynomial Regression is useful when the relationship between variables is nonlinear.
+Polynomial Regression is useful when the relationship between variables is curved rather than adequately represented by a straight line.
 
 Formula:
 
 ```text
-y = b₀ + b₁x + b₂x² + ... + bₙxⁿ
+y = b0 + b1x + b2x² + ... + bnxⁿ
 ```
 
 Example:
@@ -1790,9 +1962,9 @@ Then:
 ```text
 y = 2 + 3(2) + 2²
 
-  = 2 + 6 + 4
+y = 2 + 6 + 4
 
-  = 12
+y = 12
 ```
 
 Python:
@@ -1812,14 +1984,13 @@ model.fit(X_poly, y)
 
 Important:
 
-```text
-Polynomial Regression is still a linear model
-with respect to its coefficients.
-```
+Polynomial Regression is still linear with respect to its coefficients, even though it models a nonlinear relationship with the original input variable.
+
+For a proper train-test workflow, fit the polynomial transformer on training data only.
 
 ---
 
-# 30. Underfitting
+# 33. Underfitting
 
 Underfitting occurs when a model is too simple to capture the underlying pattern.
 
@@ -1835,18 +2006,20 @@ Symptoms:
 
 ```text
 Training Error → High
-Testing Error  → High
+
+Testing Error → High
 ```
 
 Solutions:
 
-• Add useful features
-• Increase model complexity appropriately
-• Reduce excessive regularization
+- Add useful features.
+- Increase model complexity appropriately.
+- Reduce excessive regularization.
+- Improve feature engineering.
 
 ---
 
-# 31. Overfitting
+# 34. Overfitting
 
 Overfitting occurs when a model learns the training data too closely, including noise.
 
@@ -1854,20 +2027,22 @@ Symptoms:
 
 ```text
 Training Error → Very Low
-Testing Error  → High
+
+Testing Error → High
 ```
 
 Solutions:
 
-• Regularization
-• More training data
-• Cross Validation
-• Feature selection
-• Reduce model complexity
+- Regularization
+- More representative training data
+- Cross Validation
+- Feature Selection
+- Reduce model complexity
+- Remove data leakage
 
 ---
 
-# 32. Bias and Variance
+# 35. Bias and Variance
 
 High Bias:
 
@@ -1893,13 +2068,17 @@ Example:
 Too Simple
 → High Bias
 
-Too Complex
+Too Sensitive to Training Data
 → High Variance
 ```
 
+Important:
+
+Regression intercept (bias) and the bias-variance concept are two different meanings of the word bias.
+
 ---
 
-# 33. Cross Validation
+# 36. Cross Validation
 
 Cross Validation evaluates a model across multiple train-validation splits.
 
@@ -1907,7 +2086,7 @@ K-Fold Example:
 
 ```text
 Dataset
-   ↓
+
 Fold 1
 Fold 2
 Fold 3
@@ -1915,12 +2094,15 @@ Fold 4
 Fold 5
 ```
 
-Each fold becomes validation data once.
+Each fold becomes validation data once, while the remaining folds are used for training.
 
 Python:
 
 ```python
 from sklearn.model_selection import cross_val_score
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
 
 scores = cross_val_score(
     model,
@@ -1930,8 +2112,9 @@ scores = cross_val_score(
     scoring="r2"
 )
 
-print(scores)
-print(scores.mean())
+print("Scores:", scores)
+
+print("Mean R2:", scores.mean())
 ```
 
 Example output:
@@ -1942,11 +2125,13 @@ Example output:
 Mean = 0.828
 ```
 
-Cross-validation helps estimate how the model may generalize, but it does not replace a final untouched test set when one is needed.
+Cross Validation helps estimate generalization performance.
+
+For a final unbiased evaluation, keep a separate untouched test set when appropriate.
 
 ---
 
-# 34. Regularization
+# 37. Regularization
 
 Regularization adds a penalty to the loss function to control model complexity.
 
@@ -1967,29 +2152,17 @@ Regularization is commonly used to reduce overfitting and control large coeffici
 
 ---
 
-# 35. Ridge Regression
+# 38. Ridge Regression
 
 Ridge uses L2 regularization.
 
 Conceptually:
 
 ```text
-Loss = MSE + λΣβ²
+Loss = MSE + αΣβj²
 ```
 
-Ridge penalizes large coefficients and usually shrinks them toward zero.
-
-Example:
-
-```text
-Original coefficient:
-
-β = 10
-
-Squared penalty term:
-
-10² = 100
-```
+Ridge penalizes large coefficients and generally shrinks them toward zero.
 
 Python:
 
@@ -2001,7 +2174,12 @@ model = Ridge(alpha=1.0)
 model.fit(X_train, y_train)
 ```
 
-`alpha` controls regularization strength.
+Explanation:
+
+```text
+alpha
+→ Regularization strength
+```
 
 Interpretation:
 
@@ -2013,29 +2191,23 @@ Lower alpha
 → Weaker regularization
 ```
 
+Ridge generally does not make coefficients exactly zero.
+
 ---
 
-# 36. Lasso Regression
+# 39. Lasso Regression
 
 Lasso uses L1 regularization.
 
 Formula:
 
 ```text
-Loss = MSE + λΣ|β|
-```
-
-Example:
-
-```text
-β₁ = 10
-β₂ = 0.2
-β₃ = 0
+Loss = MSE + αΣ|βj|
 ```
 
 Lasso can make some coefficients exactly zero.
 
-Therefore Lasso can perform:
+Therefore, it can perform:
 
 ```text
 Feature Selection
@@ -2053,7 +2225,7 @@ model.fit(X_train, y_train)
 
 ---
 
-# 37. ElasticNet
+# 40. ElasticNet
 
 ElasticNet combines L1 and L2 regularization.
 
@@ -2062,8 +2234,8 @@ Conceptually:
 ```text
 Loss =
 MSE
-+ L1 penalty
-+ L2 penalty
++ L1 Penalty
++ L2 Penalty
 ```
 
 Python:
@@ -2079,7 +2251,15 @@ model = ElasticNet(
 model.fit(X_train, y_train)
 ```
 
-`l1_ratio` controls the mixture between L1 and L2.
+Explanation:
+
+```text
+alpha
+→ Overall regularization strength
+
+l1_ratio
+→ Controls the mixture of L1 and L2
+```
 
 Conceptually:
 
@@ -2093,33 +2273,35 @@ l1_ratio = 0
 
 ---
 
-# 38. Ridge vs Lasso vs ElasticNet
+# 41. Ridge vs Lasso vs ElasticNet
 
 ```text
 Ridge
 ↓
-L2
+L2 Regularization
 ↓
 Shrinks coefficients
 
 Lasso
 ↓
-L1
+L1 Regularization
 ↓
-Can make coefficients exactly 0
+Can make coefficients exactly zero
 
 ElasticNet
 ↓
-L1 + L2
+L1 + L2 Regularization
 ↓
 Combines both approaches
 ```
 
 ---
 
-# 39. Hyperparameters
+# 42. Hyperparameters
 
-Hyperparameters are values selected before or during the model-selection process and are not learned as ordinary model coefficients from each training fit.
+Hyperparameters are values configured before training or selected through model selection.
+
+They are different from ordinary model coefficients learned during training.
 
 Examples:
 
@@ -2133,6 +2315,10 @@ alpha
 ElasticNet:
 alpha
 l1_ratio
+
+Random Forest:
+n_estimators
+max_depth
 ```
 
 Example:
@@ -2151,11 +2337,11 @@ is a hyperparameter.
 
 ---
 
-# 40. Grid Search
+# 43. Grid Search
 
 GridSearchCV searches through specified hyperparameter combinations using cross-validation.
 
-Example:
+Python:
 
 ```python
 from sklearn.model_selection import GridSearchCV
@@ -2174,7 +2360,7 @@ grid = GridSearchCV(
 
 grid.fit(X_train, y_train)
 
-print(grid.best_params_)
+print("Best Parameters:", grid.best_params_)
 ```
 
 Example output:
@@ -2183,20 +2369,17 @@ Example output:
 {'alpha': 10}
 ```
 
-Important:
-
-```text
-The selected parameter depends on the data,
-CV strategy, and scoring metric.
-```
+The selected parameter depends on the data, cross-validation strategy and scoring metric.
 
 ---
 
-# 41. Randomized Search
+# 44. Randomized Search
 
 RandomizedSearchCV samples a specified number of hyperparameter combinations instead of evaluating every possible combination.
 
-Useful when there are many hyperparameters or very large search spaces.
+Useful when the search space is large.
+
+Python:
 
 ```python
 from sklearn.model_selection import RandomizedSearchCV
@@ -2216,13 +2399,15 @@ search = RandomizedSearchCV(
 )
 
 search.fit(X_train, y_train)
+
+print("Best Parameters:", search.best_params_)
 ```
 
 ---
 
 # Advanced Level
 
-# 42. Bayesian Ridge
+# 45. Bayesian Ridge
 
 BayesianRidge applies Bayesian principles to linear regression.
 
@@ -2240,19 +2425,17 @@ model.fit(X_train, y_train)
 
 Useful for:
 
-```text
-Regularized linear modeling
-Small/medium datasets
-Situations where uncertainty estimates are useful
-```
+- Regularized linear modeling
+- Situations where uncertainty estimates are useful
+- Small and medium-sized datasets
 
 ---
 
-# 43. Huber Regressor
+# 46. Huber Regressor
 
 HuberRegressor is a robust regression model.
 
-It is less sensitive to outliers than ordinary least-squares regression because it uses a loss function that behaves differently for large residuals.
+It is less sensitive to large residuals than ordinary least-squares regression.
 
 Example:
 
@@ -2266,11 +2449,11 @@ Data:
 1000
 ```
 
-`1000` is an extreme observation.
+The value 1000 is an extreme observation.
 
 Ordinary Linear Regression can be strongly affected by it.
 
-Huber Regression reduces the influence of large residuals.
+Huber Regression reduces the influence of large residuals through its loss function.
 
 Python:
 
@@ -2284,7 +2467,7 @@ model.fit(X_train, y_train)
 
 ---
 
-# 44. RANSAC Regressor
+# 47. RANSAC Regressor
 
 RANSAC means:
 
@@ -2292,72 +2475,57 @@ RANSAC means:
 Random Sample Consensus
 ```
 
-It repeatedly fits a model to subsets of data and tries to find a model supported by a large group of observations.
+It repeatedly fits models to subsets of data and attempts to find a model supported by a large group of observations.
 
 Observations that do not fit the consensus model can be treated as outliers.
-
-Example:
-
-```text
-Normal points:
-
-10
-20
-30
-40
-
-Outlier:
-
-500
-```
-
-RANSAC can identify observations that are inconsistent with the main model.
 
 Python:
 
 ```python
 from sklearn.linear_model import RANSACRegressor
 
-model = RANSACRegressor()
+model = RANSACRegressor(
+    random_state=42
+)
 
 model.fit(X_train, y_train)
 ```
 
+Useful when the dataset contains substantial outliers.
+
 ---
 
-# 45. Theil-Sen Regressor
+# 48. Theil-Sen Regressor
 
-Theil-Sen is a robust regression method.
+TheilSenRegressor is a robust regression method.
 
-It is less sensitive to individual extreme observations than ordinary least squares.
+It is less sensitive to individual extreme observations than ordinary least squares under suitable conditions.
 
 Python:
 
 ```python
 from sklearn.linear_model import TheilSenRegressor
 
-model = TheilSenRegressor()
+model = TheilSenRegressor(
+    random_state=42
+)
 
 model.fit(X_train, y_train)
 ```
 
-Useful when:
-
-```text
-Dataset contains outliers
-```
+Useful when robust coefficient estimation is needed.
 
 ---
 
-# 46. SGDRegressor
+# 49. SGDRegressor
 
 SGDRegressor uses Stochastic Gradient Descent.
 
 It is useful for:
 
-• Large datasets
-• Online learning
-• Incremental learning
+- Large datasets
+- Online learning
+- Incremental learning
 
 Python:
 
@@ -2375,24 +2543,20 @@ model.fit(X_train, y_train)
 Concept:
 
 ```text
-Traditional Batch Gradient Descent
-→ Uses the whole training dataset for each update
+Batch Gradient Descent
+→ Uses the whole training dataset for each update.
 
 Stochastic Gradient Descent
-→ Uses individual samples for updates
+→ Uses individual samples for updates.
 ```
-
-In practice, SGD-based training can use mini-batch-like implementations or sample sequences depending on the algorithm/framework.
 
 Important:
 
-```text
 Feature scaling is usually important for SGDRegressor.
-```
 
 ---
 
-# 47. PassiveAggressiveRegressor
+# 50. PassiveAggressiveRegressor
 
 PassiveAggressiveRegressor is an online learning algorithm.
 
@@ -2400,10 +2564,10 @@ Basic idea:
 
 ```text
 Prediction is sufficiently correct
-→ Little/no update
+→ Little or no update.
 
 Prediction violates the desired loss tolerance
-→ Larger update
+→ Model updates.
 ```
 
 Python:
@@ -2420,15 +2584,13 @@ model.fit(X_train, y_train)
 
 Useful for:
 
-```text
-Streaming data
-Online learning
-Incremental learning scenarios
-```
+- Streaming data
+- Online learning
+- Incremental learning scenarios
 
 ---
 
-# 48. Quantile Regression
+# 51. Quantile Regression
 
 Quantile Regression predicts a specific conditional quantile.
 
@@ -2448,7 +2610,7 @@ Example:
 quantile = 0.5
 ```
 
-means median prediction.
+This models the conditional median.
 
 Python:
 
@@ -2472,16 +2634,16 @@ Salary Prediction
 → Median conditional salary
 
 0.9 quantile
-→ Upper conditional quantile
+→ Upper conditional salary quantile
 ```
 
 ---
 
-# 49. Tweedie Regressor
+# 52. Tweedie Regressor
 
 TweedieRegressor is a Generalized Linear Model (GLM).
 
-It is useful for certain non-negative target distributions.
+It supports different Tweedie distributions depending on the selected power parameter.
 
 Python:
 
@@ -2498,37 +2660,25 @@ model.fit(X_train, y_train)
 
 Example applications:
 
-```text
-Insurance claims
-Claim-related amounts
-Other non-negative outcomes
-```
+- Insurance claims
+- Claim-related amounts
+- Certain non-negative financial outcomes
 
-The appropriate `power` depends on the assumed Tweedie distribution and data-generating process.
+The appropriate power parameter depends on the target distribution and problem.
 
 ---
 
-# 50. Poisson Regressor
+# 53. Poisson Regressor
 
 PoissonRegressor is a Generalized Linear Model designed for count-type targets.
 
 Examples:
 
-```text
-Number of customers
-Number of calls
-Number of accidents
-Number of claims
-Number of events
-```
-
-Example:
-
-```text
-Hours = 5
-
-Predicted calls = 12
-```
+- Number of customers
+- Number of calls
+- Number of accidents
+- Number of claims
+- Number of events
 
 Python:
 
@@ -2542,33 +2692,20 @@ model.fit(X_train, y_train)
 
 Important:
 
-```text
-Poisson regression is designed for non-negative count-type
-outcomes and is based on the Poisson distribution.
-```
+Poisson regression is designed for non-negative count-type outcomes and uses the Poisson distribution.
 
 ---
 
-# 51. Gamma Regressor
+# 54. Gamma Regressor
 
 GammaRegressor is a Generalized Linear Model for positive continuous target values under suitable distributional assumptions.
 
 Examples:
 
-```text
-Insurance claim severity
-Medical cost
-Transaction amount
-Duration
-```
-
-Example:
-
-```text
-Age = 35
-
-Predicted medical cost = 25000
-```
+- Insurance claim severity
+- Medical costs
+- Transaction amounts
+- Duration
 
 Python:
 
@@ -2582,18 +2719,15 @@ model.fit(X_train, y_train)
 
 Important:
 
-```text
-Gamma regression is appropriate for positive continuous outcomes,
-not zero/negative target values.
-```
+Gamma regression is suitable for positive continuous outcomes, not zero or negative target values.
 
 ---
 
-# 52. Generalized Linear Models — GLM
+# 55. Generalized Linear Models (GLM)
 
 GLM extends ordinary linear regression by allowing different response distributions and link functions.
 
-Important models:
+Important Scikit-learn models:
 
 ```text
 PoissonRegressor
@@ -2610,13 +2744,13 @@ Count data
 Positive continuous data
 → Gamma
 
-Certain non-negative / compound distributions
+Certain non-negative distributions
 → Tweedie
 ```
 
 ---
 
-# 53. Linear Regression Assumptions
+# 56. Linear Regression Assumptions
 
 Important classical assumptions include:
 
@@ -2625,48 +2759,42 @@ Important classical assumptions include:
 2. Independence
 3. Homoscedasticity
 4. Appropriate residual distribution
-5. No severe multicollinearity
+5. No perfect multicollinearity
 ```
 
-These assumptions matter particularly for:
+These assumptions are particularly important for:
 
-```text
-Coefficient interpretation
-Statistical inference
-Confidence intervals
-Hypothesis testing
-```
+- Coefficient interpretation
+- Statistical inference
+- Confidence intervals
+- Hypothesis testing
 
-For prediction, model performance should also be evaluated empirically on appropriate validation/test data.
+For prediction, model performance should also be evaluated empirically on appropriate validation and test data.
 
 ---
 
-# 54. Linearity
+# 57. Linearity
 
-The relationship between predictors and the expected target should be appropriately modeled as linear in the model parameters.
+The expected target should have an appropriately linear relationship with the predictors.
 
 Example:
 
 ```text
 X increases
-Y approximately follows a straight-line relationship
+Y approximately follows a straight-line relationship.
 ```
 
-If the relationship is strongly curved:
+If the relationship is strongly curved, possible solutions include:
 
-```text
-Polynomial features
-Transformations
-or another model
-```
-
-may be appropriate.
+- Polynomial features
+- Variable transformations
+- Nonlinear models
 
 ---
 
-# 55. Independence
+# 58. Independence
 
-Observations/errors should be appropriately independent for classical regression assumptions.
+Observations or model errors should be appropriately independent for classical regression assumptions.
 
 Example:
 
@@ -2678,28 +2806,28 @@ Student C
 
 If observations are repeated measurements from the same person, independence may not hold.
 
-Time-series data can also violate independence because nearby observations may be correlated.
+Time-series observations can also be correlated with nearby observations.
 
 ---
 
-# 56. Homoscedasticity
+# 59. Homoscedasticity
 
 Homoscedasticity means the residual variance is approximately constant across fitted values.
 
-Good pattern:
+Desirable pattern:
 
 ```text
 Residual spread:
-small
-medium
-small
-medium
+Small
+Medium
+Small
+Medium
 ```
 
-Problem:
+Problematic pattern:
 
 ```text
-small spread → large spread
+Small spread → Large spread
 ```
 
 The second pattern is called:
@@ -2710,22 +2838,19 @@ Heteroscedasticity
 
 ---
 
-# 57. Normality of Residuals
+# 60. Normality of Residuals
 
 For classical statistical inference, residuals are often assumed to be approximately normally distributed.
 
 Important:
 
-```text
-The target variable itself does not necessarily need
-to be normally distributed.
-```
+The target variable itself does not necessarily need to be normally distributed.
 
-Residual diagnostics are more relevant.
+Residual diagnostics are more relevant to this assumption.
 
 ---
 
-# 58. Multicollinearity
+# 61. Multicollinearity
 
 Multicollinearity occurs when predictor variables are highly correlated.
 
@@ -2741,13 +2866,13 @@ These variables may contain overlapping information.
 
 Problems:
 
-• Coefficients can become unstable
-• Standard errors can increase
-• Coefficient interpretation becomes difficult
+- Coefficients can become unstable.
+- Standard errors can increase.
+- Coefficient interpretation becomes difficult.
 
 ---
 
-# 59. VIF — Variance Inflation Factor
+# 62. VIF — Variance Inflation Factor
 
 VIF can be used to diagnose multicollinearity.
 
@@ -2755,39 +2880,54 @@ General interpretation:
 
 ```text
 Low VIF
-→ Less evidence of problematic multicollinearity
+→ Less evidence of problematic multicollinearity.
 
 High VIF
-→ More evidence of multicollinearity
+→ More evidence of multicollinearity.
 ```
 
-Common Python:
+Python:
 
 ```python
-from statsmodels.stats.outliers_influence import variance_inflation_factor
+import pandas as pd
 
-for i in range(X.shape[1]):
-    print(
-        variance_inflation_factor(X.values, i)
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.tools.tools import add_constant
+
+X_with_constant = add_constant(X)
+
+vif_data = pd.DataFrame()
+
+vif_data["Feature"] = X_with_constant.columns
+
+vif_data["VIF"] = [
+    variance_inflation_factor(
+        X_with_constant.values,
+        i
     )
+    for i in range(X_with_constant.shape[1])
+]
+
+print(vif_data)
 ```
 
-There is no single universal cutoff that applies to every dataset.
-
-Values such as:
+Common rules of thumb:
 
 ```text
-5
-10
+VIF > 5
+→ May indicate concerning multicollinearity.
+
+VIF > 10
+→ Often indicates substantial multicollinearity.
 ```
 
-are commonly used as rules of thumb, but context matters.
+There is no universal cutoff that applies to every dataset.
 
 ---
 
-# 60. Outliers
+# 63. Outliers
 
-An outlier is an observation that is unusually far from the general pattern.
+An outlier is an observation that is unusually far from the general data pattern.
 
 Example:
 
@@ -2801,25 +2941,23 @@ Salary:
 500000
 ```
 
-`500000` may be an outlier depending on the context.
+500000 may be an outlier depending on the context.
 
 Possible approaches:
 
-• Investigate the data
-• Correct data errors
-• Transform variables
-• Use robust regression
-• Remove observations only when justified
+- Investigate the data.
+- Correct data errors.
+- Transform variables.
+- Use robust regression.
+- Remove observations only when justified.
 
 Important:
 
-```text
-An outlier is not automatically a bad data point.
-```
+An outlier is not automatically an incorrect data point.
 
 ---
 
-# 61. Robust Regression
+# 64. Robust Regression
 
 Robust regression methods reduce sensitivity to outliers.
 
@@ -2835,79 +2973,75 @@ Concept:
 
 ```text
 Ordinary Regression
-→ Can be strongly affected by extreme observations
+→ Can be strongly affected by extreme observations.
 
 Robust Regression
-→ Reduces the influence of extreme observations
+→ Reduces the influence of extreme observations.
 ```
 
 Different robust methods handle outliers in different ways.
 
 ---
 
-# 62. Residual Analysis
+# 65. Residual Analysis
 
 Residual:
 
 ```text
-eᵢ = yᵢ - ŷᵢ
+ei = yi - ŷi
 ```
 
 Residual analysis helps identify:
 
-• Non-linearity
-• Heteroscedasticity
-• Outliers
-• Model misspecification
+- Non-linearity
+- Heteroscedasticity
+- Outliers
+- Model misspecification
 
 Example:
 
 ```text
-Actual:    100
-Predicted: 90
+Actual = 100
+
+Predicted = 90
+
+Residual = 100 - 90
 
 Residual = 10
 ```
 
 ---
 
-# 63. Residual Plot
+# 66. Residual Plot
 
 A residual plot commonly shows:
 
 ```text
 X-axis → Predicted values
+
 Y-axis → Residuals
 ```
 
 A useful residual pattern is roughly centered around zero without a systematic structure.
 
-Pattern:
+Interpretation:
 
 ```text
-Random around 0
-→ Generally desirable
-```
+Random pattern around zero
+→ Generally desirable.
 
-Pattern:
+Curved pattern
+→ Possible non-linearity.
 
-```text
-Curve
-→ Possible non-linearity
-```
-
-Pattern:
-
-```text
-Funnel shape
-→ Possible heteroscedasticity
+Funnel-shaped pattern
+→ Possible heteroscedasticity.
 ```
 
 ---
 
-# 64. Adjusted R²
+# 67. Adjusted R²
 
-Regular R² can increase or remain unchanged when additional predictors are added.
+Regular R² can increase or remain unchanged when additional predictors are added to an OLS model fitted on the same observations.
 
 Adjusted R² accounts for the number of predictors.
 
@@ -2922,6 +3056,7 @@ Where:
 
 ```text
 n = Number of observations
+
 p = Number of predictors
 ```
 
@@ -2929,19 +3064,21 @@ Example:
 
 ```text
 R² = 0.90
+
 n = 100
+
 p = 5
 ```
 
-Then:
+Calculation:
 
 ```text
-Adjusted R²
-= 1 - [(1 - 0.90)(99)/(94)]
+Adjusted R² =
+1 - [(1 - 0.90)(100 - 1) / (100 - 5 - 1)]
 
-= 1 - [0.1 × 99 / 94]
+= 1 - [(0.1 × 99) / 94]
 
-= 1 - 9.9 / 94
+= 1 - (9.9 / 94)
 
 ≈ 1 - 0.105319
 
@@ -2958,9 +3095,9 @@ Adjusted R² ≈ 0.895
 
 ---
 
-# 65. Confidence Interval
+# 68. Confidence Interval
 
-A Confidence Interval represents uncertainty about a population/model parameter.
+A Confidence Interval represents uncertainty about a population parameter or estimated model coefficient.
 
 Example:
 
@@ -2968,37 +3105,39 @@ Example:
 Coefficient = 5.2
 
 95% Confidence Interval:
+
 [4.8, 5.6]
 ```
 
-This is about uncertainty in the estimated parameter, not the range of individual future observations.
+It describes uncertainty about the estimated parameter, not the range of individual future observations.
 
 ---
 
-# 66. Prediction Interval
+# 69. Prediction Interval
 
 Prediction Interval represents uncertainty around an individual future observation.
 
 Example:
 
 ```text
-Predicted salary = 50000
+Predicted Salary = 50000
 
 Prediction Interval:
+
 [45000, 55000]
 ```
 
 Prediction intervals are generally wider than confidence intervals because they include:
 
 ```text
-Parameter uncertainty
+Parameter Uncertainty
 +
-Individual outcome variability
+Individual Outcome Variability
 ```
 
 ---
 
-# 67. Log Transformation
+# 70. Log Transformation
 
 Log transformation can help with strongly skewed variables or multiplicative relationships.
 
@@ -3020,67 +3159,64 @@ Example:
 
 ```text
 Original:
+
 [10, 100, 1000, 10000]
 
 Log transformed:
-Much more compressed scale
+
+Values become more compressed.
 ```
 
 Important:
 
-```text
-When transforming the target, evaluate predictions
-appropriately after inverse transformation if the metric
-is intended to be interpreted on the original scale.
-```
+When transforming the target, evaluate predictions on the original scale if the metric is intended to represent errors in the original target units.
+
+Also, inverse-transforming a predicted log value does not always produce the conditional mean on the original scale.
 
 ---
 
-# 68. Data Leakage
+# 71. Data Leakage
 
 Data Leakage happens when information that should not be available during prediction is accidentally used during training.
 
-Bad example:
+Example:
 
 ```text
 Use future information
-↓
+        ↓
 Train model
-↓
+        ↓
 Excellent test score
 ```
 
-But the model will not have that future information in real use.
+But the model will not have that future information in real-world prediction.
 
 Another common example:
 
 ```text
 Fit scaler on the entire dataset
-before train-test split
+before train-test split.
 ```
 
-This allows information from the test set to influence preprocessing.
+This allows test-set information to influence preprocessing.
 
-Correct:
+Correct approach:
 
 ```python
 scaler.fit(X_train)
 
 X_train_scaled = scaler.transform(X_train)
+
 X_test_scaled = scaler.transform(X_test)
 ```
 
 Better approach:
 
-```text
-Use Pipeline
-```
-
-for preprocessing and model training.
+Use a Pipeline.
 
 ---
 
-# 69. Pipeline
+# 72. Pipeline
 
 Pipeline combines preprocessing and model training.
 
@@ -3103,15 +3239,15 @@ y_pred = pipeline.predict(X_test)
 
 Advantages:
 
-• Prevents preprocessing mistakes
-• Helps prevent data leakage
-• Makes workflow cleaner
-• Works well with cross-validation
-• Works well with hyperparameter tuning
+- Prevents preprocessing mistakes.
+- Helps prevent data leakage.
+- Makes the workflow cleaner.
+- Works well with cross-validation.
+- Works well with hyperparameter tuning.
 
 ---
 
-# 70. Model Evaluation
+# 73. Model Evaluation
 
 Python:
 
@@ -3131,8 +3267,11 @@ rmse = mse ** 0.5
 r2 = r2_score(y_test, y_pred)
 
 print("MAE:", mae)
+
 print("MSE:", mse)
+
 print("RMSE:", rmse)
+
 print("R2:", r2)
 ```
 
@@ -3140,92 +3279,94 @@ Example:
 
 ```text
 MAE  = 10
+
 MSE  = 150
+
 RMSE = 12.25
+
 R²   = 0.90
 ```
 
 Remember:
 
 ```text
-For MAE/MSE/RMSE:
-Lower is generally better.
+MAE / MSE / RMSE
+→ Lower is generally better.
 
-For R²:
-Higher is generally better for the same evaluation setup.
+R²
+→ Higher is generally better for the same evaluation setup.
 ```
 
 ---
 
-# 71. MAE vs MSE vs RMSE vs R²
+# 74. MAE vs MSE vs RMSE vs R²
 
 ```text
 MAE
-→ Average absolute error
-→ Easy to interpret
-→ Less sensitive to outliers than MSE
+→ Average absolute error.
+→ Easy to interpret.
+→ Less sensitive to outliers than MSE.
 
 MSE
-→ Average squared error
-→ Strongly penalizes large errors
+→ Average squared error.
+→ Penalizes large errors more heavily.
 
 RMSE
-→ Square root of MSE
-→ Same unit as target
+→ Square root of MSE.
+→ Same unit as the target.
 
 R²
-→ Measures performance relative to a mean-baseline
-→ Scale-free
+→ Measures performance relative to a mean-baseline.
+→ Can be negative.
 ```
 
 ---
 
-# 72. MAPE
+# 75. MAPE
+
+MAPE means Mean Absolute Percentage Error.
 
 Formula:
 
 ```text
-MAPE = (100/n) Σ |(yᵢ - ŷᵢ) / yᵢ|
+MAPE = (100/n) Σ |(yi - ŷi) / yi|
 ```
 
 Example:
 
 ```text
 Actual = 100
+
 Predicted = 90
 ```
 
-Percentage Error:
+Calculation:
 
 ```text
-|100 - 90| / 100 × 100
+MAPE = |100 - 90| / 100 × 100
 
-= 10%
+MAPE = 10%
 ```
 
 Important:
 
-```text
-MAPE is undefined when actual = 0.
-
-It can also behave poorly when actual values
-are very close to zero.
-```
+- MAPE is undefined when actual values are zero.
+- It can behave poorly when actual values are very close to zero.
+- It is not suitable for every target distribution.
 
 ---
 
-# 73. MSLE
+# 76. MSLE
 
-MSLE = Mean Squared Logarithmic Error.
+MSLE means Mean Squared Logarithmic Error.
 
 It compares logarithmic differences between actual and predicted values.
 
 Useful when:
 
-```text
-Target is non-negative
-Relative differences matter
-```
+- Targets are non-negative.
+- Relative differences matter.
+- Large target values should have less influence than with ordinary squared error.
 
 Python:
 
@@ -3236,17 +3377,17 @@ msle = mean_squared_log_error(
     y_test,
     y_pred
 )
+
+print("MSLE:", msle)
 ```
 
 Important:
 
-```text
 MSLE requires non-negative actual and predicted values.
-```
 
 ---
 
-# 74. Model Selection
+# 77. Model Selection
 
 Different regression models are suitable for different data characteristics.
 
@@ -3254,7 +3395,7 @@ Different regression models are suitable for different data characteristics.
 Linear relationship
 → LinearRegression
 
-Overfitting / correlated features
+Overfitting / Correlated features
 → Ridge
 
 Feature selection
@@ -3285,42 +3426,45 @@ Certain non-negative distributions
 → TweedieRegressor
 ```
 
-This is a **use-case mapping**, not a ranking of models.
+This is a use-case mapping, not a ranking of models.
 
 ---
 
-# 75. Model Comparison
+# 78. Model Comparison
 
-| Model                      | Main Idea                         |
-| -------------------------- | --------------------------------- |
-| LinearRegression           | Ordinary Least Squares            |
-| Ridge                      | L2 Regularization                 |
-| Lasso                      | L1 Regularization                 |
-| ElasticNet                 | L1 + L2                           |
-| BayesianRidge              | Bayesian linear regression        |
-| HuberRegressor             | Robust regression                 |
-| RANSACRegressor            | Consensus-based robust regression |
-| SGDRegressor               | Stochastic Gradient Descent       |
-| PassiveAggressiveRegressor | Online learning                   |
-| TheilSenRegressor          | Robust regression                 |
-| QuantileRegressor          | Conditional quantile prediction   |
-| TweedieRegressor           | Tweedie GLM                       |
-| PoissonRegressor           | Count-type GLM                    |
-| GammaRegressor             | Positive continuous GLM           |
+| Model | Main Idea |
+|---|---|
+| LinearRegression | Ordinary Least Squares |
+| Ridge | L2 Regularization |
+| Lasso | L1 Regularization |
+| ElasticNet | L1 + L2 |
+| BayesianRidge | Bayesian Linear Regression |
+| HuberRegressor | Robust Regression |
+| RANSACRegressor | Consensus-Based Robust Regression |
+| SGDRegressor | Stochastic Gradient Descent |
+| PassiveAggressiveRegressor | Online Learning |
+| TheilSenRegressor | Robust Regression |
+| QuantileRegressor | Conditional Quantile Prediction |
+| TweedieRegressor | Tweedie GLM |
+| PoissonRegressor | Count-Type GLM |
+| GammaRegressor | Positive Continuous GLM |
 
 ---
 
-# 76. Visualization
+# 79. Visualization
 
-Scatter Plot:
+## Scatter Plot
 
 ```python
 import matplotlib.pyplot as plt
 
 plt.scatter(y_test, y_pred)
 
-plt.xlabel("Actual")
-plt.ylabel("Predicted")
+plt.xlabel("Actual Values")
+
+plt.ylabel("Predicted Values")
+
+plt.title("Actual vs Predicted")
 
 plt.show()
 ```
@@ -3329,20 +3473,43 @@ Interpretation:
 
 ```text
 Actual ≈ Predicted
-→ Better agreement
+→ Better agreement.
 ```
 
-A useful additional plot is predicted vs actual with a reference line:
+## Residual Plot
+
+```python
+residuals = y_test - y_pred
+
+plt.scatter(y_pred, residuals)
+
+plt.axhline(y=0, linestyle="--")
+
+plt.xlabel("Predicted Values")
+
+plt.ylabel("Residuals")
+
+plt.title("Residual Plot")
+
+plt.show()
+```
+
+Interpretation:
 
 ```text
-y = x
-```
+Random pattern around zero
+→ Generally desirable.
 
-Points close to this line indicate closer agreement between predictions and actual values.
+Curved pattern
+→ Possible non-linearity.
+
+Funnel shape
+→ Possible heteroscedasticity.
+```
 
 ---
 
-# 77. Saving Model
+# 80. Saving Model
 
 Using Joblib:
 
@@ -3360,14 +3527,13 @@ model = joblib.load("model.pkl")
 
 Important:
 
-```text
-The same compatible Python/library environment
-should generally be used when loading a serialized model.
-```
+- Use compatible Python and library versions when loading serialized models.
+- Only load model files from trusted sources.
+- If preprocessing is required, save the complete Pipeline instead of only the estimator.
 
 ---
 
-# 78. Complete Regression Project
+# 81. Complete Regression Project Workflow
 
 Step 1:
 
@@ -3396,7 +3562,7 @@ Handle Missing Values
 Step 5:
 
 ```text
-EDA
+Exploratory Data Analysis (EDA)
 ```
 
 Step 6:
@@ -3456,7 +3622,7 @@ Model Comparison
 Step 15:
 
 ```text
-Final Model
+Final Model Selection
 ```
 
 Step 16:
@@ -3468,14 +3634,14 @@ Save Model
 Step 17:
 
 ```text
-Deploy
+Deployment
 ```
 
 ---
 
-# 79. Complete Python Example
+# 82. Complete Python Regression Example
 
-Example Dataset:
+## Step 1: Create Dataset
 
 ```python
 import numpy as np
@@ -3497,7 +3663,7 @@ y = np.array([
 ])
 ```
 
-Split:
+## Step 2: Split Dataset
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -3510,7 +3676,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 ```
 
-Train:
+## Step 3: Train Model
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -3520,13 +3686,15 @@ model = LinearRegression()
 model.fit(X_train, y_train)
 ```
 
-Prediction:
+## Step 4: Prediction
 
 ```python
 y_pred = model.predict(X_test)
+
+print("Predictions:", y_pred)
 ```
 
-Evaluation:
+## Step 5: Evaluation
 
 ```python
 from sklearn.metrics import (
@@ -3544,18 +3712,21 @@ rmse = mse ** 0.5
 r2 = r2_score(y_test, y_pred)
 
 print("MAE:", mae)
+
 print("MSE:", mse)
+
 print("RMSE:", rmse)
+
 print("R2:", r2)
 ```
 
-Coefficient:
+## Step 6: Coefficient
 
 ```python
 print("Coefficient:", model.coef_)
 ```
 
-Intercept:
+## Step 7: Intercept
 
 ```python
 print("Intercept:", model.intercept_)
@@ -3567,63 +3738,55 @@ For this dataset, the underlying relationship is:
 y = 0.2x
 ```
 
-So the learned coefficient should be approximately:
+Therefore:
 
 ```text
-0.2
-```
+Coefficient ≈ 0.2
 
-and the intercept approximately:
-
-```text
-0
+Intercept ≈ 0
 ```
 
 Note:
 
-```text
-This dataset is intentionally perfectly linear and very small,
-so it is useful for learning concepts but not representative
-of a real-world regression dataset.
-```
+This dataset is intentionally perfectly linear and very small. It is useful for learning concepts but is not representative of a real-world regression dataset.
 
 ---
 
-# 80. Interview Important Questions
+# 83. Interview Important Questions
 
-## Beginner
+## Beginner Level
 
 1. What is Regression?
 2. What is Linear Regression?
 3. What is Simple Linear Regression?
 4. What is Multiple Linear Regression?
 5. What is the difference between Regression and Classification?
-6. What is an independent variable?
-7. What is a dependent variable?
-8. What is slope?
-9. What is intercept?
-10. What is residual?
-11. What is prediction?
-12. What is Cost Function?
+6. What is an Independent Variable?
+7. What is a Dependent Variable?
+8. What is Slope?
+9. What is Intercept?
+10. What is Residual?
+11. What is Prediction?
+12. What is a Cost Function?
 13. What is MSE?
 14. What is MAE?
 15. What is RMSE?
-16. What is R²?
+16. What is R² Score?
 
-## Intermediate
+## Intermediate Level
 
-17. How is slope calculated?
-18. How is intercept calculated?
+17. How is Slope calculated?
+18. How is Intercept calculated?
 19. Why do we minimize MSE?
 20. Why does MSE square the error?
 21. Why is RMSE useful?
 22. Can R² be negative?
 23. What is Multiple Linear Regression?
-24. What is Normal Equation?
+24. What is the Normal Equation?
 25. What is Gradient Descent?
 26. What is Learning Rate?
-27. What happens if learning rate is too large?
-28. What happens if learning rate is too small?
+27. What happens if the learning rate is too large?
+28. What happens if the learning rate is too small?
 29. What is Feature Scaling?
 30. Standardization vs Min-Max Scaling?
 31. What is Polynomial Regression?
@@ -3633,7 +3796,7 @@ of a real-world regression dataset.
 35. What is Variance?
 36. What is Cross Validation?
 
-## Advanced
+## Advanced Level
 
 37. What is Regularization?
 38. Ridge vs Lasso?
@@ -3646,8 +3809,8 @@ of a real-world regression dataset.
 45. What is Homoscedasticity?
 46. What is Heteroscedasticity?
 47. What is Residual Analysis?
-48. What are outliers?
-49. How do you handle outliers?
+48. What are Outliers?
+49. How do you handle Outliers?
 50. What is HuberRegressor?
 51. What is RANSACRegressor?
 52. What is TheilSenRegressor?
@@ -3665,77 +3828,77 @@ of a real-world regression dataset.
 64. What is RandomizedSearchCV?
 65. What is Adjusted R²?
 66. Confidence Interval vs Prediction Interval?
-67. How do you select a regression model?
-68. How do you deploy a regression model?
+67. How do you select a Regression Model?
+68. How do you deploy a Regression Model?
 69. How do you interpret coefficients?
-70. How do you diagnose a poor regression model?
+70. How do you diagnose a poor Regression Model?
 
 ---
 
-# 81. Quick Revision Table
+# 84. Quick Revision Table
 
-| Topic               | Remember                              |
-| ------------------- | ------------------------------------- |
-| Regression          | Predict continuous numerical values   |
-| Linear Regression   | ŷ = mx + c                            |
-| Multiple Regression | y = b₀ + b₁x₁ + ... + bₙxₙ            |
-| Slope               | Rate of change                        |
-| Intercept           | Predicted Y when X = 0                |
-| Residual            | Actual − Predicted                    |
-| MAE                 | Average absolute error                |
-| MSE                 | Average squared error                 |
-| RMSE                | √MSE                                  |
-| R²                  | Performance relative to mean-baseline |
-| Adjusted R²         | R² adjusted for number of predictors  |
-| Ridge               | L2                                    |
-| Lasso               | L1                                    |
-| ElasticNet          | L1 + L2                               |
-| Gradient Descent    | Iterative optimization                |
-| Normal Equation     | Direct OLS coefficient solution       |
-| Cross Validation    | Multiple validation splits            |
-| Huber               | Robust to large residuals             |
-| RANSAC              | Consensus-based robust regression     |
-| Theil-Sen           | Robust regression                     |
-| SGD                 | Stochastic optimization               |
-| Passive Aggressive  | Online learning                       |
-| Quantile            | Conditional quantile                  |
-| Poisson             | Count-type target                     |
-| Gamma               | Positive continuous target            |
-| Tweedie             | Certain non-negative distributions    |
-| VIF                 | Multicollinearity diagnostic          |
-| Pipeline            | Preprocessing + model                 |
-| GridSearchCV        | Hyperparameter search                 |
-| RandomizedSearchCV  | Random hyperparameter search          |
+| Topic | Remember |
+|---|---|
+| Regression | Predict continuous numerical values |
+| Linear Regression | ŷ = mx + c |
+| Multiple Regression | y = b₀ + b₁x₁ + ... + bₙxₙ |
+| Slope | Rate of change |
+| Intercept | Predicted Y when X = 0 |
+| Residual | Actual - Predicted |
+| MAE | Average absolute error |
+| MSE | Average squared error |
+| RMSE | Square root of MSE |
+| R² | Performance relative to mean baseline |
+| Adjusted R² | R² adjusted for number of predictors |
+| Ridge | L2 |
+| Lasso | L1 |
+| ElasticNet | L1 + L2 |
+| Gradient Descent | Iterative optimization |
+| Normal Equation | OLS coefficient solution |
+| Cross Validation | Multiple validation splits |
+| Huber | Robust to large residuals |
+| RANSAC | Consensus-based robust regression |
+| Theil-Sen | Robust regression |
+| SGD | Stochastic optimization |
+| Passive Aggressive | Online learning |
+| Quantile | Conditional quantile |
+| Poisson | Count-type target |
+| Gamma | Positive continuous target |
+| Tweedie | Certain non-negative distributions |
+| VIF | Multicollinearity diagnostic |
+| Pipeline | Preprocessing + model |
+| GridSearchCV | Hyperparameter search |
+| RandomizedSearchCV | Random hyperparameter search |
 
 ---
 
-# 82. Final Short Summary
+# 85. Final Short Summary
 
-Linear Regression:
+## Linear Regression
 
 ```text
 ŷ = mx + c
 ```
 
-Multiple Linear Regression:
+## Multiple Linear Regression
 
 ```text
 y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ
 ```
 
-Normal Equation:
+## Normal Equation
 
 ```text
-β = (XᵀX)⁻¹Xᵀy
+β = (XᵀX)⁻¹XᵀY
 ```
 
-Gradient Descent:
+## Gradient Descent
 
 ```text
 θ = θ - α∇J(θ)
 ```
 
-Regularization:
+## Regularization
 
 ```text
 Ridge
@@ -3748,7 +3911,7 @@ ElasticNet
 → L1 + L2
 ```
 
-Main Metrics:
+## Main Metrics
 
 ```text
 MAE
@@ -3760,7 +3923,7 @@ MAPE
 MSLE
 ```
 
-Robust Regression:
+## Robust Regression
 
 ```text
 HuberRegressor
@@ -3768,14 +3931,14 @@ RANSACRegressor
 TheilSenRegressor
 ```
 
-Optimization / Online Learning:
+## Optimization / Online Learning
 
 ```text
 SGDRegressor
 PassiveAggressiveRegressor
 ```
 
-GLM:
+## GLM
 
 ```text
 PoissonRegressor
@@ -3783,7 +3946,7 @@ GammaRegressor
 TweedieRegressor
 ```
 
-Advanced Concepts:
+## Advanced Concepts
 
 ```text
 Cross Validation
@@ -3802,14 +3965,14 @@ Model Saving
 Model Deployment
 ```
 
-Complete Flow:
+## Complete Machine Learning Workflow
 
 ```text
 Dataset
    ↓
 EDA
    ↓
-Cleaning
+Data Cleaning
    ↓
 Feature Engineering
    ↓
@@ -3829,7 +3992,11 @@ Hyperparameter Tuning
    ↓
 Final Model
    ↓
-Save
+Save Model
    ↓
 Deploy
 ```
+
+**Final Note:**
+
+Linear Regression is one of the fundamental algorithms in Machine Learning. Understanding its mathematical foundation, assumptions, evaluation metrics, regularization methods and practical implementation is important before moving to more advanced Machine Learning algorithms.
