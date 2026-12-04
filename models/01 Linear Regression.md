@@ -979,59 +979,322 @@ The intercept is the predicted target when all input features are zero.
 
 # 20. Multiple Linear Regression
 
-Used when there are multiple features.
+## 1. What is Multiple Linear Regression?
 
-Formula:
+Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using multiple input features.
+
+### Formula
 
 ```text
 y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ
-
-y → The output/target we want to predict
-
-b₀ → Intercept (Bias)
-
-x₁, x₂, ..., xₙ → Input features
-
-b₁, b₂, ..., bₙ → Coefficients/weights of the corresponding features
-
-n → Total number of features
 ```
 
-Example:
+### Explanation
+
+- `y` → Output / Target we want to predict
+- `b₀` → Intercept (Bias)
+- `x₁, x₂, ..., xₙ` → Input Features
+- `b₁, b₂, ..., bₙ` → Coefficients / Weights
+- `n` → Total number of features
+
+## 2. Real-World Example: House Price Prediction
+
+Suppose we want to predict house prices using two features:
+
+- Age → Age of the house
+- Size → Size of the house (sqft)
+- Price → House price (Target)
+
+### Dataset
+
+| House | Age | Size (sqft) | Price |
+|---|---:|---:|---:|
+| 1 | 5 | 1000 | 300000 |
+| 2 | 10 | 1200 | 350000 |
+| 3 | 15 | 1500 | 425000 |
+| 4 | 20 | 1800 | 500000 |
+| 5 | 25 | 2000 | 550000 |
+| 6 | 8 | 1100 | 325000 |
+| 7 | 12 | 1400 | 400000 |
+| 8 | 18 | 1600 | 450000 |
+| 9 | 22 | 1900 | 525000 |
+| 10 | 30 | 2200 | 600000 |
+
+**Goal:** Predict the price of a new house.
+
 Given:
 
 ```text
 Age = 10
-Size = 1000
+Size = 1300
 ```
 
-Calculation:
+## 3. Python Implementation
 
-```text
-Price = 5000 + 2000(10) + 300(1000)
-
-      = 5000 + 20000 + 300000
-
-      = 325000
-```
-
-Prediction:
-
-```text
-325000
-```
-
-Python:
+### Step 1: Import Libraries
 
 ```python
-from sklearn.linear_model import LinearRegression
+import pandas as pd
 
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
+```
+
+### Step 2: Create Dataset
+
+```python
+data = {
+    "Age": [5, 10, 15, 20, 25, 8, 12, 18, 22, 30],
+
+    "Size": [1000, 1200, 1500, 1800, 2000,
+             1100, 1400, 1600, 1900, 2200],
+
+    "Price": [300000, 350000, 425000, 500000, 550000,
+              325000, 400000, 450000, 525000, 600000]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+```
+
+### Step 3: Separate Features and Target
+
+```python
+X = df[["Age", "Size"]]
+
+y = df["Price"]
+```
+
+- `X` → Input Features
+- `y` → Target Variable
+
+Here, we have two input features: Age and Size.
+
+### Step 4: Split Dataset
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+```
+
+**Explanation:**
+
+- `test_size=0.2` → 20% Testing Data
+- Remaining 80% → Training Data
+- `random_state=42` → Ensures reproducible splitting
+
+### Step 5: Create and Train Model
+
+```python
 model = LinearRegression()
 
 model.fit(X_train, y_train)
-
-prediction = model.predict(X_test)
 ```
+
+**Explanation:**
+
+- `LinearRegression()` → Creates the ML model.
+- `fit()` → Trains the model using training data.
+- The model automatically learns the coefficients and intercept.
+
+### Step 6: Get Coefficients and Intercept
+
+```python
+print("Intercept:", model.intercept_)
+
+print("Coefficients:", model.coef_)
+```
+
+Suppose the learned parameters are:
+
+```text
+b₀ = 100000
+b₁ = 5000
+b₂ = 200
+```
+
+Then the equation becomes:
+
+```text
+Price = 100000 + 5000(Age) + 200(Size)
+```
+
+### Step 7: Make Prediction
+
+Let's predict the price of a new house.
+
+```python
+new_house = pd.DataFrame({
+    "Age": [10],
+    "Size": [1300]
+})
+
+prediction = model.predict(new_house)
+
+print("Predicted Price:", prediction[0])
+```
+
+### Step 8: Manual Calculation
+
+Using the illustrative coefficients:
+
+```text
+Price = 100000 + 5000(10) + 200(1300)
+
+      = 100000 + 50000 + 260000
+
+      = 410000
+```
+
+**Predicted Price = 410000**
+
+> Note: This is an illustrative calculation. Actual predictions use the coefficients learned from the training dataset.
+
+## 4. Model Evaluation
+
+We can evaluate the model using MAE and R² Score.
+
+```python
+y_pred = model.predict(X_test)
+
+mae = mean_absolute_error(y_test, y_pred)
+
+r2 = r2_score(y_test, y_pred)
+
+print("Actual Values:", list(y_test))
+
+print("Predicted Values:", y_pred)
+
+print("MAE:", mae)
+
+print("R2 Score:", r2)
+```
+
+### Evaluation Metrics
+
+| Metric | Description |
+|---|---|
+| MAE | Measures the average absolute prediction error. |
+| R² Score | Measures how much variation in the target is explained by the model. |
+
+## 5. Complete Python Code
+
+```python
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score
+
+# 1. Create Dataset
+data = {
+    "Age": [5, 10, 15, 20, 25, 8, 12, 18, 22, 30],
+    "Size": [1000, 1200, 1500, 1800, 2000,
+             1100, 1400, 1600, 1900, 2200],
+    "Price": [300000, 350000, 425000, 500000, 550000,
+              325000, 400000, 450000, 525000, 600000]
+}
+
+df = pd.DataFrame(data)
+
+# 2. Separate Features and Target
+X = df[["Age", "Size"]]
+y = df["Price"]
+
+# 3. Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 4. Create Model
+model = LinearRegression()
+
+# 5. Train Model
+model.fit(X_train, y_train)
+
+# 6. Display Model Parameters
+print("Intercept:", model.intercept_)
+print("Coefficients:", model.coef_)
+
+# 7. Test Prediction
+y_pred = model.predict(X_test)
+
+print("Predictions:", y_pred)
+
+# 8. Model Evaluation
+print("MAE:", mean_absolute_error(y_test, y_pred))
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# 9. Predict New House Price
+new_house = pd.DataFrame({
+    "Age": [10],
+    "Size": [1300]
+})
+
+prediction = model.predict(new_house)
+
+print("New House Price:", prediction[0])
+```
+
+## 6. How Multiple Linear Regression Works
+
+1. Collect the dataset.
+2. Separate input features (X) and target (y).
+3. Split the dataset into training and testing data.
+4. Create a Linear Regression model.
+5. Train the model using `fit()`.
+6. The model learns coefficients and intercept.
+7. Predict new values using `predict()`.
+8. Evaluate model performance.
+
+## 7. Practice Problem
+
+Use the following dataset to build a Multiple Linear Regression model.
+
+### Dataset
+
+| Experience (Years) | Projects | Salary |
+|---:|---:|---:|
+| 1 | 2 | 15000 |
+| 2 | 3 | 20000 |
+| 3 | 4 | 28000 |
+| 4 | 5 | 35000 |
+| 5 | 7 | 45000 |
+| 6 | 8 | 52000 |
+
+### Tasks
+
+1. Create a Pandas DataFrame.
+2. Separate Features (X) and Target (y).
+3. Split the dataset into training and testing data.
+4. Create a Linear Regression model.
+5. Train the model using `fit()`.
+6. Predict salary using `predict()`.
+7. Evaluate the model using MAE and R² Score.
+8. Predict salary for a person with 3 years of experience and 5 projects.
+
+## 8. Important Notes
+
+- Simple Linear Regression → Uses one input feature.
+- Multiple Linear Regression → Uses two or more input features.
+- `fit()` → Trains the model.
+- `predict()` → Makes predictions.
+- `coef_` → Returns learned coefficients.
+- `intercept_` → Returns the intercept.
+
+### Applications
+
+- House Price Prediction
+- Salary Prediction
+- Sales Forecasting
+- Business Revenue Prediction
+- Demand Forecasting
 
 ---
 
