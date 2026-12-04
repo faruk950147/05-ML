@@ -979,7 +979,7 @@ The intercept is the predicted target when all input features are zero.
 
 # 20. Multiple Linear Regression
 
-## 1. What is Multiple Linear Regression?
+## What is Multiple Linear Regression?
 
 Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using multiple input features.
 
@@ -997,7 +997,7 @@ y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ
 - `b₁, b₂, ..., bₙ` → Coefficients / Weights
 - `n` → Total number of features
 
-## 2. Real-World Example: House Price Prediction
+## Real-World Example: House Price Prediction
 
 Suppose we want to predict house prices using two features:
 
@@ -1029,9 +1029,7 @@ Age = 10
 Size = 1300
 ```
 
-## 3. Python Implementation
-
-### Step 1: Import Libraries
+## Python Implementation
 
 ```python
 import pandas as pd
@@ -1040,8 +1038,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
 ```
-
-### Step 2: Create Dataset
 
 ```python
 data = {
@@ -1059,7 +1055,7 @@ df = pd.DataFrame(data)
 print(df)
 ```
 
-### Step 3: Separate Features and Target
+### Separate Features and Target
 
 ```python
 X = df[["Age", "Size"]]
@@ -1072,7 +1068,7 @@ y = df["Price"]
 
 Here, we have two input features: Age and Size.
 
-### Step 4: Split Dataset
+### Split Dataset
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
@@ -1089,7 +1085,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 - Remaining 80% → Training Data
 - `random_state=42` → Ensures reproducible splitting
 
-### Step 5: Create and Train Model
+### Create and Train Model
 
 ```python
 model = LinearRegression()
@@ -1103,7 +1099,7 @@ model.fit(X_train, y_train)
 - `fit()` → Trains the model using training data.
 - The model automatically learns the coefficients and intercept.
 
-### Step 6: Get Coefficients and Intercept
+### Get Coefficients and Intercept
 
 ```python
 print("Intercept:", model.intercept_)
@@ -1125,7 +1121,7 @@ Then the equation becomes:
 Price = 100000 + 5000(Age) + 200(Size)
 ```
 
-### Step 7: Make Prediction
+###  Make Prediction
 
 Let's predict the price of a new house.
 
@@ -1140,7 +1136,7 @@ prediction = model.predict(new_house)
 print("Predicted Price:", prediction[0])
 ```
 
-### Step 8: Manual Calculation
+### Manual Calculation
 
 Using the illustrative coefficients:
 
@@ -1156,7 +1152,7 @@ Price = 100000 + 5000(10) + 200(1300)
 
 > Note: This is an illustrative calculation. Actual predictions use the coefficients learned from the training dataset.
 
-## 4. Model Evaluation
+## Model Evaluation
 
 We can evaluate the model using MAE and R² Score.
 
@@ -1183,7 +1179,7 @@ print("R2 Score:", r2)
 | MAE | Measures the average absolute prediction error. |
 | R² Score | Measures how much variation in the target is explained by the model. |
 
-## 5. Complete Python Code
+## Complete Python Code
 
 ```python
 import pandas as pd
@@ -1242,7 +1238,7 @@ prediction = model.predict(new_house)
 print("New House Price:", prediction[0])
 ```
 
-## 6. How Multiple Linear Regression Works
+## How Multiple Linear Regression Works
 
 1. Collect the dataset.
 2. Separate input features (X) and target (y).
@@ -1253,7 +1249,7 @@ print("New House Price:", prediction[0])
 7. Predict new values using `predict()`.
 8. Evaluate model performance.
 
-## 7. Practice Problem
+## Practice Problem
 
 Use the following dataset to build a Multiple Linear Regression model.
 
@@ -1279,7 +1275,7 @@ Use the following dataset to build a Multiple Linear Regression model.
 7. Evaluate the model using MAE and R² Score.
 8. Predict salary for a person with 3 years of experience and 5 projects.
 
-## 8. Important Notes
+## Important Notes
 
 - Simple Linear Regression → Uses one input feature.
 - Multiple Linear Regression → Uses two or more input features.
