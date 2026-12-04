@@ -1018,19 +1018,23 @@ The intercept is the predicted target when all input features are zero.
 
 Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using two or more input features.
 
-Formula:
+**Formula:**
 
 ```text
 y = b0 + b1x1 + b2x2 + ... + bnxn
 ```
 
-Explanation:
+**Explanation:**
 
 ```text
 y  → Output / Target
+
 b0 → Intercept (Bias)
+
 x1, x2, ..., xn → Input Features
+
 b1, b2, ..., bn → Coefficients / Weights
+
 n  → Total number of features
 ```
 
@@ -1039,46 +1043,65 @@ n  → Total number of features
 Suppose we want to predict house prices using two features:
 
 ```text
-Age  → Age of the house
-Size → Size of the house (sqft)
+Age   → Age of the house
+
+Size  → Size of the house (sqft)
+
 Price → House price (Target)
 ```
 
-Dataset:
+### Dataset
 
 | House | Age | Size (sqft) | Price |
-|-------|-----|-------------|-------|
-| 1     | 5   | 1000        | 300000|
-| 2     | 10  | 1200        | 350000|
-| 3     | 15  | 1500        | 425000|
-| 4     | 20  | 1800        | 500000|
-| 5     | 25  | 2000        | 550000|
-| 6     | 8   | 1100        | 325000|
-| 7     | 12  | 1400        | 400000|
-| 8     | 18  | 1600        | 450000|
-| 9     | 22  | 1900        | 525000|
-| 10    | 30  | 2200        | 600000|
+|---|---:|---:|---:|
+| 1 | 5 | 1000 | 300000 |
+| 2 | 10 | 1200 | 350000 |
+| 3 | 15 | 1500 | 425000 |
+| 4 | 20 | 1800 | 500000 |
+| 5 | 25 | 2000 | 550000 |
+| 6 | 8 | 1100 | 325000 |
+| 7 | 12 | 1400 | 400000 |
+| 8 | 18 | 1600 | 450000 |
+| 9 | 22 | 1900 | 525000 |
+| 10 | 30 | 2200 | 600000 |
 
-Goal:
+### Goal
 
 Predict the price of a new house.
 
-Given:
+**Given:**
 
 ```text
 Age = 10
+
 Size = 1300
 ```
 
 ## Mathematical Calculation
 
-Regression equation:
+### Step 1: Regression Equation
+
+For two input features:
 
 ```text
 Price = b0 + b1(Age) + b2(Size)
 ```
 
-Normal Equation:
+Where:
+
+```text
+b0 → Intercept
+
+b1 → Age Coefficient
+
+b2 → Size Coefficient
+```
+
+### Step 2: Normal Equation
+
+The Normal Equation is used to calculate the coefficients of Multiple Linear Regression.
+
+**Formula:**
 
 ```text
 β = (XᵀX)⁻¹XᵀY
@@ -1088,9 +1111,17 @@ Where:
 
 ```text
 β = [b0, b1, b2]ᵀ
+
+X  → Feature Matrix
+
+Xᵀ → Transpose of X
+
+Y  → Target Vector
+
+(XᵀX)⁻¹ → Inverse of XᵀX
 ```
 
-### Feature Matrix (X)
+### Step 3: Feature Matrix (X)
 
 ```text
 X =
@@ -1107,7 +1138,17 @@ X =
 [1  30   2200]
 ```
 
-### Target Vector (Y)
+**Explanation:**
+
+```text
+First Column  → 1 (Intercept)
+
+Second Column → Age
+
+Third Column  → Size
+```
+
+### Step 4: Target Vector (Y)
 
 ```text
 Y =
@@ -1124,7 +1165,9 @@ Y =
 [600000]
 ```
 
-### Calculate XᵀX
+### Step 5: Calculate XᵀX
+
+After multiplying the transpose of X by X:
 
 ```text
 XᵀX =
@@ -1134,7 +1177,9 @@ XᵀX =
 [15700   287700    26110000  ]
 ```
 
-### Calculate XᵀY
+### Step 6: Calculate XᵀY
+
+After multiplying the transpose of X by Y:
 
 ```text
 XᵀY =
@@ -1144,7 +1189,7 @@ XᵀY =
 [7312500000]
 ```
 
-### Calculate Beta (β)
+### Step 7: Calculate Beta (β)
 
 Using the Normal Equation:
 
@@ -1152,15 +1197,173 @@ Using the Normal Equation:
 β = (XᵀX)⁻¹XᵀY
 ```
 
-The coefficients are:
+After calculating the matrix inverse and multiplication, we get:
+
+```text
+β =
+
+[50000]
+[    0]
+[  250]
+```
+
+Therefore, the coefficients are:
 
 ```text
 b0 = 50000
+
 b1 = 0
+
 b2 = 250
 ```
 
-### Final Regression Equation
+### Step 8: Calculate Intercept (b₀) Mathematically
+
+The intercept can also be calculated using the mean values of the target and input features.
+
+**Intercept Formula:**
+
+```text
+b0 = Ȳ - b1(X̄1) - b2(X̄2)
+```
+
+Where:
+
+```text
+b0  → Intercept (Bias)
+
+Ȳ   → Mean of Target (Price)
+
+X̄1  → Mean of Age
+
+X̄2  → Mean of Size
+
+b1  → Age Coefficient
+
+b2  → Size Coefficient
+```
+
+#### 8.1 Calculate Mean of Y (Price)
+
+Formula:
+
+```text
+Ȳ = ΣY / n
+```
+
+Substitute:
+
+```text
+Ȳ = 4425000 / 10
+
+Ȳ = 442500
+```
+
+Therefore:
+
+```text
+Ȳ = 442500
+```
+
+#### 8.2 Calculate Mean of X₁ (Age)
+
+Formula:
+
+```text
+X̄1 = ΣX1 / n
+```
+
+Substitute:
+
+```text
+X̄1 = 165 / 10
+
+X̄1 = 16.5
+```
+
+Therefore:
+
+```text
+X̄1 = 16.5
+```
+
+#### 8.3 Calculate Mean of X₂ (Size)
+
+Formula:
+
+```text
+X̄2 = ΣX2 / n
+```
+
+Substitute:
+
+```text
+X̄2 = 15700 / 10
+
+X̄2 = 1570
+```
+
+Therefore:
+
+```text
+X̄2 = 1570
+```
+
+#### 8.4 Substitute Coefficient Values
+
+From the Normal Equation, we obtained:
+
+```text
+b1 = 0
+
+b2 = 250
+```
+
+Now apply the intercept formula:
+
+```text
+b0 = Ȳ - b1(X̄1) - b2(X̄2)
+```
+
+Substitute all values:
+
+```text
+b0 = 442500 - 0(16.5) - 250(1570)
+```
+
+Calculate:
+
+```text
+b0 = 442500 - 0 - 392500
+
+b0 = 50000
+```
+
+**Final Intercept:**
+
+```text
+b0 = 50000
+```
+
+### Step 9: Final Regression Equation
+
+We obtained:
+
+```text
+Intercept (b0) = 50000
+
+Age Coefficient (b1) = 0
+
+Size Coefficient (b2) = 250
+```
+
+The Multiple Linear Regression equation is:
+
+```text
+Price = b0 + b1(Age) + b2(Size)
+```
+
+Substitute the values:
 
 ```text
 Price = 50000 + 0(Age) + 250(Size)
@@ -1172,16 +1375,17 @@ Simplified:
 Price = 50000 + 250(Size)
 ```
 
-### Prediction Calculation
+### Step 10: Prediction Calculation
 
 Given:
 
 ```text
 Age = 10
+
 Size = 1300
 ```
 
-Substitute:
+Substitute into the regression equation:
 
 ```text
 Price = 50000 + 0(10) + 250(1300)
@@ -1191,13 +1395,13 @@ Price = 50000 + 0 + 325000
 Price = 375000
 ```
 
-Final Prediction:
+**Final Prediction:**
 
 ```text
 Predicted Price = 375000
 ```
 
-### Final Results
+### Final Mathematical Results
 
 ```text
 Intercept (b0) = 50000
@@ -1209,7 +1413,7 @@ Size Coefficient (b2) = 250
 Predicted Price = 375000
 ```
 
-Conclusion:
+### Conclusion
 
 ```text
 Price = 50000 + 0X1 + 250X2
@@ -1219,9 +1423,13 @@ In this particular dataset, Age has a zero coefficient because all target prices
 
 This does not mean Age is unimportant in real-world house-price prediction.
 
-## Python Implementation
+The intercept (b0) represents the predicted target value when all input features are zero.
 
-### Step 1: Import Libraries
+---
+
+# Python Implementation
+
+## Step 1: Import Libraries
 
 ```python
 import pandas as pd
@@ -1231,7 +1439,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
 ```
 
-### Step 2: Create Dataset
+## Step 2: Create Dataset
 
 ```python
 data = {
@@ -1249,7 +1457,7 @@ df = pd.DataFrame(data)
 print(df)
 ```
 
-### Step 3: Separate Features and Target
+## Step 3: Separate Features and Target
 
 ```python
 X = df[["Age", "Size"]]
@@ -1257,7 +1465,7 @@ X = df[["Age", "Size"]]
 y = df["Price"]
 ```
 
-Explanation:
+**Explanation:**
 
 ```text
 X → Input Features
@@ -1272,7 +1480,7 @@ Target:
 Price
 ```
 
-### Step 4: Split Dataset
+## Step 4: Split Dataset
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
@@ -1283,7 +1491,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 ```
 
-Explanation:
+**Explanation:**
 
 ```text
 test_size=0.2
@@ -1296,7 +1504,7 @@ random_state=42
 → Reproducible splitting
 ```
 
-### Step 5: Create and Train Model
+## Step 5: Create and Train Model
 
 ```python
 model = LinearRegression()
@@ -1304,7 +1512,7 @@ model = LinearRegression()
 model.fit(X_train, y_train)
 ```
 
-Explanation:
+**Explanation:**
 
 ```text
 LinearRegression()
@@ -1316,7 +1524,7 @@ fit()
 The model learns the coefficients and intercept.
 ```
 
-### Step 6: Get Coefficients and Intercept
+## Step 6: Get Coefficients and Intercept
 
 ```python
 print("Intercept:", model.intercept_)
@@ -1324,7 +1532,7 @@ print("Intercept:", model.intercept_)
 print("Coefficients:", model.coef_)
 ```
 
-Expected values, approximately:
+**Expected values, approximately:**
 
 ```text
 Intercept: 50000
@@ -1338,7 +1546,7 @@ The coefficient order follows the feature order:
 Age, Size
 ```
 
-### Step 7: Make Prediction
+## Step 7: Make Prediction
 
 ```python
 new_house = pd.DataFrame({
@@ -1351,19 +1559,21 @@ prediction = model.predict(new_house)
 print("Predicted Price:", prediction[0])
 ```
 
-Output:
+**Output:**
 
 ```text
 Predicted Price: 375000.0
 ```
 
-### Step 8: Manual Calculation
+## Step 8: Manual Calculation
 
 Using the learned coefficients:
 
 ```text
 b0 = 50000
+
 b1 = 0
+
 b2 = 250
 ```
 
@@ -1377,7 +1587,7 @@ Price = 50000 + 0 + 325000
 Price = 375000
 ```
 
-### Step 9: Model Evaluation
+## Step 9: Model Evaluation
 
 ```python
 y_pred = model.predict(X_test)
@@ -1395,15 +1605,70 @@ print("MAE:", mae)
 print("R2 Score:", r2)
 ```
 
-Because the dataset follows an exact linear relationship:
+**Expected results:**
 
 ```text
-MAE = 0
+MAE ≈ 0
 
 R² = 1
 ```
 
-The train-test split does not change this exact relationship.
+Because the dataset follows an exact linear relationship, predictions should be exact apart from possible floating-point precision differences.
+
+### Understanding Evaluation Metrics
+
+**1. Mean Absolute Error (MAE)**
+
+MAE measures the average absolute difference between actual and predicted values.
+
+Formula:
+
+```text
+MAE = (1/n) × Σ|Y - Ŷ|
+```
+
+Where:
+
+```text
+Y  → Actual Values
+
+Ŷ  → Predicted Values
+
+n  → Number of Test Samples
+```
+
+Lower MAE indicates better predictions.
+
+**2. R² Score (Coefficient of Determination)**
+
+R² measures how well the model explains the variation in the target variable.
+
+Formula:
+
+```text
+R² = 1 - (SSres / SStot)
+```
+
+Where:
+
+```text
+SSres → Sum of Squared Residuals
+
+SStot → Total Sum of Squares
+```
+
+Interpretation:
+
+```text
+R² = 1
+→ Perfect prediction
+
+R² = 0
+→ Model performs like predicting the mean
+
+R² < 0
+→ Model performs worse than predicting the mean
+```
 
 ---
 
