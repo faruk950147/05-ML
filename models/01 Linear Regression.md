@@ -5,7 +5,7 @@
 
 # 1. Regression Models
 
-Regression is a Supervised Machine Learning technique used to predict continuous numerical values.
+Regression is a Supervised Machine Learning technique used to predict numerical target values. Many regression problems predict continuous values (such as price or salary), while some regression models handle discrete numerical targets such as counts (for example, Poisson regression).
 
 Important regression models available in Scikit-learn:
 
@@ -32,7 +32,7 @@ GammaRegressor
 
 # 2. What is Regression?
 
-Regression is a Supervised Machine Learning technique used to predict a continuous numerical value.
+Regression is a Supervised Machine Learning technique used to predict a numerical target value. Many regression tasks predict continuous values; specialized regression models can also predict discrete numerical outcomes such as counts.
 
 Examples:
 
@@ -60,13 +60,13 @@ Input  = Area
 Output = Price
 ```
 
-Because Price is a numerical continuous target, this is a Regression problem.
+Because Price is a numerical target, this is a Regression problem. In this example, the target is continuous.
 
 ---
 
 # 3. What is Linear Regression?
 
-Linear Regression is a supervised learning algorithm that models a linear relationship between input features and a numerical target.
+Linear Regression is a supervised learning algorithm that models the expected value of a numerical target as a function that is linear in the model coefficients. With transformed features (such as x²), it can also represent curved relationships with the original input.
 
 Basic equation:
 
@@ -330,7 +330,7 @@ Slope: 0.2
 
 ## What is Intercept?
 
-Intercept is the predicted value of Y when X = 0.
+Intercept is the model's predicted value of Y when X = 0. In multiple regression, it is the predicted target when all input features are zero. This value may not have a useful real-world interpretation if zero is outside the observed data range.
 
 Formula:
 
@@ -901,7 +901,7 @@ random_state=42
 
 Why?
 
-We use testing data to evaluate how the model performs on unseen observations.
+We use testing data to evaluate how the model performs on unseen observations. Do not use the test set to choose features, tune hyperparameters, or repeatedly make modeling decisions; use validation data or cross-validation for those tasks.
 
 ---
 
@@ -929,7 +929,7 @@ fit()
 
 Important:
 
-Scikit-learn's LinearRegression uses Ordinary Least Squares (OLS).
+Scikit-learn's LinearRegression uses Ordinary Least Squares (OLS) and a numerical least-squares solver.
 
 It does not use Gradient Descent by default.
 
@@ -959,7 +959,7 @@ The model predicts target values using the input features.
 
 # 18. Coefficients
 
-A coefficient represents the expected change in the predicted target when a feature increases by one unit, holding all other features constant.
+A coefficient represents the change in the model's predicted target when a feature increases by one unit, holding all other features constant. This is a model-based association and does not by itself establish a causal effect.
 
 Python:
 
@@ -1536,7 +1536,7 @@ y = Actual value
 
 ŷ = Predicted value
 
-For our dataset, all training predictions are exact.
+For our dataset, all training predictions are exact because the target values were constructed from a perfectly linear formula. This describes training fit only and does not establish performance on unseen data.
 
 MSE = (0² + 0² + ... + 0²) / 10
 
@@ -1590,9 +1590,9 @@ R² = 1
 
 Interpretation:
 
-R² = 1  → Perfect fit on evaluated data
+R² = 1  → Perfect fit on the evaluated observations
 
-R² = 0  → No improvement over predicting the mean
+R² = 0  → Same squared-error performance as predicting the evaluation-set mean
 
 R² < 0  → Worse than predicting the mean
 
@@ -1658,7 +1658,7 @@ Learning rate required
 
 Matrix inverse can be expensive
 
-Suitable for large feature sets
+Can be practical for large datasets or many parameters, depending on the solver and learning-rate setup
 
 No iterations required
 
@@ -1785,6 +1785,8 @@ print("MSE:", mean_squared_error(y, y_pred))
 
 print("R2 Score:", r2_score(y, y_pred))
 
+Important: In this example, predictions are made on X, the same data used to fit the model. These are training metrics, not an estimate of performance on unseen data. Use a separate test set for generalization evaluation.
+
 20. Train-Test Split
 
 Train-Test Split divides the dataset into two parts.
@@ -1822,29 +1824,33 @@ print("Actual:", y_test)
 
 21. Assumptions of Multiple Linear Regression
 
-1. Linearity
+1. Linearity in Parameters
 
-There should be a linear relationship between the independent variables and the target in the model.
+The conditional mean of the target should be correctly represented by a function that is linear in the model coefficients. Transformations such as x² can represent curved relationships with the original feature.
 
-2. Independence
+2. Independence of Errors
 
-Observations or model errors should be independent.
+For the usual classical analysis, errors should be independent across observations. Repeated measurements, groups, and time-series data may violate this assumption.
 
-3. Homoscedasticity
+3. Zero Conditional Mean (Exogeneity)
 
-Residual variance should remain approximately constant across predicted values.
+The expected error given the input features should be zero: E(error | X) = 0. This is a central condition for unbiased OLS coefficient estimates.
 
-4. Normality of Residuals
+4. Homoscedasticity
 
-Residuals should be approximately normally distributed for standard statistical inference.
+Residual variance should remain approximately constant across predicted values. Heteroscedasticity can make conventional standard errors unreliable; robust standard errors may be appropriate.
 
 5. No Perfect Multicollinearity
 
 Independent features should not have perfect linear relationships with one another.
 
-6. Outliers
+6. Normality of Errors
 
-Extreme outliers can significantly influence regression coefficients.
+Normally distributed errors are useful for exact small-sample classical statistical inference. Normality is not required for OLS coefficients to be unbiased when the zero-conditional-mean assumption holds.
+
+7. Outliers and Influential Observations
+
+Extreme or high-leverage observations can significantly influence regression coefficients and should be investigated.
 
 22. Complete Machine Learning Workflow
 
@@ -1930,7 +1936,7 @@ Intercept is the predicted target value when all input features are zero.
 
 Q4. What are coefficients?
 
-Coefficients represent the expected change in the predicted target for a one-unit increase in a feature, keeping other features constant.
+Coefficients represent the change in the model's predicted target for a one-unit increase in a feature, keeping other features constant. This does not automatically imply causation.
 
 Q5. What is the Cost Function?
 
@@ -2081,6 +2087,8 @@ X = Feature matrix
 ε = Error vector
 ```
 
+If there are m observations and p predictors, including the intercept column, X has shape m × p, β has shape p × 1, and Y has shape m × 1.
+
 Example:
 
 ```text
@@ -2136,7 +2144,7 @@ Since predicted values equal actual values:
 
 # 22. Normal Equation
 
-Normal Equation directly calculates the coefficients for Ordinary Least Squares (OLS).
+Normal Equation gives a direct least-squares solution for Ordinary Least Squares (OLS). The inverse form below requires XᵀX to be invertible; if it is singular, use a pseudoinverse or a numerical least-squares solver such as `numpy.linalg.lstsq`.
 
 Formula:
 
@@ -2386,7 +2394,7 @@ The parameter moves in the direction that reduces the cost.
 
 # 27. Learning Rate
 
-Learning Rate controls the size of each parameter update.
+Learning Rate controls the size of each parameter update. There is no universally correct learning rate; its suitability depends on feature scales, the objective function, and the optimization setup.
 
 Example:
 
@@ -2396,13 +2404,7 @@ Learning Rate = 0.01
 
 This produces relatively small updates.
 
-Large learning rate:
-
-```text
-0.9
-```
-
-May overshoot the minimum or make optimization unstable.
+A learning rate such as 0.9 may be too large for some problems, but it is not universally large. Whether it is suitable depends on feature scaling and the optimization problem. A rate that is too large may overshoot the minimum or make optimization unstable.
 
 Very small learning rate:
 
@@ -2496,6 +2498,8 @@ ElasticNet
 ```
 
 Tree-based models usually do not require feature scaling.
+
+Ordinary least-squares LinearRegression generally does not require feature scaling for its mathematical solution, although scaling can improve numerical conditioning when feature magnitudes differ greatly. Scaling is usually recommended for Ridge, Lasso, ElasticNet, and SGDRegressor.
 
 ---
 
@@ -2625,21 +2629,24 @@ Python:
 ```python
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
 
-poly = PolynomialFeatures(degree=2)
+model = make_pipeline(
+    PolynomialFeatures(degree=2),
+    LinearRegression()
+)
 
-X_poly = poly.fit_transform(X)
+# Fit only on the training data
+model.fit(X_train, y_train)
 
-model = LinearRegression()
-
-model.fit(X_poly, y)
+y_pred = model.predict(X_test)
 ```
 
 Important:
 
 Polynomial Regression is still linear with respect to its coefficients, even though it models a nonlinear relationship with the original input variable.
 
-For a proper train-test workflow, fit the polynomial transformer on training data only.
+Using a Pipeline ensures that polynomial features are generated consistently and that the transformer is fitted only on training data during model fitting and cross-validation.
 
 ---
 
@@ -2809,11 +2816,13 @@ Regularization is commonly used to reduce overfitting and control large coeffici
 
 Ridge uses L2 regularization.
 
-Conceptually:
+Conceptually, its objective combines a squared-error term and a penalty on the squared coefficients:
 
 ```text
-Loss = MSE + αΣβj²
+Loss = data-fitting loss + αΣβj²
 ```
+
+The exact scaling of the data-fitting term and penalty depends on the implementation. In Scikit-learn, `alpha` controls the penalty strength. The intercept is not penalized by default.
 
 Ridge penalizes large coefficients and generally shrinks them toward zero.
 
@@ -2844,7 +2853,7 @@ Lower alpha
 → Weaker regularization
 ```
 
-Ridge generally does not make coefficients exactly zero.
+Ridge generally does not make coefficients exactly zero. Because the penalty depends on coefficient magnitudes, scaling numeric features is usually important before fitting Ridge.
 
 ---
 
@@ -2852,11 +2861,13 @@ Ridge generally does not make coefficients exactly zero.
 
 Lasso uses L1 regularization.
 
-Formula:
+Conceptually, its objective combines a squared-error term and a penalty on the absolute coefficient values:
 
 ```text
-Loss = MSE + αΣ|βj|
+Loss = data-fitting loss + αΣ|βj|
 ```
+
+The exact scaling of the data-fitting term and penalty depends on the implementation. In Scikit-learn, `alpha` controls the penalty strength. The intercept is not penalized by default.
 
 Lasso can make some coefficients exactly zero.
 
@@ -2865,6 +2876,8 @@ Therefore, it can perform:
 ```text
 Feature Selection
 ```
+
+Because the penalty depends on coefficient magnitudes, scaling numeric features is usually important before fitting Lasso.
 
 Python:
 
@@ -2881,6 +2894,8 @@ model.fit(X_train, y_train)
 # 40. ElasticNet
 
 ElasticNet combines L1 and L2 regularization.
+
+Conceptually, its objective combines a data-fitting term with both absolute- and squared-coefficient penalties. Scikit-learn controls the overall penalty with `alpha` and the L1/L2 mixture with `l1_ratio`. The intercept is not penalized by default.
 
 Conceptually:
 
@@ -3405,15 +3420,18 @@ Certain non-negative distributions
 
 # 56. Linear Regression Assumptions
 
-Important classical assumptions include:
+Important assumptions and conditions for classical OLS analysis include:
 
 ```text
-1. Linearity
-2. Independence
-3. Homoscedasticity
-4. Appropriate residual distribution
+1. Linearity in the model parameters / correct mean specification
+2. Zero conditional mean (exogeneity): E(error | X) = 0
+3. Independent errors for the usual independent-observation setting
+4. Homoscedasticity for conventional standard errors and inference
 5. No perfect multicollinearity
+6. Normally distributed errors for exact small-sample classical inference
 ```
+
+Normality is not required for OLS coefficients to be unbiased when the zero-conditional-mean assumption holds. Robust standard errors can be used when appropriate if homoscedasticity is violated.
 
 These assumptions are particularly important for:
 
@@ -3428,7 +3446,7 @@ For prediction, model performance should also be evaluated empirically on approp
 
 # 57. Linearity
 
-The expected target should have an appropriately linear relationship with the predictors.
+The conditional mean of the target should be correctly represented by a function that is linear in the model parameters. The raw relationship with an individual feature does not have to be a straight line if suitable transformations or polynomial features are included.
 
 Example:
 
@@ -3447,7 +3465,7 @@ If the relationship is strongly curved, possible solutions include:
 
 # 58. Independence
 
-Observations or model errors should be appropriately independent for classical regression assumptions.
+For the usual classical regression analysis, errors should be independent across observations. Repeated measurements, clustered data, and time-series observations may violate this assumption and may require grouped or time-aware methods.
 
 Example:
 
@@ -3493,13 +3511,11 @@ Heteroscedasticity
 
 # 60. Normality of Residuals
 
-For classical statistical inference, residuals are often assumed to be approximately normally distributed.
+For exact small-sample classical statistical inference, the model errors are often assumed to be normally distributed conditional on the predictors. Residuals are observed estimates of those unobserved errors, so residual plots and tests are used as diagnostics.
 
 Important:
 
-The target variable itself does not necessarily need to be normally distributed.
-
-Residual diagnostics are more relevant to this assumption.
+The target variable and the input features themselves do not need to be normally distributed. Normality is not required for OLS coefficients to be unbiased under the zero-conditional-mean assumption.
 
 ---
 
@@ -3572,6 +3588,8 @@ VIF > 5
 
 VIF > 10
 → Often indicates substantial multicollinearity.
+
+These are only rules of thumb; interpret VIF values in the context of the data, sample size, and purpose of the model.
 ```
 
 There is no universal cutoff that applies to every dataset.
@@ -3985,6 +4003,8 @@ Formula:
 MAPE = (100/n) Σ |(yi - ŷi) / yi|
 ```
 
+MAPE is undefined when an actual value is zero and can become unstable when actual values are close to zero.
+
 Example:
 
 ```text
@@ -4036,7 +4056,7 @@ print("MSLE:", msle)
 
 Important:
 
-MSLE requires non-negative actual and predicted values.
+MSLE requires non-negative actual and predicted values. Predictions from ordinary Linear Regression can be negative, so check the predictions before using this metric.
 
 ---
 
@@ -4304,7 +4324,12 @@ X = np.array([
     [1500],
     [2000],
     [2500],
-    [3000]
+    [3000],
+    [3500],
+    [4000],
+    [4500],
+    [5000],
+    [5500]
 ])
 
 y = np.array([
@@ -4312,7 +4337,12 @@ y = np.array([
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
 ])
 ```
 
@@ -4372,6 +4402,8 @@ print("RMSE:", rmse)
 
 print("R2:", r2)
 ```
+
+Important: This is still a very small, perfectly linear teaching dataset. Although the 20% test split now contains two observations so R² can be calculated, two test observations are far too few for reliable performance evaluation. Use a substantially larger, representative dataset and an appropriate validation strategy.
 
 ## Step 6: Coefficient
 
@@ -4492,7 +4524,7 @@ This dataset is intentionally perfectly linear and very small. It is useful for 
 
 | Topic | Remember |
 |---|---|
-| Regression | Predict continuous numerical values |
+| Regression | Predict numerical target values (often continuous; some models handle counts) |
 | Linear Regression | ŷ = mx + c |
 | Multiple Regression | y = b₀ + b₁x₁ + ... + bₙxₙ |
 | Slope | Rate of change |
