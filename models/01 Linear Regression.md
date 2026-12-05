@@ -1313,26 +1313,89 @@ n
 
 7312500000
 
-Substitute Values
+# Calculation of Regression Coefficients (b₀, b₁, b₂)
 
-Equation 1:
+### Step 1: Given Equations
 
-10b0 + 165b1 + 15700b2 = 4425000
+Equation (1):
 
-Equation 2:
+10b₀ + 165b₁ + 15700b₂ = 4425000
 
-165b0 + 3291b1 + 287700b2 = 80175000
+Equation (2):
 
-Equation 3:
+165b₀ + 3291b₁ + 287700b₂ = 80175000
 
-15700b0 + 287700b1 + 26110000b2
-= 7312500000
+Equation (3):
 
-After solving these simultaneous equations:
+15700b₀ + 287700b₁ + 26110000b₂ = 7312500000
 
-b0 = 50000
-b1 = 0
-b2 = 250
+### Step 2: Find b₀ from Equation (1)
+
+Divide Equation (1) by 10:
+
+b₀ + 16.5b₁ + 1570b₂ = 442500
+
+Therefore,
+
+b₀ = 442500 - 16.5b₁ - 1570b₂
+
+### Step 3: Substitute b₀ into Equation (2)
+
+165(442500 - 16.5b₁ - 1570b₂) + 3291b₁ + 287700b₂ = 80175000
+
+73012500 - 2722.5b₁ - 259050b₂ + 3291b₁ + 287700b₂ = 80175000
+
+568.5b₁ + 28650b₂ = 7162500
+
+### Step 4: Substitute b₀ into Equation (3)
+
+15700(442500 - 16.5b₁ - 1570b₂) + 287700b₁ + 26110000b₂ = 7312500000
+
+6947250000 - 259050b₁ - 24649000b₂ + 287700b₁ + 26110000b₂ = 7312500000
+
+28650b₁ + 1451000b₂ = 365250000
+
+### Step 5: Solve the Two Equations
+
+Equation (A):
+
+568.5b₁ + 28650b₂ = 7162500
+
+Equation (B):
+
+28650b₁ + 1451000b₂ = 365250000
+
+Solving these equations:
+
+b₁ = 0
+
+b₂ = 250
+
+### Step 6: Calculate b₀
+
+b₀ = 442500 - 16.5b₁ - 1570b₂
+
+b₀ = 442500 - 16.5(0) - 1570(250)
+
+b₀ = 442500 - 392500
+
+b₀ = 50000
+
+### Final Answer
+
+b₀ = 50000
+
+b₁ = 0
+
+b₂ = 250
+
+### Final Regression Equation
+
+Y = b₀ + b₁X₁ + b₂X₂
+
+Y = 50000 + 0X₁ + 250X₂
+
+**Y = 50000 + 250X₂**
 
 9. Matrix Mathematics
 
