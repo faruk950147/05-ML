@@ -1014,14 +1014,14 @@ The intercept is the predicted target when all input features are zero.
 
 # 20. Multiple Linear Regression
 
-## What is Multiple Linear Regression?
+1. ## What is Multiple Linear Regression?
 
 Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using two or more input features.
 
 **Formula:**
 
 ```text
-y = b0 + b1x1 + b2x2 + ... + bnxn
+y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ + ε
 ```
 
 **Explanation:**
@@ -1036,6 +1036,8 @@ x1, x2, ..., xn → Input Features
 b1, b2, ..., bn → Coefficients / Weights
 
 n  → Total number of features
+
+ε  → Error term
 ```
 
 Suppose we want to predict house prices using two features:
@@ -1048,7 +1050,7 @@ Size  → Size of the house (sqft)
 Price → House price (Target)
 ```
 
-### Dataset
+2. ### Dataset
 
 | House  | Age   | Size (sqft) | Price  |
 |--------|-------|-------------|--------|
