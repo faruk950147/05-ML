@@ -1084,7 +1084,7 @@ Simple Linear Regression
 
 Uses only one independent input feature.
 
-ŷ = b0 + b1x
+ŷ = b₀ + b₁x₁
 
 Example:
 
@@ -1094,7 +1094,7 @@ Multiple Linear Regression
 
 Uses two or more independent input features.
 
-ŷ = b0 + b1x1 + b2x2
+ŷ = b₀ + b₁x₁ + b₂x₂
 
 Example:
 
