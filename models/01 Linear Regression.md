@@ -1038,8 +1038,6 @@ b1, b2, ..., bn → Coefficients / Weights
 n  → Total number of features
 ```
 
-## Real-World Example: House Price Prediction
-
 Suppose we want to predict house prices using two features:
 
 ```text
@@ -1076,54 +1074,288 @@ Age = 10
 
 Size = 1300
 ```
+We need to calculate the predicted house price.
 
-## Mathematical Calculation
+3. Simple Linear vs Multiple Linear Regression
 
-### Step 1: Regression Equation
+Simple Linear Regression
 
-For two input features:
+Uses only one independent input feature.
 
-```text
-Price = b0 + b1(Age) + b2(Size)
-```
+ŷ = b0 + b1x
+
+Example:
+
+House Size → House Price
+
+Multiple Linear Regression
+
+Uses two or more independent input features.
+
+ŷ = b0 + b1x1 + b2x2
+
+Example:
+
+House Age
+House Size
+     ↓
+House Price
+
+4. Important Mathematical Terms
+
+4.1 Independent Variables
+
+Independent variables are the input features used to predict the target.
+
+Example:
+
+x1 = Age
+x2 = Size
+
+4.2 Dependent Variable
+
+The dependent variable is the output or target we want to predict.
+
+y = House Price
+
+4.3 Coefficients
+
+Coefficients represent how much the predicted target changes when a feature increases by one unit, keeping other features constant.
+
+b1 = Age Coefficient
+b2 = Size Coefficient
+
+4.4 Intercept
+
+Intercept represents the predicted target value when all input features are zero.
+
+b0 = Intercept
+
+5. Mean Calculation
+
+Mean is the average value of a dataset.
+
+Formula
+
+Mean = Sum of all values / Total number of values
+
+Mathematically:
+
+x̄ = Σx / m
 
 Where:
 
-```text
-b0 → Intercept
+x̄ = Mean
+Σx = Sum of all values
+m = Total number of samples
 
-b1 → Age Coefficient
+Age Mean
 
-b2 → Size Coefficient
-```
+Age = 5, 10, 15, 20, 25, 8, 12, 18, 22, 30
 
-### Step 2: Normal Equation
+Sum = 165
 
-The Normal Equation is used to calculate the coefficients of Multiple Linear Regression.
+Mean = 165 / 10
 
-**Formula:**
+Age Mean = 16.5
 
-```text
+Size Mean
+
+Sum = 15700
+
+Mean = 15700 / 10
+
+Size Mean = 1570
+
+Price Mean
+
+Sum = 4425000
+
+Mean = 4425000 / 10
+
+Price Mean = 442500
+
+Final Mean Values
+
+Age Mean   = 16.5
+Size Mean  = 1570
+Price Mean = 442500
+
+6. Least Squares Method
+
+Least Squares Method is used to find the best coefficients that minimize the sum of squared prediction errors.
+
+Step 1: Prediction Formula
+
+ŷ = b0 + b1x1 + b2x2
+
+Step 2: Calculate Residual
+
+Residual is the difference between actual and predicted values.
+
+Residual = Actual - Predicted
+
+Mathematically:
+
+e = y - ŷ
+
+Step 3: Squared Error
+
+Squared Error = (y - ŷ)²
+
+Step 4: Sum of Squared Errors
+
+SSE = Σ(y - ŷ)²
+
+Objective
+
+Find the coefficients that minimize SSE.
+
+Minimize:
+
+SSE = Σ(y - b0 - b1x1 - b2x2)²
+
+7. Mathematical Derivation Using Partial Derivatives
+
+Our model:
+
+ŷ = b0 + b1x1 + b2x2
+
+Cost Function:
+
+J = Σ(y - b0 - b1x1 - b2x2)²
+
+To minimize the Cost Function, we calculate partial derivatives.
+
+Step 1: Derivative with Respect to b0
+
+∂J/∂b0 = -2Σ(y - b0 - b1x1 - b2x2)
+
+Set derivative equal to zero:
+
+Σ(y - b0 - b1x1 - b2x2) = 0
+
+Step 2: Derivative with Respect to b1
+
+∂J/∂b1 = -2Σx1(y - b0 - b1x1 - b2x2)
+
+Set derivative equal to zero:
+
+Σx1(y - b0 - b1x1 - b2x2) = 0
+
+Step 3: Derivative with Respect to b2
+
+∂J/∂b2 = -2Σx2(y - b0 - b1x1 - b2x2)
+
+Set derivative equal to zero:
+
+Σx2(y - b0 - b1x1 - b2x2) = 0
+
+These equations are called Normal Equations.
+
+8. Normal Equations
+
+For Multiple Linear Regression with two input features:
+
+Equation 1:
+
+mb0 + b1Σx1 + b2Σx2 = Σy
+
+Equation 2:
+
+b0Σx1 + b1Σx1² + b2Σx1x2 = Σx1y
+
+Equation 3:
+
+b0Σx2 + b1Σx1x2 + b2Σx2² = Σx2y
+
+Calculated Summations
+
+Term
+
+Value
+
+m
+
+10
+
+Σx1
+
+165
+
+Σx2
+
+15700
+
+Σy
+
+4425000
+
+Σx1²
+
+3291
+
+Σx2²
+
+26110000
+
+Σx1x2
+
+287700
+
+Σx1y
+
+80175000
+
+Σx2y
+
+7312500000
+
+Substitute Values
+
+Equation 1:
+
+10b0 + 165b1 + 15700b2 = 4425000
+
+Equation 2:
+
+165b0 + 3291b1 + 287700b2 = 80175000
+
+Equation 3:
+
+15700b0 + 287700b1 + 26110000b2
+= 7312500000
+
+After solving these simultaneous equations:
+
+b0 = 50000
+b1 = 0
+b2 = 250
+
+9. Matrix Mathematics
+
+Matrix Mathematics is an important method for solving Multiple Linear Regression efficiently.
+
+Normal Equation Formula
+
 β = (XᵀX)⁻¹XᵀY
-```
 
 Where:
 
-```text
-β = [b0, b1, b2]ᵀ
+X     = Feature Matrix
 
-X  → Feature Matrix
+Xᵀ    = Transpose of Feature Matrix
 
-Xᵀ → Transpose of X
+Y     = Target Matrix
 
-Y  → Target Vector
+β     = Coefficient Matrix
 
-(XᵀX)⁻¹ → Inverse of XᵀX
-```
+(XᵀX)⁻¹ = Inverse of Matrix XᵀX
 
-### Step 3: Feature Matrix (X)
+Step 1: Feature Matrix (X)
 
-```text
+The first column contains 1 for the intercept.
+
 X =
 
 [1   5   1000]
@@ -1136,21 +1368,13 @@ X =
 [1  18   1600]
 [1  22   1900]
 [1  30   2200]
-```
 
-**Explanation:**
+Dimensions:
 
-```text
-First Column  → 1 (Intercept)
+X = 10 × 3
 
-Second Column → Age
+Step 2: Target Matrix (Y)
 
-Third Column  → Size
-```
-
-### Step 4: Target Vector (Y)
-
-```text
 Y =
 
 [300000]
@@ -1163,591 +1387,678 @@ Y =
 [450000]
 [525000]
 [600000]
-```
 
-### Step 5: Calculate XᵀX
-XT = [
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    [5, 10, 15, 20, 25, 8, 12, 18, 22, 30],
-    [1000, 1200, 1500, 1800, 2000, 1100, 1400, 1600, 1900, 2200]
-]
+Dimensions:
 
-X = [
-    [1, 5, 1000],
-    [1, 10, 1200],
-    [1, 15, 1500],
-    [1, 20, 1800],
-    [1, 25, 2000],
-    [1, 8, 1100],
-    [1, 12, 1400],
-    [1, 18, 1600],
-    [1, 22, 1900],
-    [1, 30, 2200]
-]
+Y = 10 × 1
 
-Matrix Multiplication:
+Step 3: Transpose of X
 
-XᵀX = (3 × 10) × (10 × 3)
-     = 3 × 3
+Transpose changes rows into columns and columns into rows.
 
-Calculation:
+Xᵀ = 3 × 10
 
-(1,1)
-= 1+1+1+1+1+1+1+1+1+1
-= 10
+Step 4: Calculate XᵀX
 
-(1,2)
-= 5+10+15+20+25+8+12+18+22+30
-= 165
-
-(1,3)
-= 1000+1200+1500+1800+2000+1100+1400+1600+1900+2200
-= 15700
-
-(2,1)
-= 5+10+15+20+25+8+12+18+22+30
-= 165
-
-(2,2)
-= 5²+10²+15²+20²+25²+8²+12²+18²+22²+30²
-= 25+100+225+400+625+64+144+324+484+900
-= 3291
-
-(2,3)
-= (5×1000)+(10×1200)+(15×1500)+(20×1800)
-  +(25×2000)+(8×1100)+(12×1400)+(18×1600)
-  +(22×1900)+(30×2200)
-= 5000+12000+22500+36000+50000+8800+16800+28800+41800+66000
-= 287700
-
-(3,1)
-= 1000+1200+1500+1800+2000+1100+1400+1600+1900+2200
-= 15700
-
-(3,2)
-= (1000×5)+(1200×10)+(1500×15)+(1800×20)
-  +(2000×25)+(1100×8)+(1400×12)+(1600×18)
-  +(1900×22)+(2200×30)
-= 287700
-
-(3,3)
-= 1000²+1200²+1500²+1800²+2000²
-  +1100²+1400²+1600²+1900²+2200²
-= 1000000+1440000+2250000+3240000+4000000
-  +1210000+1960000+2560000+3610000+4840000
-= 26110000
-
-Final Answer:
-
-XᵀX = [
-    [10, 165, 15700],
-    [165, 3291, 287700],
-    [15700, 287700, 26110000]
-]
-After multiplying the transpose of X by X:
-
-```text
 XᵀX =
 
-[   10      165       15700  ]
-[  165     3291      287700  ]
-[15700   287700    26110000  ]
-```
+[   10      165       15700     ]
 
-### Step 6: Calculate XᵀY
+[  165     3291      287700     ]
 
-After multiplying the transpose of X by Y:
+[15700   287700    26110000     ]
 
-```text
+Dimensions:
+
+(3 × 10) × (10 × 3) = 3 × 3
+
+Step 5: Calculate XᵀY
+
 XᵀY =
 
-[4425000]
-[80175000]
-[7312500000]
-```
+[4425000     ]
 
-### Step 7: Calculate Beta (β)
+[80175000    ]
 
-Using the Normal Equation:
+[7312500000  ]
 
-```text
+Dimensions:
+
+(3 × 10) × (10 × 1) = 3 × 1
+
+Step 6: Apply Normal Equation
+
 β = (XᵀX)⁻¹XᵀY
-```
 
-After calculating the matrix inverse and multiplication, we get:
+Final result:
 
-```text
 β =
 
 [50000]
 [    0]
 [  250]
-```
 
-Therefore, the coefficients are:
+Therefore:
 
-```text
 b0 = 50000
-
 b1 = 0
-
 b2 = 250
-```
 
-### Step 8: Calculate Intercept (b₀) Mathematically
+10. Final Trained Model
 
-The intercept can also be calculated using the mean values of the target and input features.
+Original Model:
 
-**Intercept Formula:**
+ŷ = b0 + b1x1 + b2x2
 
-```text
-b0 = Ȳ - b1(X̄1) - b2(X̄2)
-```
+Substitute coefficients:
 
-Where:
+ŷ = 50000 + 0x1 + 250x2
 
-```text
-b0  → Intercept (Bias)
+Final Equation:
 
-Ȳ   → Mean of Target (Price)
+ŷ = 50000 + 250x2
 
-X̄1  → Mean of Age
+In this particular dataset, the Age coefficient is zero. This means Age contributes no additional linear predictive effect when Size is held constant.
 
-X̄2  → Mean of Size
-
-b1  → Age Coefficient
-
-b2  → Size Coefficient
-```
-
-#### 8.1 Calculate Mean of Y (Price)
-
-Formula:
-
-```text
-Ȳ = ΣY / n
-```
-
-Substitute:
-
-```text
-Ȳ = 4425000 / 10
-
-Ȳ = 442500
-```
-
-Therefore:
-
-```text
-Ȳ = 442500
-```
-
-#### 8.2 Calculate Mean of X₁ (Age)
-
-Formula:
-
-```text
-X̄1 = ΣX1 / n
-```
-
-Substitute:
-
-```text
-X̄1 = 165 / 10
-
-X̄1 = 16.5
-```
-
-Therefore:
-
-```text
-X̄1 = 16.5
-```
-
-#### 8.3 Calculate Mean of X₂ (Size)
-
-Formula:
-
-```text
-X̄2 = ΣX2 / n
-```
-
-Substitute:
-
-```text
-X̄2 = 15700 / 10
-
-X̄2 = 1570
-```
-
-Therefore:
-
-```text
-X̄2 = 1570
-```
-
-#### 8.4 Substitute Coefficient Values
-
-From the Normal Equation, we obtained:
-
-```text
-b1 = 0
-
-b2 = 250
-```
-
-Now apply the intercept formula:
-
-```text
-b0 = Ȳ - b1(X̄1) - b2(X̄2)
-```
-
-Substitute all values:
-
-```text
-b0 = 442500 - 0(16.5) - 250(1570)
-```
-
-Calculate:
-
-```text
-b0 = 442500 - 0 - 392500
-
-b0 = 50000
-```
-
-**Final Intercept:**
-
-```text
-b0 = 50000
-```
-
-### Step 9: Final Regression Equation
-
-We obtained:
-
-```text
-Intercept (b0) = 50000
-
-Age Coefficient (b1) = 0
-
-Size Coefficient (b2) = 250
-```
-
-The Multiple Linear Regression equation is:
-
-```text
-Price = b0 + b1(Age) + b2(Size)
-```
-
-Substitute the values:
-
-```text
-Price = 50000 + 0(Age) + 250(Size)
-```
-
-Simplified:
-
-```text
-Price = 50000 + 250(Size)
-```
-
-### Step 10: Prediction Calculation
+11. New House Price Prediction
 
 Given:
 
-```text
 Age = 10
 
 Size = 1300
-```
 
-Substitute into the regression equation:
+Trained Model:
 
-```text
-Price = 50000 + 0(10) + 250(1300)
+ŷ = 50000 + 0x1 + 250x2
 
-Price = 50000 + 0 + 325000
+Substitute values:
 
-Price = 375000
-```
+ŷ = 50000 + 0(10) + 250(1300)
 
-**Final Prediction:**
+Calculate:
 
-```text
+0 × 10 = 0
+
+250 × 1300 = 325000
+
+Therefore:
+
+ŷ = 50000 + 0 + 325000
+
+ŷ = 375000
+
+Final Prediction:
+
+Predicted House Price = 375000
+
+12. Prediction Error Calculation
+
+Error measures the difference between actual and predicted values.
+
+Formula
+
+Error = Actual - Predicted
+
+Suppose:
+
+Actual Price = 380000
+
 Predicted Price = 375000
-```
 
-### Final Mathematical Results
+Then:
 
-```text
-Intercept (b0) = 50000
+Error = 380000 - 375000
 
-Age Coefficient (b1) = 0
+Error = 5000
 
-Size Coefficient (b2) = 250
+Absolute Error
 
-Predicted Price = 375000
-```
+AE = |Actual - Predicted|
 
-### Conclusion
+AE = |380000 - 375000|
 
-```text
-Price = 50000 + 0X1 + 250X2
-```
+AE = 5000
 
-In this particular dataset, Age has a zero coefficient because all target prices follow an exact linear relationship with Size.
+13. Cost Function — Mean Squared Error (MSE)
 
-This does not mean Age is unimportant in real-world house-price prediction.
+MSE measures the average squared difference between actual and predicted values.
 
-The intercept (b0) represents the predicted target value when all input features are zero.
+Formula
 
----
+MSE = (1/m) × Σ(y - ŷ)²
 
-# Python Implementation
+Where:
 
-## Step 1: Import Libraries
+m = Total number of samples
 
-```python
-import pandas as pd
+y = Actual value
+
+ŷ = Predicted value
+
+For our dataset, all training predictions are exact.
+
+MSE = (0² + 0² + ... + 0²) / 10
+
+MSE = 0
+
+Therefore:
+
+MSE = 0
+
+A lower MSE generally indicates smaller prediction errors.
+
+14. Root Mean Squared Error (RMSE)
+
+RMSE is the square root of Mean Squared Error.
+
+Formula
+
+RMSE = √MSE
+
+For our dataset:
+
+RMSE = √0
+
+RMSE = 0
+
+RMSE has the same unit as the target variable.
+
+15. R-Squared (R²)
+
+R-Squared measures how much of the variation in the target variable is explained by the model.
+
+Formula
+
+R² = 1 - (SSres / SStot)
+
+Where:
+
+SSres = Σ(y - ŷ)²
+
+SStot = Σ(y - ȳ)²
+
+For our dataset:
+
+SSres = 0
+
+Therefore:
+
+R² = 1 - 0/SStot
+
+R² = 1
+
+Interpretation:
+
+R² = 1  → Perfect fit on evaluated data
+
+R² = 0  → No improvement over predicting the mean
+
+R² < 0  → Worse than predicting the mean
+
+Note: An R² score of 1 on training data does not guarantee perfect predictions on unseen data.
+
+16. Gradient Descent Mathematics
+
+Gradient Descent is an optimization algorithm used to minimize the Cost Function by repeatedly updating model coefficients.
+
+Cost Function
+
+J(b0, b1, b2) =
+
+(1/2m) × Σ(ŷ - y)²
+
+Prediction Formula
+
+ŷ = b0 + b1x1 + b2x2
+
+Partial Derivative of b0
+
+∂J/∂b0 = (1/m) × Σ(ŷ - y)
+
+Partial Derivative of b1
+
+∂J/∂b1 = (1/m) × Σ(ŷ - y)x1
+
+Partial Derivative of b2
+
+∂J/∂b2 = (1/m) × Σ(ŷ - y)x2
+
+Gradient Descent Update Rules
+
+b0 = b0 - α(∂J/∂b0)
+
+b1 = b1 - α(∂J/∂b1)
+
+b2 = b2 - α(∂J/∂b2)
+
+Where:
+
+α = Learning Rate
+
+The process repeats until the Cost Function becomes sufficiently small or another stopping condition is reached.
+
+17. Normal Equation vs Gradient Descent
+
+Normal Equation
+
+Gradient Descent
+
+Direct mathematical solution
+
+Iterative optimization
+
+Uses matrix calculation
+
+Uses derivatives
+
+No learning rate required
+
+Learning rate required
+
+Matrix inverse can be expensive
+
+Suitable for large feature sets
+
+No iterations required
+
+Multiple iterations required
+
+18. Python Implementation from Scratch
+
+import numpy as np
+
+# Input Features
+age = np.array([
+    5, 10, 15, 20, 25,
+    8, 12, 18, 22, 30
+])
+
+size = np.array([
+    1000, 1200, 1500, 1800, 2000,
+    1100, 1400, 1600, 1900, 2200
+])
+
+# Target
+y = np.array([
+    300000, 350000, 425000, 500000, 550000,
+    325000, 400000, 450000, 525000, 600000
+])
+
+# Feature Matrix
+X = np.column_stack((
+    np.ones(len(age)),
+    age,
+    size
+))
+
+# Normal Equation
+beta = np.linalg.lstsq(X, y, rcond=None)[0]
+
+# Coefficients
+b0, b1, b2 = beta
+
+print("Intercept:", b0)
+print("Age Coefficient:", b1)
+print("Size Coefficient:", b2)
+
+# New House
+new_house = np.array([1, 10, 1300])
+
+# Prediction
+prediction = new_house @ beta
+
+print("Predicted Price:", prediction)
+
+Expected Output:
+
+Intercept: 50000
+Age Coefficient: 0
+Size Coefficient: 250
+Predicted Price: 375000
+
+19. Python Implementation Using Scikit-Learn
+
+Scikit-Learn provides a ready-made LinearRegression model.
+
+Step 1: Import Libraries
+
+import numpy as np
+
+from sklearn.linear_model import LinearRegression
+
+from sklearn.metrics import (
+    mean_squared_error,
+    mean_absolute_error,
+    r2_score
+)
+
+Step 2: Prepare Dataset
+
+X = np.array([
+    [5, 1000],
+    [10, 1200],
+    [15, 1500],
+    [20, 1800],
+    [25, 2000],
+    [8, 1100],
+    [12, 1400],
+    [18, 1600],
+    [22, 1900],
+    [30, 2200]
+])
+
+y = np.array([
+    300000, 350000, 425000, 500000, 550000,
+    325000, 400000, 450000, 525000, 600000
+])
+
+Step 3: Create Model
+
+model = LinearRegression()
+
+Step 4: Train Model
+
+model.fit(X, y)
+
+Step 5: Get Coefficients
+
+print("Intercept:", model.intercept_)
+
+print("Coefficients:", model.coef_)
+
+Step 6: Predict New House Price
+
+new_house = np.array([[10, 1300]])
+
+prediction = model.predict(new_house)
+
+print("Predicted Price:", prediction[0])
+
+Step 7: Evaluate Model
+
+y_pred = model.predict(X)
+
+print("MAE:", mean_absolute_error(y, y_pred))
+
+print("MSE:", mean_squared_error(y, y_pred))
+
+print("R2 Score:", r2_score(y, y_pred))
+
+20. Train-Test Split
+
+Train-Test Split divides the dataset into two parts.
+
+Training Data → Used to train the model
+
+Testing Data → Used to evaluate the model
+
+Example:
+
+80% → Training Data
+
+20% → Testing Data
+
+Python Code
 
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, r2_score
-```
 
-## Step 2: Create Dataset
-
-```python
-data = {
-    "Age": [5, 10, 15, 20, 25, 8, 12, 18, 22, 30],
-
-    "Size": [1000, 1200, 1500, 1800, 2000,
-             1100, 1400, 1600, 1900, 2200],
-
-    "Price": [300000, 350000, 425000, 500000, 550000,
-              325000, 400000, 450000, 525000, 600000]
-}
-
-df = pd.DataFrame(data)
-
-print(df)
-```
-
-## Step 3: Separate Features and Target
-
-```python
-X = df[["Age", "Size"]]
-
-y = df["Price"]
-```
-
-**Explanation:**
-
-```text
-X → Input Features
-
-y → Target Variable
-
-Features:
-Age
-Size
-
-Target:
-Price
-```
-
-## Step 4: Split Dataset
-
-```python
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
     test_size=0.2,
     random_state=42
 )
-```
 
-**Explanation:**
-
-```text
-test_size=0.2
-→ 20% Testing Data
-
-Remaining 80%
-→ Training Data
-
-random_state=42
-→ Reproducible splitting
-```
-
-## Step 5: Create and Train Model
-
-```python
 model = LinearRegression()
 
 model.fit(X_train, y_train)
-```
 
-**Explanation:**
+y_pred = model.predict(X_test)
 
-```text
-LinearRegression()
-→ Creates the model.
+print("Predictions:", y_pred)
 
-fit()
-→ Trains the model.
+print("Actual:", y_test)
 
-The model learns the coefficients and intercept.
-```
+21. Assumptions of Multiple Linear Regression
 
-## Step 6: Get Coefficients and Intercept
+1. Linearity
 
-```python
-print("Intercept:", model.intercept_)
+There should be a linear relationship between the independent variables and the target in the model.
 
-print("Coefficients:", model.coef_)
-```
+2. Independence
 
-**Expected values, approximately:**
+Observations or model errors should be independent.
 
-```text
-Intercept: 50000
+3. Homoscedasticity
 
-Coefficients: [0, 250]
-```
+Residual variance should remain approximately constant across predicted values.
 
-The coefficient order follows the feature order:
+4. Normality of Residuals
 
-```text
-Age, Size
-```
+Residuals should be approximately normally distributed for standard statistical inference.
 
-## Step 7: Make Prediction
+5. No Perfect Multicollinearity
 
-```python
-new_house = pd.DataFrame({
-    "Age": [10],
-    "Size": [1300]
-})
+Independent features should not have perfect linear relationships with one another.
 
-prediction = model.predict(new_house)
+6. Outliers
 
-print("Predicted Price:", prediction[0])
-```
+Extreme outliers can significantly influence regression coefficients.
 
-**Output:**
+22. Complete Machine Learning Workflow
 
-```text
-Predicted Price: 375000.0
-```
+1. Collect Dataset
 
-## Step 8: Manual Calculation
+       ↓
 
-Using the learned coefficients:
+2. Data Preprocessing
 
-```text
+       ↓
+
+3. Handle Missing Values
+
+       ↓
+
+4. Feature Selection
+
+       ↓
+
+5. Train-Test Split
+
+       ↓
+
+6. Create Model
+
+       ↓
+
+7. Model Training
+
+       ↓
+
+8. Model Prediction
+
+       ↓
+
+9. Model Evaluation
+
+       ↓
+
+10. Deploy Model
+
+23. Advantages of Multiple Linear Regression
+
+Easy to understand and implement.
+
+Uses multiple input features.
+
+Computationally efficient for many datasets.
+
+Coefficients are interpretable.
+
+Useful for predicting continuous values.
+
+Provides a mathematical relationship between features and target.
+
+24. Disadvantages of Multiple Linear Regression
+
+Assumes a linear relationship.
+
+Sensitive to outliers.
+
+Multicollinearity can make coefficients unstable.
+
+May underperform when relationships are highly nonlinear.
+
+Can overfit with many features.
+
+Performance depends on data quality and assumptions.
+
+25. Important Interview Questions and Answers
+
+Q1. What is Multiple Linear Regression?
+
+Multiple Linear Regression is a supervised machine learning algorithm that predicts a continuous target variable using two or more independent variables.
+
+Q2. What is the formula?
+
+ŷ = b0 + b1x1 + b2x2 + ... + bnxn
+
+Q3. What is an intercept?
+
+Intercept is the predicted target value when all input features are zero.
+
+Q4. What are coefficients?
+
+Coefficients represent the expected change in the predicted target for a one-unit increase in a feature, keeping other features constant.
+
+Q5. What is the Cost Function?
+
+A Cost Function measures the prediction error of a model.
+
+Example:
+
+MSE = (1/m) × Σ(y - ŷ)²
+
+Q6. What is the Normal Equation?
+
+It is a closed-form mathematical method for calculating regression coefficients.
+
+β = (XᵀX)⁻¹XᵀY
+
+Q7. What is Gradient Descent?
+
+Gradient Descent is an optimization algorithm that minimizes the Cost Function by iteratively updating model parameters.
+
+Q8. What is Multicollinearity?
+
+Multicollinearity occurs when two or more independent variables are highly linearly related.
+
+Q9. What is the difference between Simple and Multiple Linear Regression?
+
+Simple Linear Regression uses one independent variable, while Multiple Linear Regression uses two or more independent variables.
+
+Q10. What is the difference between MSE and RMSE?
+
+MSE calculates the average squared prediction error, while RMSE takes the square root of MSE and expresses error in the original target unit.
+
+Q11. What is R-Squared?
+
+R-Squared measures the proportion of target variation explained by the regression model.
+
+Q12. Why do we use Train-Test Split?
+
+To evaluate how well the model performs on unseen data.
+
+Q13. What happens if a coefficient is zero?
+
+The corresponding feature contributes no additional linear predictive effect when the other features are held constant.
+
+Q14. What is the Learning Rate?
+
+Learning Rate controls the size of each parameter update in Gradient Descent.
+
+Q15. Can Multiple Linear Regression predict house prices?
+
+Yes. It can predict house prices using features such as size, age, bedrooms, bathrooms and other relevant variables.
+
+26. Final Mathematical Formula Sheet
+
+Concept
+
+Formula
+
+Multiple Regression
+
+ŷ = b0 + b1x1 + b2x2
+
+Mean
+
+x̄ = Σx / m
+
+Residual
+
+e = y - ŷ
+
+Squared Error
+
+(y - ŷ)²
+
+SSE
+
+Σ(y - ŷ)²
+
+MSE
+
+Σ(y - ŷ)² / m
+
+RMSE
+
+√MSE
+
+R-Squared
+
+1 - (SSres / SStot)
+
+Normal Equation
+
+β = (XᵀX)⁻¹XᵀY
+
+Gradient Descent
+
+b := b - α(∂J/∂b)
+
+27. Final Result — House Price Prediction
+
+Our calculated coefficients:
+
 b0 = 50000
 
 b1 = 0
 
 b2 = 250
-```
 
-Calculation:
+Final trained model:
 
-```text
-Price = 50000 + 0(10) + 250(1300)
+ŷ = 50000 + 0(Age) + 250(Size)
 
-Price = 50000 + 0 + 325000
+Given:
 
-Price = 375000
-```
+Age = 10
 
-## Step 9: Model Evaluation
+Size = 1300
 
-```python
-y_pred = model.predict(X_test)
+Prediction:
 
-mae = mean_absolute_error(y_test, y_pred)
+ŷ = 50000 + 0(10) + 250(1300)
 
-r2 = r2_score(y_test, y_pred)
+ŷ = 50000 + 325000
 
-print("Actual Values:", list(y_test))
+ŷ = 375000
 
-print("Predicted Values:", y_pred)
+Final Answer:
 
-print("MAE:", mae)
-
-print("R2 Score:", r2)
-```
-
-**Expected results:**
-
-```text
-MAE ≈ 0
-
-R² = 1
-```
-
-Because the dataset follows an exact linear relationship, predictions should be exact apart from possible floating-point precision differences.
-
-### Understanding Evaluation Metrics
-
-**1. Mean Absolute Error (MAE)**
-
-MAE measures the average absolute difference between actual and predicted values.
-
-Formula:
-
-```text
-MAE = (1/n) × Σ|Y - Ŷ|
-```
-
-Where:
-
-```text
-Y  → Actual Values
-
-Ŷ  → Predicted Values
-
-n  → Number of Test Samples
-```
-
-Lower MAE indicates better predictions.
-
-**2. R² Score (Coefficient of Determination)**
-
-R² measures how well the model explains the variation in the target variable.
-
-Formula:
-
-```text
-R² = 1 - (SSres / SStot)
-```
-
-Where:
-
-```text
-SSres → Sum of Squared Residuals
-
-SStot → Total Sum of Squares
-```
-
-Interpretation:
-
-```text
-R² = 1
-→ Perfect prediction
-
-R² = 0
-→ Model performs like predicting the mean
-
-R² < 0
-→ Model performs worse than predicting the mean
-```
-
----
+Predicted House Price = 375000
 
 # Intermediate Level
 
