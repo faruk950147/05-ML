@@ -1143,13 +1143,13 @@ Mean = Sum of all values / Total number of values
 
 Mathematically:
 
-x̄ = Σx / m
+x̄ = Σx / n
 
 Where:
 
 x̄ = Mean
 Σx = Sum of all values
-m = Total number of samples
+n = Total number of samples
 
 Age Mean
 
@@ -1261,7 +1261,7 @@ For Multiple Linear Regression with two input features:
 
 Equation 1:
 
-mb0 + b1Σx1 + b2Σx2 = Σy
+nb0 + b1Σx1 + b2Σx2 = Σy
 
 Equation 2:
 
@@ -1277,7 +1277,7 @@ Term
 
 Value
 
-m
+n
 
 10
 
