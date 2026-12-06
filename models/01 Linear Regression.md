@@ -1014,41 +1014,37 @@ The intercept is the predicted target when all input features are zero.
 
 # 20. Multiple Linear Regression
 
-1. ## What is Multiple Linear Regression?
+## 1. What is Multiple Linear Regression?
 
 Multiple Linear Regression is a Machine Learning algorithm used to predict a target value using two or more input features.
 
 **Formula:**
 
-```text
 y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ + ε
-```
 
 **Explanation:**
 
-```text
 y  → Output / Target
 
-b0 → Intercept (Bias)
+b₀ → Intercept (Bias)
 
-x1, x2, ..., xn → Input Features
+x₁, x₂, ..., xₙ → Input Features
 
-b1, b2, ..., bn → Coefficients / Weights
+b₁, b₂, ..., bₙ → Coefficients / Weights
 
-n  → Total number of features
+n → Total number of features
 
-ε  → Error term
-```
+ε → Error term
 
 Suppose we want to predict house prices using two features:
 
-```text
-Age   → Age of the house
+Age → Age of the house
 
-Size  → Size of the house (sqft)
+Size → Size of the house (sqft)
 
 Price → House price (Target)
-```
+
+---
 
 2. ### Dataset
 
@@ -1071,18 +1067,21 @@ Predict the price of a new house.
 
 **Given:**
 
-```text
 Age = 10
 
 Size = 1300
-```
+
 We need to calculate the predicted house price.
 
-3. Simple Linear vs Multiple Linear Regression
+---
 
-Simple Linear Regression
+## 3. Simple Linear vs Multiple Linear Regression
+
+### Simple Linear Regression
 
 Uses only one independent input feature.
+
+Formula:
 
 ŷ = b₀ + b₁x₁
 
@@ -1090,54 +1089,65 @@ Example:
 
 House Size → House Price
 
-Multiple Linear Regression
+### Multiple Linear Regression
 
 Uses two or more independent input features.
+
+Formula:
 
 ŷ = b₀ + b₁x₁ + b₂x₂
 
 Example:
 
 House Age
+
 House Size
-     ↓
+
+↓
+
 House Price
 
-4. Important Mathematical Terms
+---
 
-4.1 Independent Variables
+## 4. Important Mathematical Terms
+
+### 4.1 Independent Variables
 
 Independent variables are the input features used to predict the target.
 
 Example:
 
-x1 = Age
-x2 = Size
+x₁ = Age
 
-4.2 Dependent Variable
+x₂ = Size
+
+### 4.2 Dependent Variable
 
 The dependent variable is the output or target we want to predict.
 
 y = House Price
 
-4.3 Coefficients
+### 4.3 Coefficients
 
-Coefficients represent how much the predicted target changes when a feaure increases by one unit, keeping other features constant.
+Coefficients represent how much the predicted target changes when a feature increases by one unit, keeping other features constant.
 
-b1 = Age Coefficient
-b2 = Size Coefficient
+b₁ = Age Coefficient
 
-4.4 Intercept
+b₂ = Size Coefficient
+
+### 4.4 Intercept
 
 Intercept represents the predicted target value when all input features are zero.
 
-b0 = Intercept
+b₀ = Intercept
 
-5. Mean Calculation
+---
+
+## 5. Mean Calculation
 
 Mean is the average value of a dataset.
 
-Formula
+**Formula:**
 
 Mean = Sum of all values / Total number of values
 
@@ -1148,10 +1158,12 @@ x̄ = Σx / n
 Where:
 
 x̄ = Mean
+
 Σx = Sum of all values
+
 n = Total number of samples
 
-Age Mean
+### 5.1 Age Mean
 
 Age = 5, 10, 15, 20, 25, 8, 12, 18, 22, 30
 
@@ -1161,7 +1173,7 @@ Mean = 165 / 10
 
 Age Mean = 16.5
 
-Size Mean
+### 5.2 Size Mean
 
 Sum = 15700
 
@@ -1169,7 +1181,7 @@ Mean = 15700 / 10
 
 Size Mean = 1570
 
-Price Mean
+### 5.3 Price Mean
 
 Sum = 4425000
 
@@ -1177,21 +1189,25 @@ Mean = 4425000 / 10
 
 Price Mean = 442500
 
-Final Mean Values
+### Final Mean Values
 
-Age Mean   = 16.5
-Size Mean  = 1570
+Age Mean = 16.5
+
+Size Mean = 1570
+
 Price Mean = 442500
 
-6. Least Squares Method
+---
+
+## 6. Least Squares Method
 
 Least Squares Method is used to find the best coefficients that minimize the sum of squared prediction errors.
 
-Step 1: Prediction Formula
+### Step 1: Prediction Formula
 
-ŷ = b0 + b1x1 + b2x2
+ŷ = b₀ + b₁x₁ + b₂x₂
 
-Step 2: Calculate Residual
+### Step 2: Calculate Residual
 
 Residual is the difference between actual and predicted values.
 
@@ -1201,119 +1217,108 @@ Mathematically:
 
 e = y - ŷ
 
-Step 3: Squared Error
+### Step 3: Squared Error
 
 Squared Error = (y - ŷ)²
 
-Step 4: Sum of Squared Errors
+### Step 4: Sum of Squared Errors
 
 SSE = Σ(y - ŷ)²
 
-Objective
+### Objective
 
 Find the coefficients that minimize SSE.
 
 Minimize:
 
-SSE = Σ(y - b0 - b1x1 - b2x2)²
+SSE = Σ(y - b₀ - b₁x₁ - b₂x₂)²
 
-7. Mathematical Derivation Using Partial Derivatives
+---
+
+## 7. Mathematical Derivation Using Partial Derivatives
 
 Our model:
 
-ŷ = b0 + b1x1 + b2x2
+ŷ = b₀ + b₁x₁ + b₂x₂
 
 Cost Function:
 
-J = Σ(y - b0 - b1x1 - b2x2)²
+J = Σ(y - b₀ - b₁x₁ - b₂x₂)²
 
 To minimize the Cost Function, we calculate partial derivatives.
 
-Step 1: Derivative with Respect to b0
+### Step 1: Derivative with Respect to b₀
 
-∂J/∂b0 = -2Σ(y - b0 - b1x1 - b2x2)
-
-Set derivative equal to zero:
-
-Σ(y - b0 - b1x1 - b2x2) = 0
-
-Step 2: Derivative with Respect to b1
-
-∂J/∂b1 = -2Σx1(y - b0 - b1x1 - b2x2)
+∂J/∂b₀ = -2Σ(y - b₀ - b₁x₁ - b₂x₂)
 
 Set derivative equal to zero:
 
-Σx1(y - b0 - b1x1 - b2x2) = 0
+-2Σ(y - b₀ - b₁x₁ - b₂x₂) = 0
 
-Step 3: Derivative with Respect to b2
+Divide both sides by -2:
 
-∂J/∂b2 = -2Σx2(y - b0 - b1x1 - b2x2)
+Σ(y - b₀ - b₁x₁ - b₂x₂) = 0
+
+### Step 2: Derivative with Respect to b₁
+
+∂J/∂b₁ = -2Σx₁(y - b₀ - b₁x₁ - b₂x₂)
 
 Set derivative equal to zero:
 
-Σx2(y - b0 - b1x1 - b2x2) = 0
+-2Σx₁(y - b₀ - b₁x₁ - b₂x₂) = 0
+
+Divide both sides by -2:
+
+Σx₁(y - b₀ - b₁x₁ - b₂x₂) = 0
+
+### Step 3: Derivative with Respect to b₂
+
+∂J/∂b₂ = -2Σx₂(y - b₀ - b₁x₁ - b₂x₂)
+
+Set derivative equal to zero:
+
+-2Σx₂(y - b₀ - b₁x₁ - b₂x₂) = 0
+
+Divide both sides by -2:
+
+Σx₂(y - b₀ - b₁x₁ - b₂x₂) = 0
 
 These equations are called Normal Equations.
 
-8. Normal Equations
+---
+
+## 8. Normal Equations
 
 For Multiple Linear Regression with two input features:
 
-Equation 1:
+### Equation 1:
 
-nb0 + b1Σx1 + b2Σx2 = Σy
+nb₀ + b₁Σx₁ + b₂Σx₂ = Σy
 
-Equation 2:
+### Equation 2:
 
-b0Σx1 + b1Σx1² + b2Σx1x2 = Σx1y
+b₀Σx₁ + b₁Σx₁² + b₂Σx₁x₂ = Σx₁y
 
-Equation 3:
+### Equation 3:
 
-b0Σx2 + b1Σx1x2 + b2Σx2² = Σx2y
+b₀Σx₂ + b₁Σx₁x₂ + b₂Σx₂² = Σx₂y
 
-Calculated Summations
+### Calculated Summations
 
-Term
+Term  Value 
+n       10 
+Σx₁     165 
+Σx₂     15,700 
+Σy      4,425,000 
+Σx₁²    3,291 
+Σx₂²    26,110,000 
+Σx₁x₂   287,700 
+Σx₁y    80,175,000 
+Σx₂y    7,312,500,000 
 
-Value
+---
 
-n
-
-10
-
-Σx1
-
-165
-
-Σx2
-
-15700
-
-Σy
-
-4425000
-
-Σx1²
-
-3291
-
-Σx2²
-
-26110000
-
-Σx1x2
-
-287700
-
-Σx1y
-
-80175000
-
-Σx2y
-
-7312500000
-
-# Calculation of Regression Coefficients (b₀, b₁, b₂)
+## 9. Calculation of Regression Coefficients (b₀, b₁, b₂)
 
 ### Step 1: Given Equations
 
@@ -1345,6 +1350,14 @@ b₀ = 442500 - 16.5b₁ - 1570b₂
 
 73012500 - 2722.5b₁ - 259050b₂ + 3291b₁ + 287700b₂ = 80175000
 
+Combine like terms:
+
+73012500 + 568.5b₁ + 28650b₂ = 80175000
+
+568.5b₁ + 28650b₂ = 80175000 - 73012500
+
+**Equation (A):**
+
 568.5b₁ + 28650b₂ = 7162500
 
 ### Step 4: Substitute b₀ into Equation (3)
@@ -1353,9 +1366,21 @@ b₀ = 442500 - 16.5b₁ - 1570b₂
 
 6947250000 - 259050b₁ - 24649000b₂ + 287700b₁ + 26110000b₂ = 7312500000
 
-28650b₁ + 1451000b₂ = 365250000
+Combine like terms:
 
-### Step 5: Solve the Two Equations
+6947250000 + 28650b₁ + 1461000b₂ = 7312500000
+
+28650b₁ + 1461000b₂ = 7312500000 - 6947250000
+
+**Equation (B):**
+
+28650b₁ + 1461000b₂ = 365250000
+
+---
+
+### Step 5: Solve the Two Equations Using Elimination Method
+
+Our goal is to find the values of b₁ and b₂.
 
 **Given Equations:**
 
@@ -1367,35 +1392,115 @@ Equation (B):
 
 28650b₁ + 1461000b₂ = 365250000
 
-**Step 1: Multiply Equation (A) by 50**
+**Step 1: Understand the Elimination Method**
 
-568.5b₁ + 28650b₂ = 7162500
+Elimination means removing one variable by making its coefficients equal in two equations.
 
-Multiply each term by 50:
+For example:
 
-28425b₁ + 1432500b₂ = 358125000
+2x + 3y = 12
 
-**Step 2: Keep Equation (B) Unchanged**
-
-28650b₁ + 1461000b₂ = 365250000
-
-**Step 3: Subtract Equation (A) from Equation (B)**
-
-28650b₁ + 1461000b₂ = 365250000
-
-28425b₁ + 1432500b₂ = 358125000
+2x + y = 8
 
 Subtracting:
 
-225b₁ + 28500b₂ = 7125000
+2x - 2x + 3y - y = 12 - 8
 
-**Step 4: Solve the Equations**
+2y = 4
 
-Using both equations and solving simultaneously:
+y = 2
 
-b₁ = 0
+Here, x is eliminated because its coefficients are equal.
+
+We will use the same method to eliminate b₁.
+
+**Step 2: Make the Coefficients of b₁ Equal**
+
+In Equation (A), the coefficient of b₁ is 568.5.
+
+In Equation (B), the coefficient of b₁ is 28650.
+
+To make them equal, multiply Equation (A) by 28650.
+
+Equation (A):
+
+568.5b₁ + 28650b₂ = 7162500
+
+Multiply both sides by 28650:
+
+28650 × 568.5b₁ + 28650 × 28650b₂ = 28650 × 7162500
+
+16287525b₁ + 820822500b₂ = 205205625000
+
+New Equation (A):
+
+16287525b₁ + 820822500b₂ = 205205625000
+
+**Step 3: Multiply Equation (B) by 568.5**
+
+Equation (B):
+
+28650b₁ + 1461000b₂ = 365250000
+
+Multiply both sides by 568.5:
+
+568.5 × 28650b₁ + 568.5 × 1461000b₂ = 568.5 × 365250000
+
+16287525b₁ + 830578500b₂ = 207644625000
+
+New Equation (B):
+
+16287525b₁ + 830578500b₂ = 207644625000
+
+**Step 4: Subtract Equation (A) from Equation (B)**
+
+16287525b₁ + 830578500b₂ = 207644625000
+
+16287525b₁ + 820822500b₂ = 205205625000
+
+Subtracting:
+
+(16287525 - 16287525)b₁ + (830578500 - 820822500)b₂ = 207644625000 - 205205625000
+
+0b₁ + 9756000b₂ = 2439000000
+
+Therefore:
+
+9756000b₂ = 2439000000
+
+Here, b₁ is eliminated because its coefficients are equal.
+
+**Step 5: Calculate b₂**
+
+Divide both sides by 9756000:
+
+b₂ = 2439000000 / 9756000
 
 b₂ = 250
+
+Therefore:
+
+b₂ = 250
+
+**Step 6: Calculate b₁**
+
+Now, substitute b₂ = 250 into Equation (A).
+
+568.5b₁ + 28650b₂ = 7162500
+
+568.5b₁ + 28650 × 250 = 7162500
+
+568.5b₁ + 7162500 = 7162500
+
+568.5b₁ = 7162500 - 7162500
+
+568.5b₁ = 0
+
+Divide both sides by 568.5:
+
+b₁ = 0 / 568.5
+
+b₁ = 0
 
 **Final Answer:**
 
@@ -1403,17 +1508,33 @@ b₁ = 0
 
 b₂ = 250
 
+---
+
 ### Step 6: Calculate b₀
+
+We already have:
 
 b₀ = 442500 - 16.5b₁ - 1570b₂
 
+Substitute:
+
+b₁ = 0
+
+b₂ = 250
+
+Therefore:
+
 b₀ = 442500 - 16.5(0) - 1570(250)
+
+b₀ = 442500 - 0 - 392500
 
 b₀ = 442500 - 392500
 
-b₀ = 50000
+**b₀ = 50000**
 
-### Final Answer
+---
+
+## 10. Final Regression Coefficients
 
 b₀ = 50000
 
@@ -1423,11 +1544,137 @@ b₂ = 250
 
 ### Final Regression Equation
 
-Y = b₀ + b₁X₁ + b₂X₂
+General Formula:
 
-Y = 50000 + 0X₁ + 250X₂
+ŷ = b₀ + b₁X₁ + b₂X₂
 
-**Y = 50000 + 250X₂**
+Substitute the coefficients:
+
+ŷ = 50000 + 0X₁ + 250X₂
+
+Therefore:
+
+**ŷ = 50000 + 250X₂**
+
+---
+
+## 11. Prediction of New House Price
+
+Now, we have calculated all the regression coefficients.
+
+**Given:**
+
+Age (X₁) = 10
+
+Size (X₂) = 1300 sqft
+
+b₀ = 50000
+
+b₁ = 0
+
+b₂ = 250
+
+We need to predict the price of a new house.
+
+### Step 1: Prediction Formula
+
+ŷ = b₀ + b₁X₁ + b₂X₂
+
+### Step 2: Substitute the Values
+
+ŷ = 50000 + 0(10) + 250(1300)
+
+### Step 3: Calculate Each Term
+
+0 × 10 = 0
+
+250 × 1300 = 325000
+
+Therefore:
+
+ŷ = 50000 + 0 + 325000
+
+### Step 4: Calculate Final Prediction
+
+ŷ = 50000 + 325000
+
+**ŷ = 375000**
+
+### Final Answer
+
+Predicted House Price = 375000
+
+The predicted price of the new house is 375000.
+
+---
+
+## 12. Interpretation of Regression Coefficients
+
+### 12.1 Intercept (b₀)
+
+b₀ = 50000
+
+The intercept is 50000. It represents the predicted house price when all input features are zero.
+
+### 12.2 Age Coefficient (b₁)
+
+b₁ = 0
+
+The Age coefficient is zero. In this particular dataset, Age does not contribute to the predicted price when Size is included in the model.
+
+### 12.3 Size Coefficient (b₂)
+
+b₂ = 250
+
+The Size coefficient is 250.
+
+It means that when house size increases by 1 sqft, the predicted house price increases by 250, keeping Age constant.
+
+### Important Note
+
+The Age coefficient being zero does not mean that house age has no effect on real-world house prices.
+
+It happens because of the relationship between the features and target values in this particular dataset.
+
+---
+
+## 13. Final Summary
+
+Multiple Linear Regression uses two or more independent input features to predict a dependent target variable.
+
+In this example:
+
+Input Features:
+
+X₁ = Age
+
+X₂ = Size
+
+Target:
+
+Y = House Price
+
+Calculated Coefficients:
+
+b₀ = 50000
+
+b₁ = 0
+
+b₂ = 250
+
+Final Model:
+
+ŷ = 50000 + 250X₂
+
+Given:
+
+Age = 10
+
+Size = 1300
+
+Final Prediction:
+
+**Predicted House Price = 375000**
 
 9. Matrix Mathematics
 
