@@ -1123,7 +1123,7 @@ y = House Price
 4.3 Coefficients
 
 Coefficients represent how much the predicted target changes when a feaure increases by one unit, keeping other features constant.
-t
+
 b1 = Age Coefficient
 b2 = Size Coefficient
 
