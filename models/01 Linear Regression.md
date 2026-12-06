@@ -1400,7 +1400,7 @@ Combine like terms:
 
 This is Equation (B).
 
-Important: The coefficient of b2 in Equation (B) is 1461000, not 1451000.
+Important: The coefficient of b2 in Equation (B) is 1461000
 
 ### Step 4: Solve the Two Equations
 
