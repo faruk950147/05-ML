@@ -1745,7 +1745,7 @@ The process repeats until the Cost Function becomes sufficiently small or anothe
 ## 35. Normal Equation vs Gradient Descent
 
 | Normal Equation | Gradient Descent |
-|---|---|
+|-----------------|------------------|
 | Direct mathematical solution | Iterative optimization |
 | Uses matrix calculation | Uses derivatives |
 | No learning rate required | Learning rate required |
