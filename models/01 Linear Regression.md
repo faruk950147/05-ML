@@ -1065,6 +1065,82 @@ Goal:
 Minimize SSE
 ```
 
+Step 1: Prediction Formula
+Formula:
+
+ŷ = b0 + b1x1 + b2x2
+
+Example:
+
+b0 = 100000
+b1 = 2000
+b2 = 300
+x1 = 5
+x2 = 1000
+
+ŷ = 100000 + (2000 × 5) + (300 × 1000)
+
+ŷ = 100000 + 10000 + 300000
+
+ŷ = 410000
+Step 2: Calculate Residual
+Formula:
+
+e = y - ŷ
+
+Example:
+
+Actual Price = 450000
+Predicted Price = 410000
+
+e = 450000 - 410000
+
+e = 40000
+
+Residual = Actual - Predicted
+Step 3: Squared Error
+Formula:
+
+e² = (y - ŷ)²
+
+Example:
+
+e² = 40000²
+
+e² = 1600000000
+Step 4: Sum of Squared Errors
+Formula:
+
+SSE = Σ(y - ŷ)²
+
+Example:
+
+House 1: Error = 40000
+House 2: Error = 30000
+House 3: Error = 50000
+
+SSE = 40000² + 30000² + 50000²
+
+SSE = 1600000000 + 900000000 + 2500000000
+
+SSE = 5000000000
+Step 5: Substitute Prediction Formula
+Prediction Formula:
+
+ŷ = b0 + b1x1 + b2x2
+
+SSE Formula:
+
+SSE = Σ(y - ŷ)²
+
+After substitution:
+
+SSE = Σ(y - b0 - b1x1 - b2x2)²
+Step 6: Goal
+Minimize SSE
+
+The goal is to find the best values of b0, b1 and b2 that produce the minimum Sum of Squared Errors.
+
 ## 24. Mathematical Derivation Using Partial Derivatives
 
 Cost Function:
