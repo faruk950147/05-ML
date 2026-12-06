@@ -986,8 +986,16 @@ Given:
 Age = 10
 Size = 1300
 ```
-
 We need to calculate the predicted house price.
+
+Price = 50000 + 250(Size)
+
+Price = 50000 + 250(1300)
+
+Price = 50000 + 325000
+
+Price = 375000
+
 
 ## 22. Simple Linear vs Multiple Linear Regression
 
