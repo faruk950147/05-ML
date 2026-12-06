@@ -1311,7 +1311,7 @@ Rearrange:
 b0 = 442500 - 16.5b1 - 1570b2
 ```
 
-### Step 2: Substitute b0 into Equation (2)
+### Step 2: Substitute b₀ into Equation (2)
 
 ```text
 165(442500 - 16.5b1 - 1570b2)
@@ -1321,16 +1321,53 @@ b0 = 442500 - 16.5b1 - 1570b2
 Expand:
 
 ```text
+165 × 442500 = 73012500
+165 × (-16.5b1) = -2722.5b1
+165 × (-1570b2) = -259050b2
+```
+
+Substitute the values:
+
+```text
 73012500 - 2722.5b1 - 259050b2
 + 3291b1 + 287700b2 = 80175000
 ```
 
 Combine like terms:
 
+For b1:
+
+```text
+-2722.5b1 + 3291b1
+= (3291 - 2722.5)b1
+= 568.5b1
+```
+
+For b2:
+
+```text
+-259050b2 + 287700b2
+= (287700 - 259050)b2
+= 28650b2
+```
+
+Therefore:
+
+```text
+73012500 + 568.5b1 + 28650b2 = 80175000
+```
+
+Move the constant term to the right side:
+
+```text
+568.5b1 + 28650b2 = 80175000 - 73012500
+```
+
+Final equation:
+
 ```text
 568.5b1 + 28650b2 = 7162500
 ```
-
 This is Equation (A).
 
 ### Step 3: Substitute b0 into Equation (3)
