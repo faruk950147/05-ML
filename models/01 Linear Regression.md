@@ -1357,15 +1357,47 @@ b₀ = 442500 - 16.5b₁ - 1570b₂
 
 ### Step 5: Solve the Two Equations
 
+**Given Equations:**
+
 Equation (A):
 
 568.5b₁ + 28650b₂ = 7162500
 
 Equation (B):
 
-28650b₁ + 1451000b₂ = 365250000
+28650b₁ + 1461000b₂ = 365250000
 
-Solving these equations:
+**Step 1: Multiply Equation (A) by 50**
+
+568.5b₁ + 28650b₂ = 7162500
+
+Multiply each term by 50:
+
+28425b₁ + 1432500b₂ = 358125000
+
+**Step 2: Keep Equation (B) Unchanged**
+
+28650b₁ + 1461000b₂ = 365250000
+
+**Step 3: Subtract Equation (A) from Equation (B)**
+
+28650b₁ + 1461000b₂ = 365250000
+
+28425b₁ + 1432500b₂ = 358125000
+
+Subtracting:
+
+225b₁ + 28500b₂ = 7125000
+
+**Step 4: Solve the Equations**
+
+Using both equations and solving simultaneously:
+
+b₁ = 0
+
+b₂ = 250
+
+**Final Answer:**
 
 b₁ = 0
 
