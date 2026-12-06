@@ -1364,7 +1364,7 @@ Where:
 σ = Standard Deviation
 ```
 
-Python:
+Python (dense data):
 
 ```python
 from sklearn.preprocessing import StandardScaler
@@ -1375,6 +1375,14 @@ X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 ```
 
+For sparse matrices (for example, many text-feature matrices), use:
+
+```python
+scaler = StandardScaler(with_mean=False)
+```
+
+This avoids centering the sparse matrix, which could turn it into a dense matrix and use much more memory.
+
 Important:
 
 ```text
@@ -1383,9 +1391,9 @@ fit_transform()
 
 transform()
 → Test data
-```
 
 Never fit the scaler separately on the test set.
+```
 
 ---
 
@@ -3442,6 +3450,37 @@ y_prob = model.predict_proba(
 )[:, 1]
 ```
 
+Important note about this dataset:
+
+```text
+data.target_names
+→ ['malignant', 'benign']
+
+0 → malignant
+1 → benign
+```
+
+Therefore, `predict_proba(X_test)[:, 1]` gives the probability of **benign**, not malignant.
+
+If malignant is the class you want to treat as the positive class, use:
+
+```python
+# Probability that each sample is malignant (class 0)
+malignant_index = list(model.classes_).index(0)
+
+y_prob_malignant = model.predict_proba(
+    X_test
+)[:, malignant_index]
+
+# Convert labels so malignant = 1 and benign = 0
+y_test_malignant = (y_test == 0).astype(int)
+y_pred_malignant = (y_pred == 0).astype(int)
+```
+
+Then use `y_test_malignant`, `y_pred_malignant`, and `y_prob_malignant` consistently when calculating malignant-class precision, recall, F1, or ROC-AUC.
+
+If you keep the original labels (0 = malignant, 1 = benign), the default positive class for many binary metrics is class 1 (benign). Be clear about which class your metric evaluates.
+
 Evaluation:
 
 ```python
@@ -3630,14 +3669,30 @@ print(
 ```python
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import RidgeClassifierCV
+from sklearn.linear_model import RidgeClassifier
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
 
-model = Pipeline([
+pipeline = Pipeline([
     ("scaler", StandardScaler()),
-    ("classifier", RidgeClassifierCV(
-        alphas=[0.01, 0.1, 1, 10, 100]
-    ))
+    ("classifier", RidgeClassifier())
 ])
+
+param_grid = {
+    "classifier__alpha": [0.01, 0.1, 1, 10, 100]
+}
+
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=42
+)
+
+model = GridSearchCV(
+    estimator=pipeline,
+    param_grid=param_grid,
+    cv=cv,
+    scoring="accuracy"
+)
 
 model.fit(
     X_train,
@@ -3648,6 +3703,8 @@ y_pred = model.predict(
     X_test
 )
 
+print("Best parameters:", model.best_params_)
+
 print(
     classification_report(
         y_test,
@@ -3655,6 +3712,20 @@ print(
     )
 )
 ```
+
+Why use this structure?
+
+```text
+GridSearchCV
+    ↓
+Pipeline
+    ↓
+StandardScaler
+    ↓
+RidgeClassifier
+```
+
+The scaler is fitted separately inside each cross-validation training fold. This prevents information from a validation fold leaking into its own preprocessing. `GridSearchCV` selects the best `alpha` from the specified values.
 
 ---
 
