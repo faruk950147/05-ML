@@ -1,119 +1,254 @@
-Machine Learning (ML) Roadmap – Beginner to Advanced
+# Machine Learning Engineer Roadmap 2026
 
-Phase 1: Foundation (Basic Strong)
-1 Programming (Python Advanced Level)
-OOP
-List, Dict, Tuple
-NumPy
-Pandas
-Matplotlib / Seaborn
+## Step 01: Mathematics for Machine Learning
+1. Linear Algebra
+   - Vectors
+   - Matrices
+   - Eigenvalues
+   - Eigenvectors
+2. Calculus
+   - Differentiation
+   - Integration
+3. Probability and Statistics
+   - Probability Distributions
+   - Bayes' Theorem
+   - Hypothesis Testing
+4. Optimization
+   - Gradient Descent
+   - Convex Optimization
+   - Non-convex Optimization
 
-Focus:
+## Step 02: Python & Python Libraries
+1. Python Basics
+   - Variables and Data Types
+   - Loops
+   - Conditionals
+   - Functions
+   - Error Handling
+   - Debugging
+   - Object-Oriented Programming (OOP)
+2. Python Libraries
+   - NumPy
+   - Pandas
+   - Polars
+   - Matplotlib
+   - Seaborn
 
-Data cleaning
-CSV handling
-Basic visualization
-2 Mathematics for ML (very important)
-Linear Algebra
-Matrix
-Vector
-Dot Product
-Probability & Statistics
-Mean, Median
-Variance
-Standard Deviation
-Probability rules
-Calculus (Basic)
-Derivative
-Gradient
+## Step 03: Statistical Machine Learning
+1. Statistics
+   - Correlation
+   - Data Distributions
+   - Hypothesis Testing
+2. Supervised Learning
+   - Linear Regression
+   - Polynomial Regression
+   - Lasso Regression
+   - Ridge Regression
+   - Logistic Regression
+   - Decision Trees
+   - Random Forest
+   - XGBoost
+   - LightGBM
+   - CatBoost
+3. Unsupervised Learning
+   - K-Means Clustering
+   - DBSCAN
+   - PCA
+   - t-SNE
+4. Advanced Techniques
+   - Ensemble Methods
+   - Regularization
+   - Hyperparameter Tuning
+5. Model Optimization
+   - Gradient Descent Variants
+   - Cross-Validation
+   - Bias-Variance Tradeoff
 
-Phase 2: Core Machine Learning
-1 ML Concepts
-What is ML?
-Types of ML:
-Supervised Learning
-Unsupervised Learning
-Reinforcement Learning
-2 Algorithms (learn step by step)
-Supervised Learning
-Linear Regression
-Logistic Regression
-KNN
-Decision Tree
-Random Forest
-SVM
-Unsupervised Learning
-K-Means
-Hierarchical Clustering
-PCA
-3 ML Libraries
-Scikit-learn
-NumPy
-Pandas
-Matplotlib
+## Step 04: Deep Learning
+1. Neural Network Basics
+   - Perceptron
+   - Activation Functions
+   - Feedforward
+   - Backpropagation
+2. Natural Language Processing (NLP)
+   - RNN
+   - LSTM
+   - GRU
+   - Transformers
+   - BERT
+   - DistilBERT
+3. Computer Vision
+   - CNN
+   - YOLO
+   - Faster R-CNN
+   - Vision Transformer (ViT)
+4. Advanced Topics
+   - VAE
+   - GAN
+   - GPT
+   - T5
+   - Transfer Learning
+   - Fine-tuning
+   - Optimizers
+   - Regularization
+   - Attention Mechanisms
+5. Frameworks
+   - TensorFlow
+   - Keras
+   - PyTorch
 
-Phase 3: Deep Learning
-Frameworks
-TensorFlow
-PyTorch
-Keras
-Topics
-Neural Network
-Activation Function
-Backpropagation
-CNN (Image)
-RNN / LSTM (Text)
+## Step 05: Generative AI and Agentic AI
 
-Phase 4: Specialization
+### 1. LLM Fundamentals
+- Transformer Architecture
+- Attention Mechanism
+- Pretraining
+- Fine-tuning
+- Prompt Engineering
+- Tokens
+- Embeddings
+- Context Window
+- Large Language Models
 
-you can choose any one of them:
+### 2. Prompt Engineering
+- Zero-shot Prompting
+- Few-shot Prompting
+- Chain-of-Thought Prompting
+- System Prompts
+- User Prompts
+- Prompt Tuning
+- Prompt Injection Techniques
 
-Computer Vision
-Image Classification
-Object Detection
-NLP
-Text Classification
-Sentiment Analysis
-Chatbot
-Data Science
-EDA
-Dashboard
-Business Analysis
+### 3. LangChain Framework
+- Sequential Chains
+- Conditional Chains
+- Custom Chains
+- Tools and Agents
+- Memory
+- Retrieval-Augmented Generation (RAG)
+- API Integration
+- Database Integration
+- Filesystem Integration
 
-Phase 5: Real Projects (do projects while learning)
-Beginner Projects
-House Price Prediction
-Student Result Prediction
-Spam Email Detection
-Intermediate
-Movie Recommendation System
-Face Mask Detection
-Stock Price Prediction
+### 4. Vector Databases
+- FAISS
+- ChromaDB
+- Pinecone
+- Weaviate
+- Embedding Models
+- Indexing
+- Similarity Search
+- Metadata Filtering
 
-Phase 6: Deployment (Very Important)
+### 5. Agentic AI
+- Planning
+- Tool Usage
+- Task Decomposition
+- AutoGPT
+- BabyAGI
+- LangGraph
+- CrewAI
+- Multi-step Autonomous Agents
+- OpenAI Function Calling
 
-since you know Django 
+### 6. Tools and Libraries
+- LangChain
+- Hugging Face Transformers
+- FAISS
+- Chroma
+- OpenAI API
 
-ML Model → Save with pickle
-Django project integrate
-Create API 
-Frontend form show prediction
+## Step 06: MLOps and FastAPI for Model Deployment
+1. Tools and Frameworks
+   - MLflow
+   - DVC
+   - Kubeflow
+2. Model Deployment
+   - FastAPI
+   - TensorFlow Serving
+   - TorchServe
+3. Cloud Platforms
+   - AWS SageMaker
+   - Google Vertex AI
+   - Azure ML
+4. Monitoring and Retraining
+   - Drift Detection
+   - Feedback Loops
+   - CI/CD Pipelines
 
-Deployment:
+## Step 07: Scalable Data Processing
+1. Big Data Tools
+   - Apache Spark
+   - Hadoop
+2. Distributed Computing
+   - PySpark
+   - Dask
+3. Data Engineering Basics
+   - ETL Pipelines
+   - Data Lakes
 
-Render / Railway
-VPS
-Docker
-Bonus Skills
-Git & GitHub
-Kaggle competition
-SQL
-Linux basic
-API integration
+## Step 08: GitHub
+1. Git Basics
+   - Version Control
+   - Repositories
+   - Branches
+   - Commits
+   - Pull Requests
+2. GitHub Skills
+   - Hosting Projects
+   - Collaboration Workflows
+   - Managing Issues
+3. Best Practices
+   - README Files
+   - Repository Structure
+   - .gitignore Files
 
-Suggested Timeline
-Phase	Time
-Foundation	1–2 months
-Core ML	2 months
-Deep Learning	2–3 months
-Projects + Deployment	Ongoing
+## Step 09: SQL
+1. Basic SQL
+   - SELECT
+   - INSERT
+   - UPDATE
+   - DELETE
+2. Intermediate SQL
+   - INNER JOIN
+   - LEFT JOIN
+   - RIGHT JOIN
+   - FULL JOIN
+   - Subqueries
+3. Advanced SQL
+   - Window Functions
+   - CTEs
+   - Query Optimization
+
+## Step 10: Projects
+
+### 1. Machine Learning Projects
+- Stock Price Prediction
+- Fraud Detection
+- Recommendation Systems
+
+### 2. Deep Learning Projects
+- Image Classification using CNN
+- Sentiment Analysis using Transformers
+- Object Detection using YOLO
+- Object Detection using Faster R-CNN
+- Generative AI Chatbot
+
+### 3. MLOps Projects
+- Deploy ML Model using Flask/FastAPI
+- CI/CD Pipeline for Model Retraining
+
+## Additional Skills: GenAI and LLM Domain
+- Hugging Face
+- LangChain
+- At Least One Vector Database
+
+## Additional Skills: Computer Vision Domain
+- OpenCV
+
+## Final Workflow Integration
+1. Extract Data using SQL or Data Engineering Tools.
+2. Preprocess and Clean Data using Python.
+3. Train and Optimize Machine Learning Models.
+4. Deploy Models using MLOps Frameworks.
+5. Monitor and Maintain Models in Production.
