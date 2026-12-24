@@ -282,12 +282,70 @@ fig.clear()             # Clear figure
 fig.clf()               # Clear figure
 ```
 
-## 15. Official Documentation
+## 15. Complete Practical Example
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([10, 20, 15, 30, 25])
+
+# Create figure
+fig, ax = plt.subplots(figsize=(10, 6))
+
+# Line plot
+ax.plot(
+    x, y,
+    color="blue",
+    linestyle="-",
+    linewidth=2,
+    marker="o",
+    markersize=8,
+    label="Sales"
+)
+
+# Title and labels
+ax.set_title("Sales Analysis")
+ax.set_xlabel("Month")
+ax.set_ylabel("Sales")
+
+# Axis settings
+ax.set_xlim(0, 6)
+ax.set_ylim(0, 35)
+
+# Grid
+ax.grid(True, linestyle="--", alpha=0.5)
+
+# Legend
+ax.legend()
+
+# Annotation
+ax.annotate(
+    "Highest Sales",
+    xy=(4, 30),
+    xytext=(3, 33),
+    arrowprops=dict(arrowstyle="->")
+)
+
+# Layout
+plt.tight_layout()
+
+# Save
+plt.savefig("sales.png", dpi=300)
+
+# Display
+plt.show()
+```
+
+## 16. Official Documentation
 
 https://matplotlib.org/stable/api/pyplot_summary.html
 
 https://matplotlib.org/stable/api/axes_api.html
 
 https://matplotlib.org/stable/gallery/index.html
+
 
 '''

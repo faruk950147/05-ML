@@ -448,7 +448,51 @@ sns.choose_light_palette()    # Choose light palette
 sns.choose_diverging_palette() # Choose diverging palette
 ```
 
-## 21. Official Documentation
+## 21. Complete Practical Example
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# Load dataset
+df = sns.load_dataset("tips")
+
+# Set theme
+sns.set_theme(style="whitegrid")
+
+# Create figure
+plt.figure(figsize=(10, 6))
+
+# Create scatter plot
+sns.scatterplot(
+    data=df,
+    x="total_bill",
+    y="tip",
+    hue="sex",
+    size="size",
+    palette="viridis"
+)
+
+# Title and labels
+plt.title("Restaurant Tips Analysis")
+plt.xlabel("Total Bill")
+plt.ylabel("Tip")
+
+# Display legend
+plt.legend()
+
+# Layout
+plt.tight_layout()
+
+# Save graph
+plt.savefig("seaborn_graph.png", dpi=300)
+
+# Show graph
+plt.show()
+```
+
+## 22. Official Documentation
 
 Seaborn Documentation:
 https://seaborn.pydata.org/
