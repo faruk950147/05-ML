@@ -322,28 +322,28 @@ Var(X) = 166666.67
 Step 6: Calculate Slope (b1)
 
 Formula:
-b1 = Cov(X,Y) / Var(X)
+m = Cov(X,Y) / Var(X)
 
 Calculation:
-b1 = 33333.33 / 166666.67
-b1 = 0.2
+m = 33333.33 / 166666.67
+m = 0.2
 
 
-Step 7: Calculate Intercept (b0)
+Step 7: Calculate Intercept (c)
 
 Formula:
-b0 = ȳ - b1 × x̄
+c = ȳ - b1 × x̄
 
 Calculation:
-b0 = 300 - (0.2 × 1500)
-b0 = 300 - 300
-b0 = 0
+c = 300 - (0.2 × 1500)
+c = 300 - 300
+c = 0
 
 
 Step 8: Final Linear Regression Equation
 
 General Formula:
-ŷ = b0 + b1x
+ŷ = c + mx
 
 Putting the values:
 ŷ = 0 + 0.2x
@@ -364,8 +364,8 @@ Calculation:
 
 Final Answer:
 
-Slope (b1) = 0.2
-Intercept (b0) = 0
+Slope (b1/m) = 0.2
+Intercept (b0/c) = 0
 
 Linear Regression Equation:
 ŷ = 0.2x
