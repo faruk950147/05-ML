@@ -190,6 +190,7 @@ x̄ = Mean of X
 ```
 
 ### Example
+Calculation using Least Squares Method
 
 Given:
 
@@ -217,6 +218,7 @@ Step 2: Calculate Mean of Y
 Step 3: Calculate Deviations
 
 | xi - x̄ | yi - ȳ | (xi - x̄)(yi - ȳ) | (xi - x̄)²           |
+                    (Product)         (Square)
 |--------|--------|------------------|---------------------|
 | -500   | -100   | 50000            | 250000              |
 | 0      | 0      | 0                | 0                   |
@@ -249,6 +251,127 @@ Therefore:
 
 ```text
 Slope = 0.2
+
+Example: Calculate Linear Regression Slope Using Covariance and Variance
+
+Given:
+
+x = [1000, 1500, 2000]
+y = [200, 300, 400]
+
+
+Step 1: Calculate Mean of X
+
+Formula:
+x̄ = Σx / n
+
+Calculation:
+x̄ = (1000 + 1500 + 2000) / 3
+x̄ = 4500 / 3
+x̄ = 1500
+
+
+Step 2: Calculate Mean of Y
+
+Formula:
+ȳ = Σy / n
+
+Calculation:
+ȳ = (200 + 300 + 400) / 3
+ȳ = 900 / 3
+ȳ = 300
+
+
+Step 3: Calculate Deviations
+
+X Deviation = xi - x̄
+Y Deviation = yi - ȳ
+
+Product = (xi - x̄)(yi - ȳ)
+Square = (xi - x̄)²
+
+
+| xi - x̄ | yi - ȳ | Product | Square  |
+|---------|---------|---------|---------|
+| -500    | -100    | 50000   | 250000  |
+| 0       | 0       | 0       | 0       |
+| 500     | 100     | 50000   | 250000  |
+|---------|---------|---------|---------|
+| Total   |         | 100000  | 500000  |
+
+
+Step 4: Calculate Covariance
+
+Formula:
+Cov(X,Y) = Σ(xi - x̄)(yi - ȳ) / n
+
+Calculation:
+Cov(X,Y) = 100000 / 3
+Cov(X,Y) = 33333.33
+
+
+Step 5: Calculate Variance
+
+Formula:
+Var(X) = Σ(xi - x̄)² / n
+
+Calculation:
+Var(X) = 500000 / 3
+Var(X) = 166666.67
+
+
+Step 6: Calculate Slope (b1)
+
+Formula:
+b1 = Cov(X,Y) / Var(X)
+
+Calculation:
+b1 = 33333.33 / 166666.67
+b1 = 0.2
+
+
+Step 7: Calculate Intercept (b0)
+
+Formula:
+b0 = ȳ - b1 × x̄
+
+Calculation:
+b0 = 300 - (0.2 × 1500)
+b0 = 300 - 300
+b0 = 0
+
+
+Step 8: Final Linear Regression Equation
+
+General Formula:
+ŷ = b0 + b1x
+
+Putting the values:
+ŷ = 0 + 0.2x
+
+Final Equation:
+ŷ = 0.2x
+
+
+Step 9: Prediction
+
+Suppose:
+x = 2500
+
+Calculation:
+ŷ = 0.2 × 2500
+ŷ = 500
+
+
+Final Answer:
+
+Slope (b1) = 0.2
+Intercept (b0) = 0
+
+Linear Regression Equation:
+ŷ = 0.2x
+
+Predicted Value = 500
 ```
 
 Interpretation:
