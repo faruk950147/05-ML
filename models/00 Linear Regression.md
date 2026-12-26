@@ -218,7 +218,6 @@ Step 2: Calculate Mean of Y
 Step 3: Calculate Deviations
 
 | xi - x̄ | yi - ȳ | (xi - x̄)(yi - ȳ) | (xi - x̄)²           |
-                    (Product)         (Square)
 |--------|--------|------------------|---------------------|
 | -500   | -100   | 50000            | 250000              |
 | 0      | 0      | 0                | 0                   |
