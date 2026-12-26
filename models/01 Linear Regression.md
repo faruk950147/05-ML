@@ -764,84 +764,55 @@ a = 5.125 − 4.375
 From the normal equations:
 
 8a + 56b = 41
-
 56a + 528b = 372
 
 ### Step 1: Matrix Form
 
-\begin{bmatrix}
-41\372
-\end{bmatrix}
-]
+[  8   56 ] [ a ]   [  41 ]
+[ 56  528 ] [ b ] = [ 372 ]
 
 ### Step 2: Calculate Determinant (Δ)
 
-[
-\Delta =
-\begin{vmatrix}
-8 & 56\\
-56 & 528
-\end{vmatrix}
-]
+Δ = |  8   56 |
+    | 56  528 |
 
 Δ = (8 × 528) − (56 × 56)
-
 Δ = 4224 − 3136
-
-**Δ = 1088**
+Δ = 1088
 
 ### Step 3: Calculate Δa
 
-[
-\Delta_a =
-\begin{vmatrix}
-41 & 56\\
-372 & 528
-\end{vmatrix}
-]
+Δa = |  41   56 |
+     | 372  528 |
 
 Δa = (41 × 528) − (56 × 372)
-
 Δa = 21648 − 20832
-
-**Δa = 816**
+Δa = 816
 
 ### Step 4: Calculate Δb
 
-[
-\Delta_b =
-\begin{vmatrix}
-8 & 41\\
-56 & 372
-\end{vmatrix}
-]
+Δb = |  8   41 |
+     | 56  372 |
 
 Δb = (8 × 372) − (41 × 56)
-
 Δb = 2976 − 2296
-
-**Δb = 680**
+Δb = 680
 
 ### Step 5: Calculate a and b
 
 Using Cramer's Rule:
 
 a = Δa / Δ
-
 a = 816 / 1088
-
-**a = 0.75**
+a = 0.75
 
 b = Δb / Δ
-
 b = 680 / 1088
-
-**b = 0.625**
+b = 0.625
 
 ### Final Answer
 
-**Y = 0.75 + 0.625X**
-
+Y = 0.75 + 0.625X
 ---
 
 # 2. REGRESSION OF X ON Y (LEAST SQUARE LINE)
