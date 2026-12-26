@@ -952,13 +952,10 @@ Calculate the regression coefficient and obtain the line of regression from the 
 
 ## Formula
 
-[
-Y = X\beta
-]
 
-[
-\beta = (X'X)^{-1}X'Y
-]
+Y = Xβ
+
+β = (X'X)^(-1) X'Y
 
 Where:
 
@@ -968,187 +965,223 @@ Where:
 - β = Coefficient Matrix
 - (X'X)⁻¹ = Inverse Matrix
 
-### Step 1: Construct Matrices
+ORDINARY LEAST SQUARES (OLS) – LINEAR REGRESSION
 
-[
+STEP 1: CONSTRUCT MATRICES
+
+Given Data:
+
+X = 2, 5, 6, 8, 11
+Y = 8, 6, 4, 3, 1
+
 X =
-\begin{bmatrix}
-1&2\\
-1&5\\
-1&6\\
-1&8\\
-1&11
-\end{bmatrix}
-]
 
-[
+[1   2]
+[1   5]
+[1   6]
+[1   8]
+[1  11]
+
 X' =
-\begin{bmatrix}
-1&1&1&1&1\\
-2&5&6&8&11
-\end{bmatrix}
-]
 
-[
+[1   1   1   1   1]
+[2   5   6   8  11]
+
 Y =
-\begin{bmatrix}
-8\6\4\3\1
-\end{bmatrix}
-]
 
-[
-\beta =
-\begin{bmatrix}
-\beta_0\\
-\beta_1
-\end{bmatrix}
-]
+[8]
+[6]
+[4]
+[3]
+[1]
 
-### Step 2: Calculate X'X
+β =
 
-[
-X'X =
-\begin{bmatrix}
-5&32\\
-32&250
-\end{bmatrix}
-]
+[β0]
+[β1]
 
-Explanation:
 
-- Σ1 = 5
-- ΣX = 2 + 5 + 6 + 8 + 11 = 32
-- ΣX² = 4 + 25 + 36 + 64 + 121 = 250
-
-### Step 3: Calculate (X'X)⁻¹
-
-Determinant:
-
-[
-\Delta = (5\times250)-(32\times32)
-]
-
-Δ = 1250 − 1024
-
-**Δ = 226**
-
-Inverse Matrix Formula:
-
-[
-A^{-1}=\frac{1}{ad-bc}
-\begin{bmatrix}
-d&-b\\
--c&a
-\end{bmatrix}
-]
-
-Therefore:
-
-[
-(X'X)^{-1} =
-\frac{1}{226}
-\begin{bmatrix}
-250&-32\\
--32&5
-\end{bmatrix}
-]
-
-### Step 4: Calculate X'Y
-
-[
-X'Y =
-\begin{bmatrix}
-1&1&1&1&1\\
-2&5&6&8&11
-\end{bmatrix}
-\begin{bmatrix}
-8\6\4\3\1
-\end{bmatrix}
-]
-
-[
-X'Y =
-\begin{bmatrix}
-8+6+4+3+1\\
-16+30+24+24+11
-\end{bmatrix}
-]
-
-[
-X'Y =
-\begin{bmatrix}
-22\105
-\end{bmatrix}
-]
-
-### Step 5: Calculate β
+STEP 2: CALCULATE X'X
 
 Formula:
 
-[
-\beta=(X'X)^{-1}X'Y
-]
+X'X =
 
-[
-\beta =
-\frac{1}{226}
-\begin{bmatrix}
-250&-32\\
--32&5
-\end{bmatrix}
-\begin{bmatrix}
-22\105
-\end{bmatrix}
-]
+[1   1   1   1   1]
+[2   5   6   8  11]
 
-Multiplication:
+×
 
-[
-\beta =
-\frac{1}{226}
-\begin{bmatrix}
-(250\times22)+(-32\times105)\\
-(-32\times22)+(5\times105)
-\end{bmatrix}
-]
+[1   2]
+[1   5]
+[1   6]
+[1   8]
+[1  11]
 
-[
-\beta =
-\frac{1}{226}
-\begin{bmatrix}
-2140\\-179
-\end{bmatrix}
-]
+Calculation:
 
-Therefore:
+Σ1 = 5
 
-[
-\beta =
-\begin{bmatrix}
-2140/226\\
--179/226
-\end{bmatrix}
-]
+ΣX = 2 + 5 + 6 + 8 + 11
+   = 32
 
-[
-\beta =
-\begin{bmatrix}
-9.4690\\
--0.7920
-\end{bmatrix}
-]
+ΣX² = 4 + 25 + 36 + 64 + 121
+    = 250
 
-### Final Coefficients
+Therefore,
 
-β₀ = 9.4690
+X'X =
 
-β₁ = -0.7920
+[5    32]
+[32  250]
 
-### Regression Line
 
-[
-Y=\beta_0+\beta_1X
-]
+STEP 3: CALCULATE (X'X)^(-1)
+
+Determinant:
+
+Δ = (5 × 250) - (32 × 32)
+
+Δ = 1250 - 1024
+
+Δ = 226
+
+Inverse Matrix Formula:
+
+A^(-1) = 1/(ad - bc) ×
+
+[d   -b]
+[-c   a]
+
+Therefore,
+
+(X'X)^(-1) = 1/226 ×
+
+[250  -32]
+[-32    5]
+
+
+STEP 4: CALCULATE X'Y
+
+Formula:
+
+X'Y =
+
+[1   1   1   1   1]
+[2   5   6   8  11]
+
+×
+
+[8]
+[6]
+[4]
+[3]
+[1]
+
+First Row:
+
+= 1×8 + 1×6 + 1×4 + 1×3 + 1×1
+
+= 8 + 6 + 4 + 3 + 1
+
+= 22
+
+Second Row:
+
+= 2×8 + 5×6 + 6×4 + 8×3 + 11×1
+
+= 16 + 30 + 24 + 24 + 11
+
+= 105
+
+Therefore,
+
+X'Y =
+
+[22 ]
+[105]
+
+
+STEP 5: CALCULATE BETA (β)
+
+Formula:
+
+β = (X'X)^(-1) X'Y
+
+Substitute the values:
+
+β = 1/226 ×
+
+[250  -32]   [22 ]
+[-32    5] × [105]
+
+Matrix Multiplication:
+
+First Row:
+
+= (250 × 22) + (-32 × 105)
+
+= 5500 - 3360
+
+= 2140
+
+Second Row:
+
+= (-32 × 22) + (5 × 105)
+
+= -704 + 525
+
+= -179
+
+Therefore,
+
+β = 1/226 ×
+
+[2140]
+[-179 ]
+
+Now divide:
+
+β0 = 2140 / 226
+
+β0 = 9.4690
+
+β1 = -179 / 226
+
+β1 = -0.7920
+
+
+STEP 6: FINAL COEFFICIENTS
+
+β0 (Intercept) = 9.4690
+
+β1 (Coefficient) = -0.7920
+
+
+STEP 7: FINAL REGRESSION EQUATION
+
+Formula:
+
+Y = β0 + β1X
+
+Substitute the values:
+
+Y = 9.4690 + (-0.7920)X
+
+Final Answer:
+
+Y = 9.4690 - 0.7920X
+
+
+STEP 8: INTERPRETATION
+
+When X increases by 1 unit, the predicted value of Y decreases by approximately 0.7920 units.
+
+CONCLUSION:
+
+The Ordinary Least Squares (OLS) method is used to calculate the best-fit regression line by minimizing the sum of squared errors.
+
+The final regression equation is:
 
 **Y = 9.4690 − 0.7920X**
 
