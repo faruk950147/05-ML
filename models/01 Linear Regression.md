@@ -1,10 +1,23 @@
-# Linear Regression --- Complete Notes
+# LINEAR REGRESSION — COMPLETE STUDY NOTES
 
-## Beginner → Intermediate → Advanced
+**Beginner → Intermediate → Advanced | Theory • Mathematical Derivations • Worked Problems • Python • Interview Preparation**
 
-------------------------------------------------------------------------
+## Study Roadmap
 
-# PART 1: BEGINNER LEVEL
+1. **Foundations:** regression, linear regression, variables, slope, intercept and prediction.
+2. **Worked mathematical problems:** simple regression (Y on X), regression (X on Y), and matrix-based examples.
+3. **Model errors and evaluation:** residuals, cost functions, MAE, MSE, RMSE, R² and train-test split.
+4. **Multiple Linear Regression:** model, least squares, partial derivatives, normal equations, elimination and prediction.
+5. **Python implementation:** from scratch and with Scikit-learn.
+6. **Intermediate concepts:** vector form, normal equation, scaling, polynomial regression, bias–variance and cross-validation.
+7. **Advanced concepts:** regularization, assumptions, diagnostics, robust/GLM estimators, leakage, pipelines and deployment.
+8. **Interview preparation:** questions and concise answers.
+9. **Quick revision:** formulas, comparison tables and end-to-end workflow.
+
+> **Reading tip:** Learn the concepts first, then work through the numerical examples by hand, and finally run the Python implementations.
+
+---
+# PART 1: BEGINNER LEVEL — FOUNDATIONS
 
 ## 1. Regression Models
 
@@ -527,6 +540,1028 @@ Output:
 ``` text
 Prediction: 500.0
 ```
+# PART 2: WORKED REGRESSION ANALYSIS
+
+---
+
+# 1. SIMPLE LINEAR REGRESSION (Y ON X)
+
+## Question
+
+Calculate the regression coefficient and obtain the line of regression for the following data.
+
+## Data Table
+
+|           Y |           X |            XY |            X² |
+| ----------: | ----------: | ------------: | ------------: |
+|           1 |           1 |             1 |             1 |
+|           2 |           3 |             6 |             9 |
+|           4 |           4 |            16 |            16 |
+|           5 |           6 |            30 |            36 |
+|           5 |           7 |            35 |            49 |
+|           7 |          10 |            70 |           100 |
+|           8 |          11 |            88 |           121 |
+|           9 |          14 |           126 |           196 |
+| **ΣY = 41** | **ΣX = 56** | **ΣXY = 372** | **ΣX² = 528** |
+
+Given:
+
+- n = 8
+- ΣX = 56
+- ΣY = 41
+- ΣXY = 372
+- ΣX² = 528
+
+## Regression Model
+
+Y = a + bX
+
+Where:
+
+- a = Intercept
+- b = Regression Coefficient (Slope)
+- X = Independent Variable
+- Y = Dependent Variable
+
+## Method 1: Direct Formula Method
+
+### Step 1: Calculate Regression Coefficient (b)
+
+Formula:
+
+b = [nΣXY − ΣXΣY] / [nΣX² − (ΣX)²]
+
+Putting the values:
+
+b = [8(372) − (56 × 41)] / [8(528) − (56)²]
+
+b = [2976 − 2296] / [4224 − 3136]
+
+b = 680 / 1088
+
+**b = 0.625**
+
+### Step 2: Calculate Mean Values
+
+X̄ = ΣX / n
+
+X̄ = 56 / 8
+
+**X̄ = 7**
+
+Ȳ = ΣY / n
+
+Ȳ = 41 / 8
+
+**Ȳ = 5.125**
+
+### Step 3: Calculate Intercept (a)
+
+Formula:
+
+a = Ȳ − bX̄
+
+a = 5.125 − (0.625 × 7)
+
+a = 5.125 − 4.375
+
+**a = 0.75**
+
+### Final Answer
+
+Regression coefficient:
+
+b = 0.625
+
+Intercept:
+
+a = 0.75
+
+**Regression Line:**
+
+Y = 0.75 + 0.625X
+
+---
+
+## Method 2: Normal Equations Method
+
+Regression Model:
+
+Y = a + bX
+
+### Step 1: Form Normal Equations
+
+First Normal Equation:
+
+na + bΣX = ΣY
+
+8a + 56b = 41  ........ (i)
+
+Second Normal Equation:
+
+aΣX + bΣX² = ΣXY
+
+56a + 528b = 372  ........ (ii)
+
+### Step 2: Eliminate a
+
+Multiply equation (i) by 56:
+
+448a + 3136b = 2296  ........ (iii)
+
+Multiply equation (ii) by 8:
+
+448a + 4224b = 2976  ........ (iv)
+
+Subtract (iii) from (iv):
+
+(448a − 448a) + (4224b − 3136b) = 2976 − 2296
+
+1088b = 680
+
+b = 680 / 1088
+
+**b = 0.625**
+
+### Step 3: Calculate a
+
+Substitute b = 0.625 into equation (i):
+
+8a + 56b = 41
+
+8a + 56(0.625) = 41
+
+8a + 35 = 41
+
+8a = 41 − 35
+
+8a = 6
+
+**a = 0.75**
+
+### Final Answer
+
+**Y = 0.75 + 0.625X**
+
+---
+
+## Method 3: Mean Deviation Method
+
+Given:
+
+X̄ = 7
+
+Ȳ = 5.125
+
+Let:
+
+x = X − X̄
+
+y = Y − Ȳ
+
+### Deviation Table
+
+|         Y |  X | y = Y − 5.125 | x = X − 7 |     xy |      x² |
+| --------: | -: | ------------: | --------: | -----: | ------: |
+|         1 |  1 |        -4.125 |        -6 |  24.75 |      36 |
+|         2 |  3 |        -3.125 |        -4 |  12.50 |      16 |
+|         4 |  4 |        -1.125 |        -3 |  3.375 |       9 |
+|         5 |  6 |        -0.125 |        -1 |  0.125 |       1 |
+|         5 |  7 |        -0.125 |         0 |      0 |       0 |
+|         7 | 10 |         1.875 |         3 |  5.625 |       9 |
+|         8 | 11 |         2.875 |         4 |  11.50 |      16 |
+|         9 | 14 |         3.875 |         7 | 27.125 |      49 |
+| **Total** |    |         **0** |     **0** | **85** | **136** |
+
+### Step 1: Calculate b
+
+Formula:
+
+b = Σxy / Σx²
+
+b = 85 / 136
+
+**b = 0.625**
+
+### Step 2: Calculate a
+
+a = Ȳ − bX̄
+
+a = 5.125 − (0.625 × 7)
+
+a = 5.125 − 4.375
+
+**a = 0.75**
+
+### Final Answer
+
+**Y = 0.75 + 0.625X**
+
+---
+
+## Method 4: Matrix / Determinant Method
+
+From the normal equations:
+
+8a + 56b = 41
+
+56a + 528b = 372
+
+### Step 1: Matrix Form
+
+\begin{bmatrix}
+41\372
+\end{bmatrix}
+]
+
+### Step 2: Calculate Determinant (Δ)
+
+[
+\Delta =
+\begin{vmatrix}
+8 & 56\\
+56 & 528
+\end{vmatrix}
+]
+
+Δ = (8 × 528) − (56 × 56)
+
+Δ = 4224 − 3136
+
+**Δ = 1088**
+
+### Step 3: Calculate Δa
+
+[
+\Delta_a =
+\begin{vmatrix}
+41 & 56\\
+372 & 528
+\end{vmatrix}
+]
+
+Δa = (41 × 528) − (56 × 372)
+
+Δa = 21648 − 20832
+
+**Δa = 816**
+
+### Step 4: Calculate Δb
+
+[
+\Delta_b =
+\begin{vmatrix}
+8 & 41\\
+56 & 372
+\end{vmatrix}
+]
+
+Δb = (8 × 372) − (41 × 56)
+
+Δb = 2976 − 2296
+
+**Δb = 680**
+
+### Step 5: Calculate a and b
+
+Using Cramer's Rule:
+
+a = Δa / Δ
+
+a = 816 / 1088
+
+**a = 0.75**
+
+b = Δb / Δ
+
+b = 680 / 1088
+
+**b = 0.625**
+
+### Final Answer
+
+**Y = 0.75 + 0.625X**
+
+---
+
+# 2. REGRESSION OF X ON Y (LEAST SQUARE LINE)
+
+## Question
+
+Fit a least square line of X on Y to the following data.
+
+## Data Table
+
+|           X |           Y |            XY |            Y² |
+| ----------: | ----------: | ------------: | ------------: |
+|           3 |           2 |             6 |             4 |
+|           5 |           3 |            15 |             9 |
+|           6 |           4 |            24 |            16 |
+|           8 |           6 |            48 |            36 |
+|           9 |           5 |            45 |            25 |
+|          11 |           8 |            88 |            64 |
+| **ΣX = 42** | **ΣY = 28** | **ΣXY = 226** | **ΣY² = 154** |
+
+Given:
+
+- N = 6
+- ΣX = 42
+- ΣY = 28
+- ΣXY = 226
+- ΣY² = 154
+
+## Regression Model
+
+X = α + βY
+
+Where:
+
+- α = Intercept
+- β = Regression Coefficient
+- X = Dependent Variable
+- Y = Independent Variable
+
+## Method 1: Direct Formula Method
+
+### Step 1: Calculate Regression Coefficient (β)
+
+Formula:
+
+β = [NΣXY − ΣXΣY] / [NΣY² − (ΣY)²]
+
+Putting the values:
+
+β = [(6 × 226) − (42 × 28)] / [(6 × 154) − (28)²]
+
+β = (1356 − 1176) / (924 − 784)
+
+β = 180 / 140
+
+**β = 1.2857**
+
+### Step 2: Calculate Intercept (α)
+
+Formula:
+
+α = [ΣXΣY² − ΣYΣXY] / [NΣY² − (ΣY)²]
+
+α = [(42 × 154) − (28 × 226)] / [(6 × 154) − (28)²]
+
+α = (6468 − 6328) / (924 − 784)
+
+α = 140 / 140
+
+**α = 1**
+
+### Final Answer
+
+**X = 1 + 1.2857Y**
+
+---
+
+## Method 2: Mean Deviation Method
+
+Given:
+
+X̄ = ΣX / N = 42 / 6 = 7
+
+Ȳ = ΣY / N = 28 / 6 = 4.6667
+
+Let:
+
+x = X − X̄
+
+y = Y − Ȳ
+
+### Deviation Table
+
+|         X |  Y | x = X − 7 | y = Y − 4.6667 |      xy |          y² |
+| --------: | -: | --------: | -------------: | ------: | ----------: |
+|         3 |  2 |        -4 |        -2.6667 | 10.6667 |      7.1111 |
+|         5 |  3 |        -2 |        -1.6667 |  3.3333 |      2.7778 |
+|         6 |  4 |        -1 |        -0.6667 |  0.6667 |      0.4444 |
+|         8 |  6 |         1 |         1.3333 |  1.3333 |      1.7778 |
+|         9 |  5 |         2 |         0.3333 |  0.6667 |      0.1111 |
+|        11 |  8 |         4 |         3.3333 | 13.3333 |     11.1111 |
+| **Total** |    |     **0** |          **0** |  **30** | **23.3333** |
+
+### Step 1: Calculate β
+
+β = Σxy / Σy²
+
+β = 30 / 23.3333
+
+**β = 1.2857**
+
+### Step 2: Calculate α
+
+α = X̄ − βȲ
+
+α = 7 − (1.2857 × 4.6667)
+
+α ≈ 1
+
+### Final Answer
+
+**X = 1 + 1.2857Y**
+
+---
+
+# 3. SIMPLE LINEAR REGRESSION USING MATRIX FORM
+
+## Question
+
+Calculate the regression coefficient and obtain the line of regression from the following data.
+
+## Data Table
+
+| X |  2 |  5 |  6 |  8 | 11 |
+| - | -: | -: | -: | -: | -: |
+| Y |  8 |  6 |  4 |  3 |  1 |
+
+## Formula
+
+[
+Y = X\beta
+]
+
+[
+\beta = (X'X)^{-1}X'Y
+]
+
+Where:
+
+- X = Design Matrix
+- X' = Transpose of X
+- Y = Output Matrix
+- β = Coefficient Matrix
+- (X'X)⁻¹ = Inverse Matrix
+
+### Step 1: Construct Matrices
+
+[
+X =
+\begin{bmatrix}
+1&2\\
+1&5\\
+1&6\\
+1&8\\
+1&11
+\end{bmatrix}
+]
+
+[
+X' =
+\begin{bmatrix}
+1&1&1&1&1\\
+2&5&6&8&11
+\end{bmatrix}
+]
+
+[
+Y =
+\begin{bmatrix}
+8\6\4\3\1
+\end{bmatrix}
+]
+
+[
+\beta =
+\begin{bmatrix}
+\beta_0\\
+\beta_1
+\end{bmatrix}
+]
+
+### Step 2: Calculate X'X
+
+[
+X'X =
+\begin{bmatrix}
+5&32\\
+32&250
+\end{bmatrix}
+]
+
+Explanation:
+
+- Σ1 = 5
+- ΣX = 2 + 5 + 6 + 8 + 11 = 32
+- ΣX² = 4 + 25 + 36 + 64 + 121 = 250
+
+### Step 3: Calculate (X'X)⁻¹
+
+Determinant:
+
+[
+\Delta = (5\times250)-(32\times32)
+]
+
+Δ = 1250 − 1024
+
+**Δ = 226**
+
+Inverse Matrix Formula:
+
+[
+A^{-1}=\frac{1}{ad-bc}
+\begin{bmatrix}
+d&-b\\
+-c&a
+\end{bmatrix}
+]
+
+Therefore:
+
+[
+(X'X)^{-1} =
+\frac{1}{226}
+\begin{bmatrix}
+250&-32\\
+-32&5
+\end{bmatrix}
+]
+
+### Step 4: Calculate X'Y
+
+[
+X'Y =
+\begin{bmatrix}
+1&1&1&1&1\\
+2&5&6&8&11
+\end{bmatrix}
+\begin{bmatrix}
+8\6\4\3\1
+\end{bmatrix}
+]
+
+[
+X'Y =
+\begin{bmatrix}
+8+6+4+3+1\\
+16+30+24+24+11
+\end{bmatrix}
+]
+
+[
+X'Y =
+\begin{bmatrix}
+22\105
+\end{bmatrix}
+]
+
+### Step 5: Calculate β
+
+Formula:
+
+[
+\beta=(X'X)^{-1}X'Y
+]
+
+[
+\beta =
+\frac{1}{226}
+\begin{bmatrix}
+250&-32\\
+-32&5
+\end{bmatrix}
+\begin{bmatrix}
+22\105
+\end{bmatrix}
+]
+
+Multiplication:
+
+[
+\beta =
+\frac{1}{226}
+\begin{bmatrix}
+(250\times22)+(-32\times105)\\
+(-32\times22)+(5\times105)
+\end{bmatrix}
+]
+
+[
+\beta =
+\frac{1}{226}
+\begin{bmatrix}
+2140\\-179
+\end{bmatrix}
+]
+
+Therefore:
+
+[
+\beta =
+\begin{bmatrix}
+2140/226\\
+-179/226
+\end{bmatrix}
+]
+
+[
+\beta =
+\begin{bmatrix}
+9.4690\\
+-0.7920
+\end{bmatrix}
+]
+
+### Final Coefficients
+
+β₀ = 9.4690
+
+β₁ = -0.7920
+
+### Regression Line
+
+[
+Y=\beta_0+\beta_1X
+]
+
+**Y = 9.4690 − 0.7920X**
+
+---
+
+# 4. MULTIPLE REGRESSION COEFFICIENTS IN MATRIX FORM
+
+## Question
+
+Find the coefficients of regression in matrix form from the following data.
+
+## Data Table
+
+|  Y | X₁ | X₂ |
+| -: | -: | -: |
+|  9 |  1 | 10 |
+| 10 |  3 | 14 |
+| 13 |  4 | 15 |
+| 14 |  6 | 18 |
+| 16 |  7 | 20 |
+
+## Multiple Regression Model
+
+[
+Y=\beta_0+\beta_1X_1+\beta_2X_2
+]
+
+Where:
+
+- β₀ = Intercept
+- β₁ = Coefficient of X₁
+- β₂ = Coefficient of X₂
+- X₁ = First Independent Variable
+- X₂ = Second Independent Variable
+- Y = Dependent Variable
+
+## Formula
+
+[
+\beta=(X'X)^{-1}X'Y
+]
+
+### Step 1: Construct Matrices
+
+[
+X =
+\begin{bmatrix}
+1&1&10\\
+1&3&14\\
+1&4&15\\
+1&6&18\\
+1&7&20
+\end{bmatrix}
+]&#x20;
+
+[
+X' =
+\begin{bmatrix}
+1&1&1&1&1\\
+1&3&4&6&7\\
+10&14&15&18&20
+\end{bmatrix}
+]
+
+[
+Y =
+\begin{bmatrix}
+9\10\13\14\16
+\end{bmatrix}
+]
+
+### Step 2: Calculate X'X
+
+[
+X'X =
+\begin{bmatrix}
+5&21&77\\
+21&111&360\\
+77&360&1245
+\end{bmatrix}
+]
+
+Explanation:
+
+- Σ1 = 5
+- ΣX₁ = 21
+- ΣX₂ = 77
+- ΣX₁² = 111
+- ΣX₁X₂ = 360
+- ΣX₂² = 1245
+
+### Step 3: Calculate X'Y
+
+[
+X'Y =
+\begin{bmatrix}
+1&1&1&1&1\\
+1&3&4&6&7\\
+10&14&15&18&20
+\end{bmatrix}
+\begin{bmatrix}
+9\10\13\14\16
+\end{bmatrix}
+]
+
+[
+X'Y =
+\begin{bmatrix}
+9+10+13+14+16\\
+9+30+52+84+112\\
+90+140+195+252+320
+\end{bmatrix}
+]
+
+[
+X'Y =
+\begin{bmatrix}
+62\287\997
+\end{bmatrix}
+]
+
+### Step 4: Calculate Determinant of X'X
+
+[
+\Delta =
+\begin{vmatrix}
+5&21&77\\
+21&111&360\\
+77&360&1245
+\end{vmatrix}
+]
+
+Expanding along the first row:
+
+[
+\Delta =
+5(111\times1245-360\times360)
+]
+
+[
+-21(21\times1245-360\times77)
+]
+
+[
++77(21\times360-111\times77)
+]
+
+[
+\=5(8595)-21(-1575)+77(-987)
+]
+
+[
+\=42975+33075-75999
+]
+
+**Δ = 51**
+
+### Step 5: Calculate Cofactor Matrix
+
+[
+C =
+\begin{bmatrix}
+8595&1575&-987\\
+1575&296&-183\\
+-987&-183&114
+\end{bmatrix}
+]
+
+### Step 6: Calculate Adjoint Matrix
+
+The adjoint is the transpose of the cofactor matrix.
+
+Since this matrix is symmetric:
+
+[
+Adj(X'X)=
+\begin{bmatrix}
+8595&1575&-987\\
+1575&296&-183\\
+-987&-183&114
+\end{bmatrix}
+]
+
+### Step 7: Calculate Inverse Matrix
+
+Formula:
+
+[
+(X'X)^{-1}=\frac{1}{\Delta}Adj(X'X)
+]
+
+Therefore:
+
+[
+(X'X)^{-1}=
+\frac{1}{51}
+\begin{bmatrix}
+8595&1575&-987\\
+1575&296&-183\\
+-987&-183&114
+\end{bmatrix}
+]
+
+### Step 8: Calculate Regression Coefficients
+
+Formula:
+
+[
+\beta=(X'X)^{-1}X'Y
+]
+
+[
+\beta =
+\frac{1}{51}
+\begin{bmatrix}
+8595&1575&-987\\
+1575&296&-183\\
+-987&-183&114
+\end{bmatrix}
+\begin{bmatrix}
+62\287\997
+\end{bmatrix}
+]
+
+Multiplying the matrices:
+
+First coefficient:
+
+[
+\beta_0=
+\frac{8595(62)+1575(287)-987(997)}{51}
+]
+
+[
+\beta_0=\frac{306}{51}=6
+]
+
+Second coefficient:
+
+[
+\beta_1=
+\frac{1575(62)+296(287)-183(997)}{51}
+]
+
+[
+\beta_1=\frac{204}{51}=4
+]
+
+Third coefficient:
+
+[
+\beta_2=
+\frac{-987(62)-183(287)+114(997)}{51}
+]
+
+[
+\beta_2=\frac{-153}{51}=-3
+]
+
+### Final Coefficients
+
+- β₀ = 6
+- β₁ = 4
+- β₂ = -3
+
+### Final Multiple Regression Equation
+
+[
+\boxed{Y=6+4X_1-3X_2}
+]
+
+---
+
+# 5. IMPORTANT REGRESSION FORMULAS
+
+## Simple Linear Regression (Y on X)
+
+Model:
+
+[
+Y=a+bX
+]
+
+Regression Coefficient:
+
+[
+b=\frac{n\sum XY-\sum X\sum Y}
+{n\sum X^2-(\sum X)^2}
+]
+
+Intercept:
+
+[
+a=\bar Y-b\bar X
+]
+
+Regression Line:
+
+[
+Y=a+bX
+]
+
+## Regression of X on Y
+
+Model:
+
+[
+X=\alpha+\beta Y
+]
+
+Regression Coefficient:
+
+[
+\beta=\frac{n\sum XY-\sum X\sum Y}
+{n\sum Y^2-(\sum Y)^2}
+]
+
+Intercept:
+
+[
+\alpha=\bar X-\beta\bar Y
+]
+
+Regression Line:
+
+[
+X=\alpha+\beta Y
+]
+
+## Mean Deviation Method
+
+[
+x=X-\bar X
+]
+
+[
+y=Y-\bar Y
+]
+
+For Y on X:
+
+[
+b=\frac{\sum xy}{\sum x^2}
+]
+
+For X on Y:
+
+[
+\beta=\frac{\sum xy}{\sum y^2}
+]
+
+## Matrix Method
+
+[
+\boxed{\beta=(X'X)^{-1}X'Y}
+]
+
+## Multiple Linear Regression
+
+[
+Y=\beta_0+\beta_1X_1+\beta_2X_2+\cdots+\beta_nX_n
+]
+
+Where:
+
+- β₀ = Intercept
+- β₁, β₂, ..., βₙ = Regression Coefficients
+- X₁, X₂, ..., Xₙ = Independent Variables
+- Y = Dependent Variable
+
+---
+
+# 6. FINAL ANSWER SUMMARY
+
+| Example | Regression Type                     | Final Regression Equation |
+| ------- | ----------------------------------- | ------------------------- |
+| 1       | Simple Linear Regression (Y on X)   | Y = 0.75 + 0.625X         |
+| 2       | Regression of X on Y                | X = 1 + 1.2857Y           |
+| 3       | Simple Linear Regression (Matrix)   | Y = 9.4690 − 0.7920X      |
+| 4       | Multiple Linear Regression (Matrix) | Y = 6 + 4X₁ − 3X₂         |
+
+---
+
+**END OF REGRESSION ANALYSIS NOTES**
 
 ## 9. Residual / Error
 
@@ -1067,7 +2102,7 @@ The intercept is the predicted target when all input features are zero.
 
 ------------------------------------------------------------------------
 
-# PART 2: MULTIPLE LINEAR REGRESSION
+# PART 4: MULTIPLE LINEAR REGRESSION
 
 ## 20. What is Multiple Linear Regression?
 
@@ -1902,7 +2937,7 @@ or another stopping condition is reached.
 
 ------------------------------------------------------------------------
 
-# PART 3: PYTHON IMPLEMENTATION
+# PART 5: PYTHON IMPLEMENTATION
 
 ## 36. Python Implementation from Scratch
 
@@ -2051,7 +3086,7 @@ performance on unseen observations.
 
 ------------------------------------------------------------------------
 
-# PART 4: INTERMEDIATE LEVEL
+# PART 6: INTERMEDIATE LEVEL
 
 ## 38. Vector Form
 
@@ -2358,7 +3393,7 @@ print("Mean Score:", scores.mean())
 
 ------------------------------------------------------------------------
 
-# PART 5: ADVANCED LEVEL
+# PART 7: ADVANCED LEVEL
 
 ## 46. Regularization
 
@@ -3081,231 +4116,9 @@ model = joblib.load("regression_model.pkl")
 
 prediction = model.predict(X_new)
 ```
-
-================================================================================
-REGRESSION ANALYSIS NOTES
-================================================================================
-
-  -----------------------------------------------------------------------
-  EXAMPLE 1: SIMPLE LINEAR REGRESSION (Y ON X)
-  -----------------------------------------------------------------------
-  Question: Calculate the regression coefficient and obtain the line of
-  regression for the following data.
-
-  Data Table: Y \| X \| XY \| X\^2 ------+------+-------+------ 1 \| 1 \|
-  1 \| 1 2 \| 3 \| 6 \| 9 4 \| 4 \| 16 \| 16 5 \| 6 \| 30 \| 36 5 \| 7 \|
-  35 \| 49 7 \| 10 \| 70 \| 100 8 \| 11 \| 88 \| 121 9 \| 14 \| 126 \|
-  196
-
-  Summary Values (n = 8): Sum(X) = 56 Sum(Y) = 41 Sum(XY) = 372 Sum(X\^2)
-  = 528
-
-  --- METHOD 1: DIRECT FORMULA --- Model: Y = a + bX
-
-  b = \[ n \* Sum(XY) - Sum(X) \* Sum(Y) \] / \[ n \* Sum(X\^2) -
-  (Sum(X))\^2 \] b = \[ 8(372) - (56 \* 41) \] / \[ 8(528) - (56)\^2 \] b
-  = (2976 - 2296) / (4224 - 3136) b = 680 / 1088 b = 0.625
-
-  Y_bar = Sum(Y) / n = 41 / 8 = 5.125 X_bar = Sum(X) / n = 56 / 8 = 7
-
-  a = Y_bar - b \* X_bar a = 5.125 - (0.625 \* 7) a = 5.125 - 4.375 a =
-  0.75
-
-  Line of Regression: Y = 0.75 + 0.625X
-
-  --- METHOD 2: NORMAL EQUATIONS --- Model: Y = a + bX
-
-  Normal Equations: n*a + b*Sum(X) = Sum(Y) =\> 8a + 56b = 41 --- (i)
-  a*Sum(X) + b*Sum(X\^2)= Sum(XY) =\> 56a + 528b = 372 --- (ii)
-
-  Multiply (i) by 56 and (ii) by 8: 448a + 3136b = 2296 --- (iii) 448a +
-  4224b = 2976 --- (iv)
-
-  Subtract (iv) from (iii): -1088b = -680 b = 680 / 1088 = 0.625
-
-  Substitute b = 0.625 in eq (i): 8a + 56(0.625) = 41 8a + 35 = 41 8a =
-  41 - 35 8a = 6 a = 6 / 8 = 0.75
-
-  Line of Regression: Y = 0.75 + 0.625X
-
-  --- METHOD 3: MEAN DEVIATION METHOD --- Let x = X - X_bar (where X_bar
-  = 7) Let y = Y - Y_bar (where Y_bar = 5.125)
-
-  Y \| X \| y = Y - Y_bar \| x = X - X_bar \| xy \| x\^2
-  ------+------+---------------+---------------+---------+------ 1 \| 1
-  \| -4.125 \| -6 \| 24.75 \| 36 2 \| 3 \| -3.125 \| -4 \| 12.5 \| 16 4
-  \| 4 \| -1.125 \| -3 \| 3.375 \| 9 5 \| 6 \| -0.125 \| -1 \| 0.125 \| 1
-  5 \| 7 \| -0.125 \| 0 \| 0 \| 0 7 \| 10 \| 1.875 \| 3 \| 5.625 \| 9 8
-  \| 11 \| 2.875 \| 4 \| 11.5 \| 16 9 \| 14 \| 3.875 \| 7 \| 27.125 \| 49
-
-  Totals: Sum(Y) = 41 Sum(X) = 56 Sum(xy) = 85 Sum(x\^2) = 136
-
-  b = Sum(xy) / Sum(x\^2) = 85 / 136 = 0.625 a = Y_bar - b \* X_bar =
-  5.125 - (0.625 \* 7) = 0.75
-
-  Line of Regression: Y = a + bX Y = 0.75 + 0.625X
-
-  --- METHOD 4: MATRIX / DETERMINANT METHOD --- From normal equations:
-  8a + 56b = 41 56a + 528b = 372
-
-  Matrix Form: \[ 8 56 \] \[ a \] = \[ 41 \] \[ 56 528 \] \[ b \] \[ 372
-  \]
-
-  Determinants: Delta = \| 8 56 \| = (528 \* 8) - (56 \* 56) = 4224 -
-  3136 = 1088 \| 56 528 \|
-
-  Delta_a = \| 41 56 \| = (41 \* 528) - (56 \* 372) = 21648 - 20832 = 816
-  \| 372 528 \|
-
-  Delta_b = \| 8 41 \| = (8 \* 372) - (56 \* 41) = 2976 - 2296 = 680 \|
-  56 372 \|
-
-  Solve for a and b: a = Delta_a / Delta = 816 / 1088 = 0.75 b = Delta_b
-  / Delta = 680 / 1088 = 0.625
-
-  Line of Regression: Y = a + bX Y = 0.75 + 0.625X
-  -----------------------------------------------------------------------
-
-## EXAMPLE 2: REGRESSION OF X ON Y (LEAST SQUARE LINE)
-
-Question: Fit a least square line of X on Y to the data below.
-
-Data Table: X \| Y \| XY \| Y\^2 ------+------+-------+------ 3 \| 2 \|
-6 \| 4 5 \| 3 \| 15 \| 9 6 \| 4 \| 24 \| 16 8 \| 6 \| 48 \| 36 9 \| 5 \|
-45 \| 25 11 \| 8 \| 88 \| 64
-
-Summary Values (N = 6): Sum(X) = 42 Sum(Y) = 28 Sum(XY) = 226 Sum(Y\^2)
-= 154
-
---- METHOD 1: DIRECT FORMULA --- Model: X = alpha + beta \* Y
-
-beta = \[ N \* Sum(XY) - Sum(X) \* Sum(Y) \] / \[ N \* Sum(Y\^2) -
-(Sum(Y))\^2 \] beta = \[ (6 \* 226) - (42 \* 28) \] / \[ (6 \* 154) -
-(28)\^2 \] beta = (1356 - 1176) / (924 - 784) beta = 180 / 140 beta =
-1.2857
-
-alpha = \[ Sum(X) \* Sum(Y\^2) - Sum(Y) \* Sum(XY) \] / \[ N \*
-Sum(Y\^2) - (Sum(Y))\^2 \] alpha = \[ (42 \* 154) - (28 \* 226) \] / \[
-(6 \* 154) - (28)\^2 \] alpha = (6468 - 6328) / (924 - 784) alpha = 140
-/ 140 alpha = 1
-
-Alternative Calculation for alpha: X_bar = Sum(X) / N = 42 / 6 = 7 Y_bar
-= Sum(Y) / N = 28 / 6 = 4.6667
-
-alpha = X_bar - beta \* Y_bar alpha = 7 - (1.2857 \* 4.6667) alpha = 7 -
-5.9997 = 1.00002 \~= 1
-
-Regression Line (X on Y): X = 1 + 1.2857Y
-
---- METHOD 2: MEAN DEVIATION METHOD --- With X_bar = 7 and Y_bar = 28 /
-6 \~= 4.67: Let x = X - X_bar and y = Y - Y_bar
-
-  X    Y   x = X - X_bar   y = Y - Y_bar   xy      y\^2
-  ---- --- --------------- --------------- ------- -------
-  3    2   -4              -2.67           10.67   7.13
-  5    3   -2              -1.67           3.34    2.78
-  6    4   -1              -0.67           0.67    0.44
-  8    6   1               1.33            1.33    1.77
-  9    5   2               0.33            0.67    0.11
-  11   8   4               3.33            13.32   11.10
-
-Totals: Sum(X) = 42 Sum(Y) = 28 N = 6 Sum(xy) = 30 Sum(y\^2) = 23.33
-
-beta = Sum(xy) / Sum(y\^2) = 30 / 23.33 \~= 1.2857 (approx 1.28 - 1.29)
-
-Using X - X_bar = beta \* (Y - Y_bar): X - 7 = 1.2857(Y - 4.6667) X - 7
-= 1.2857Y - 5.99976 X = 1.2857Y - 5.99976 + 7 X = 1.2857Y + 1.0003 X =
-1 + 1.2857Y (alpha = 1)
-
-  -----------------------------------------------------------------------
-  EXAMPLE 3: SIMPLE LINEAR REGRESSION USING MATRIX FORM (Y = X \* beta)
-  -----------------------------------------------------------------------
-  Question: Calculate the regression coefficient and obtain the line of
-  regression from the data below.
-
-  Data Table: X \| 2 \| 5 \| 6 \| 8 \| 11 Y \| 8 \| 6 \| 4 \| 3 \| 1
-
-  Formula: Y = X \* beta beta = (X'X)\^(-1) \* X'Y = \[ beta_0 \] \[
-  beta_1 \]
-
-  Matrices: \[ 1 2 \] \[ 1 1 1 1 1 \] \[ 8 \] X = \[ 1 5 \] X' = \[ 2 5 6
-  8 11 \] Y = \[ 6 \] \[ 1 6 \] \[ 4 \] \[ 1 8 \] \[ 3 \] \[ 1 11 \] \[ 1
-  \]
-
-  Step 1: Compute X'X X'X = \[ 1+1+1+1+1 2+5+6+8+11 \] = \[ 5 32 \] \[
-  2+5+6+8+11 4+25+36+64+121 \] \[ 32 250 \]
-
-  Step 2: Compute (X'X)\^(-1) det(X'X) = (5 \* 250) - (32 \* 32) = 1250 -
-  1024 = 226
-
-  (X'X)\^(-1) = (1 / 226) \* \[ 250 -32 \] \[ -32 5 \]
-
-  Step 3: Compute X'Y X'Y = \[ 1 1 1 1 1 \] \[ 8 \] = \[ 8+6+4+3+1 \] =
-  \[ 22 \] \[ 2 5 6 8 11 \] \[ 6 \] \[ 16+30+24+24+11 \] \[ 105 \] \[ 4
-  \] \[ 3 \] \[ 1 \]
-
-  Step 4: Compute beta \[ beta_0 \] = (1 / 226) \* \[ 250 -32 \] \[ 22 \]
-  \[ beta_1 \] \[ -32 5 \] \[ 105 \]
-
-  = (1 / 226) \* \[ (250 \* 22) + (-32 \* 105) \] \[ (-32 \* 22) + (5 \*
-  105) \]
-
-  = (1 / 226) \* \[ 2140 \] \[ -179 \]
-
-  = \[ 2140 / 226 \] = \[ 9.4690 \] \[ -179 / 226 \] \[ -0.7920 \]
-
-  Therefore: beta_0 = 9.4690 beta_1 = -0.7920
-
-  Line of Regression: Y = beta_0 + beta_1 \* X Y = 9.4690 - 0.7920X
-  -----------------------------------------------------------------------
-
-## EXAMPLE 4: MULTIPLE REGRESSION COEFFICIENTS IN MATRIX FORM
-
-Question: Find the coefficient of regression in matrix form from the
-data below.
-
-Data Table: Y \| 9 \| 10 \| 13 \| 14 \| 16 X_1 \| 1 \| 3 \| 4 \| 6 \| 7
-X_2 \| 10 \| 14 \| 15 \| 18 \| 20
-
-Formula: beta = (X'X)\^(-1) \* X'y = \[ beta_0 \] \[ beta_1 \] \[ beta_2
-\]
-
-Matrices: \[ 9 \] \[ 1 1 10 \] \[ 1 1 1 1 1 \] y = \[ 10 \] X = \[ 1 3
-14 \] X' = \[ 1 3 4 6 7 \] \[ 13 \] \[ 1 4 15 \] \[ 10 14 15 18 20 \] \[
-14 \] \[ 1 6 18 \] \[ 16 \] \[ 1 7 20 \]
-
-Step 1: Compute X'X X'X = \[ 1+1+1+1+1 1+3+4+6+7 10+14+15+18+20 \] \[
-1+3+4+6+7 1+9+16+36+49 10+42+60+108+140 \] \[ 10+14+15+18+20
-10+42+60+105+140 100+196+225+324+400 \]
-
-X'X = \[ 5 21 77 \] \[ 21 111 360 \] \[ 77 360 1245 \]
-
-Step 2: Compute X'y X'y = \[ 1 1 1 1 1 \] \[ 9 \] = \[ 62 \] \[ 1 3 4 6
-7 \] \[ 10 \] \[ 287 \] \[ 10 14 15 18 20 \] \[ 13 \] \[ 997 \] \[ 14 \]
-\[ 16 \]
-
-Step 3: Determinant of X'X det(X'X) = \| 5 21 77 \| \| 21 111 360 \| \|
-77 360 1245 \|
-
-det(X'X) = 5 \* \| 111 360 \| - 21 \* \| 21 360 \| + 77 \* \| 21 111 \|
-\| 360 1245 \| \| 77 1245 \| \| 77 360 \|
-
-det(X'X) = 5(8595) - 21(-1575) + 77(-987) det(X'X) = 42975 + 33075 -
-75999 det(X'X) = 51
-
-Step 4: Cofactor and Adjunct (Adjoint) of X'X Cofactor(X'X) = \[ +8595
--(-1575) +(-987) \] = \[ 8595 1575 -987 \] \[ -(-1575) +296 -(183) \] \[
-1575 296 -183 \] \[ +(-987) -(183) +114 \] \[ -987 -183 114 \]
-
-Adj(X'X) = \[Cofactor(X'X)\]' = \[ 8595 1575 -987 \] \[ 1575 296 -183 \]
-\[ -987 -183 114 \]
-
-(X'X)\^(-1) = (1 / 51) \* \[ 8595 1575 -987 \] \[ 1575 296 -183 \] \[
--987 -183 114 \]
-================================================================================
 ---
 
-# PART 6: IMPORTANT INTERVIEW QUESTIONS AND ANSWERS
+# PART 8: IMPORTANT INTERVIEW QUESTIONS AND ANSWERS
 
 ## Q1. What is Regression?
 
@@ -3615,7 +4428,7 @@ Investigate:
 
 ------------------------------------------------------------------------
 
-# PART 7: QUICK REVISION
+# PART 9: QUICK REVISION
 
 ## 78. Important Formulas
 
@@ -3806,3 +4619,498 @@ Linear Regression is one of the fundamental algorithms in Machine
 Learning. Understanding its mathematical foundation, assumptions,
 evaluation metrics, regularization methods and practical implementation
 is important before moving to more advanced Machine Learning algorithms.
+
+---
+
+# PART 10: COMPLETE STEP-BY-STEP NUMERICAL SOLUTIONS
+
+# Linear Regression — All Calculation Methods (Step by Step)
+
+
+# LINEAR REGRESSION — ALL CALCULATION METHODS
+## Step-by-step numerical solution workbook
+এই workbook-এ আগের notes-এর calculation topics-গুলোকে হাতে-কলমে সমাধানসহ সাজানো হয়েছে। প্রতিটি জায়গায় Given → Formula → Calculation → Final Answer → Check অনুসরণ করা হয়েছে।
+
+**Notation:** ŷ = predicted value, e = y − ŷ, n = observations, β₀ = intercept, β₁/β₂ = coefficients.
+
+**Important correction/clarification:** তোমার আগের notes-এর MLR elimination-এ Equation (B)-এর b₂ coefficient **1,461,000**। 1,451,000 লিখলে সমাধান ভুল হবে। আর dataset-এর fitted equation হলো ŷ = 50,000 + 0×Age + 250×Size.
+
+
+## 1. Simple Linear Regression — Direct Formula Method (Y on X)
+**Given data:** (X,Y) = (1,1), (3,2), (4,4), (6,5), (7,5), (10,7), (11,8), (14,9)
+
+| X | Y | X² | XY |
+|---:|---:|---:|---:|
+|1|1|1|1|
+|3|2|9|6|
+|4|4|16|16|
+|6|5|36|30|
+|7|5|49|35|
+|10|7|100|70|
+|11|8|121|88|
+|14|9|196|126|
+|**ΣX=56**|**ΣY=41**|**ΣX²=528**|**ΣXY=372**|
+
+**Step 1 — Slope**
+b = [nΣXY − ΣXΣY] / [nΣX² − (ΣX)²]
+= [8×372 − 56×41] / [8×528 − 56²]
+= (2976 − 2296) / (4224 − 3136)
+= 680 / 1088 = **0.625**
+
+**Step 2 — Means**
+X̄ = 56/8 = 7
+Ȳ = 41/8 = 5.125
+
+**Step 3 — Intercept**
+a = Ȳ − bX̄ = 5.125 − (0.625×7)
+= 5.125 − 4.375 = **0.75**
+
+**Final regression line:** **Ŷ = 0.75 + 0.625X**
+
+**Prediction when X=8:** Ŷ = 0.75 + 0.625×8 = 0.75+5 = **5.75**
+
+
+## 2. Simple Linear Regression — Normal Equations / Elimination
+Model: Ŷ = a + bX
+
+Normal equations:
+(1) na + bΣX = ΣY → 8a + 56b = 41
+(2) aΣX + bΣX² = ΣXY → 56a + 528b = 372
+
+Multiply (1) by 7: 56a + 392b = 287
+Subtract this from (2):
+(56a−56a) + (528−392)b = 372−287
+136b = 85 → b = 85/136 = **0.625**
+
+Put b into (1):
+8a + 56(0.625)=41
+8a+35=41 → 8a=6 → a=**0.75**
+
+**Answer:** Ŷ = 0.75 + 0.625X.
+
+
+## 3. Mean Deviation Method
+Use the same dataset as Section 1.
+
+X̄=7, Ȳ=5.125. Define x=X−X̄ and y=Y−Ȳ.
+
+| X | Y | x | y | xy | x² |
+|---:|---:|---:|---:|---:|---:|
+|1|1|−6|−4.125|24.750|36|
+|3|2|−4|−3.125|12.500|16|
+|4|4|−3|−1.125|3.375|9|
+|6|5|−1|−0.125|0.125|1|
+|7|5|0|−0.125|0|0|
+|10|7|3|1.875|5.625|9|
+|11|8|4|2.875|11.500|16|
+|14|9|7|3.875|27.125|49|
+|**Σ**|||**0**|**85**|**136**|
+
+b = Σxy/Σx² = 85/136 = **0.625**
+a = Ȳ − bX̄ = 5.125 − 0.625×7 = **0.75**
+Answer: **Ŷ=0.75+0.625X**.
+
+
+## 4. Covariance–Variance Method
+Given X=[1000,1500,2000], Y=[200,300,400].
+
+X̄=(1000+1500+2000)/3=1500
+Ȳ=(200+300+400)/3=300
+
+Deviations:
+(−500,−100), (0,0), (500,100)
+
+Σ(x−X̄)(y−Ȳ)=50,000+0+50,000=100,000
+Σ(x−X̄)²=250,000+0+250,000=500,000
+
+Using population covariance/variance (both divide by n):
+Cov(X,Y)=100,000/3=33,333.333
+Var(X)=500,000/3=166,666.667
+
+b=Cov/Var=33,333.333/166,666.667=**0.2**
+a=Ȳ−bX̄=300−0.2×1500=**0**
+Line: **Ŷ=0.2X**. For X=2500, Ŷ=500.
+
+
+## 5. Cramer’s Rule / Determinant Method
+For Section 1, normal equations are:
+8a+56b=41
+56a+528b=372
+
+Δ = |8 56; 56 528| = 8×528−56×56 = 4224−3136 = **1088**
+Δa = |41 56; 372 528| = 41×528−56×372 = 21648−20832 = **816**
+Δb = |8 41; 56 372| = 8×372−41×56 = 2976−2296 = **680**
+
+a=Δa/Δ=816/1088=**0.75**
+b=Δb/Δ=680/1088=**0.625**
+Line: **Ŷ=0.75+0.625X**.
+
+
+## 6. Regression of X on Y
+**Given:** (X,Y)=(3,2),(5,3),(6,4),(8,6),(9,5),(11,8)
+n=6, ΣX=42, ΣY=28, ΣXY=226, ΣY²=154.
+
+Model: X=α+βY
+
+β=[nΣXY−ΣXΣY]/[nΣY²−(ΣY)²]
+=[6×226−42×28]/[6×154−28²]
+=(1356−1176)/(924−784)=180/140=**1.285714**
+
+X̄=42/6=7; Ȳ=28/6=4.666667
+α=X̄−βȲ = 7−(1.285714×4.666667)=**1**
+
+**Regression line:** **X=1+1.285714Y**
+
+Check with Y=7: X=1+1.285714×7=**10**.
+
+
+## 7. Simple Regression — Matrix Method (full calculation)
+Data: X=[2,5,6,8,11], Y=[8,6,4,3,1].
+Design matrix:
+X = [[1,2],[1,5],[1,6],[1,8],[1,11]]
+XᵀX = [[5,32],[32,250]]
+XᵀY = [22,105]ᵀ
+
+Determinant = 5×250−32×32=1250−1024=**226**
+Inverse = (1/226)[[250,−32],[−32,5]]
+
+β=(XᵀX)⁻¹XᵀY
+=(1/226)[[250,−32],[−32,5]][22,105]ᵀ
+=(1/226)[250×22−32×105, −32×22+5×105]ᵀ
+=(1/226)[2140,−179]ᵀ
+
+β₀=2140/226=**9.469027**
+β₁=−179/226=**−0.792035**
+
+**Line:** Ŷ=9.469027−0.792035X.
+
+
+## 8. Multiple Linear Regression — Partial Derivative to Normal Equations
+Model: ŷ=b₀+b₁x₁+b₂x₂
+SSE=Σ(y−b₀−b₁x₁−b₂x₂)²
+
+Set derivatives equal to zero:
+
+∂SSE/∂b₀=−2Σ(y−b₀−b₁x₁−b₂x₂)=0
+⇒ nb₀+b₁Σx₁+b₂Σx₂=Σy
+
+∂SSE/∂b₁=−2Σx₁(y−b₀−b₁x₁−b₂x₂)=0
+⇒ b₀Σx₁+b₁Σx₁²+b₂Σx₁x₂=Σx₁y
+
+∂SSE/∂b₂=−2Σx₂(y−b₀−b₁x₁−b₂x₂)=0
+⇒ b₀Σx₂+b₁Σx₁x₂+b₂Σx₂²=Σx₂y
+
+These are the three normal equations. The common factor −2 cancels when set equal to zero.
+
+
+## 9. Multiple Regression — Summations and Elimination
+Use the 10-house dataset in your notes:
+Age x₁=[5,10,15,20,25,8,12,18,22,30]
+Size x₂=[1000,1200,1500,1800,2000,1100,1400,1600,1900,2200]
+Price y=[300000,350000,425000,500000,550000,325000,400000,450000,525000,600000]
+
+Summations:
+n=10; Σx₁=165; Σx₂=15700; Σy=4,425,000
+Σx₁²=3291; Σx₂²=26,110,000; Σx₁x₂=287,700
+Σx₁y=80,175,000; Σx₂y=7,312,500,000
+
+Normal equations:
+(1) 10b₀+165b₁+15700b₂=4,425,000
+(2) 165b₀+3291b₁+287700b₂=80,175,000
+(3) 15700b₀+287700b₁+26110000b₂=7,312,500,000
+
+From (1):
+b₀=442500−16.5b₁−1570b₂
+
+Put into (2):
+165(442500−16.5b₁−1570b₂)+3291b₁+287700b₂=80175000
+73012500−2722.5b₁−259050b₂+3291b₁+287700b₂=80175000
+568.5b₁+28650b₂=7,162,500  ...(A)
+
+Put into (3):
+15700(442500−16.5b₁−1570b₂)+287700b₁+26110000b₂=7312500000
+6,947,250,000−259050b₁−24,649,000b₂+287700b₁+26,110,000b₂=7,312,500,000
+28,650b₁+1,461,000b₂=365,250,000 ...(B)
+
+Solve (A),(B). The exact solution is b₁=0, b₂=250:
+(A): 568.5×0+28,650×250=7,162,500 ✓
+(B): 28,650×0+1,461,000×250=365,250,000 ✓
+
+Then b₀=442500−16.5×0−1570×250
+=442500−392500=**50,000**
+
+**Final model:** **ŷ=50,000+0×Age+250×Size**
+For Age=10, Size=1300:
+ŷ=50,000+0×10+250×1300=50,000+325,000=**375,000**.
+
+Note: The zero Age coefficient is specific to this constructed dataset, not a general rule.
+
+
+## 10. Multiple Regression — Matrix / Normal Equation
+Design matrix X has columns [1, Age, Size]. For the 10-house dataset:
+XᵀX =
+[[10,165,15700],
+ [165,3291,287700],
+ [15700,287700,26110000]]
+
+Xᵀy = [4425000, 80175000, 7312500000]ᵀ
+
+Normal equation: β=(XᵀX)⁻¹Xᵀy.
+Solving this system (or using a least-squares solver) gives:
+β=[50000, 0, 250]ᵀ.
+
+Therefore ŷ=50000+0×Age+250×Size.
+For [Age,Size]=[10,1300], prediction=**375000**.
+
+**Matrix multiplication check:** Xβ produces 300000, 350000, 425000, 500000, 550000, 325000, 400000, 450000, 525000, 600000 — exactly the supplied y values. Hence training residuals are zero (up to floating-point rounding).
+
+
+## 11. Residual, Squared Error and SSE
+Actual y=[10,20,30]; predicted ŷ=[12,18,28].
+
+Residual e=y−ŷ:
+e₁=10−12=−2; e₂=20−18=2; e₃=30−28=2.
+
+Squared errors:
+e₁²=4; e₂²=4; e₃²=4.
+
+SSE=Σe²=4+4+4=**12**.
+
+
+## 12. MAE, MSE and RMSE
+Use actual=[10,20,30], predicted=[12,18,28], errors=[−2,2,2].
+
+Absolute errors=[2,2,2].
+MAE=(2+2+2)/3=**2**.
+
+Squared errors=[4,4,4].
+MSE=(4+4+4)/3=12/3=**4**.
+
+RMSE=√MSE=√4=**2**.
+
+MAE and RMSE have target units; MSE has squared target units.
+
+
+## 13. R² and Adjusted R²
+Actual y=[10,20,30], predicted=[12,18,28].
+Mean ȳ=(10+20+30)/3=20.
+SSres=(10−12)²+(20−18)²+(30−28)²=4+4+4=12.
+SStot=(10−20)²+(20−20)²+(30−20)²=100+0+100=200.
+R²=1−SSres/SStot=1−12/200=**0.94**.
+
+Adjusted R² = 1 − (1−R²)(n−1)/(n−p−1).
+For n=10 observations, p=2 predictors, R²=0.80:
+Adjusted R²=1−(1−0.80)×9/(10−2−1)
+=1−0.20×9/7=1−0.257143=**0.742857**.
+
+
+## 14. MAPE and MSLE
+**MAPE example:** actual=[100,200], predicted=[90,220].
+Absolute percentage errors:
+|100−90|/100×100=10%
+|200−220|/200×100=10%
+MAPE=(10%+10%)/2=**10%**.
+Caution: MAPE is undefined when an actual value is zero and unstable near zero.
+
+**MSLE example:** actual=[1,3], predicted=[2,2].
+MSLE = mean[(ln(1+y)−ln(1+ŷ))²]
+= {[ln2−ln3]²+[ln4−ln3]²}/2
+≈ [0.164402+0.082761]/2
+≈ **0.123582**.
+
+
+## 15. Gradient Descent — One Full Numerical Update
+Fit ŷ=b₀+b₁x using points (1,2),(2,3). Start b₀=0, b₁=0, learning rate α=0.1.
+Use J=(1/2m)Σ(ŷ−y)², so:
+∂J/∂b₀=(1/m)Σ(ŷ−y)
+∂J/∂b₁=(1/m)Σ(ŷ−y)x
+
+At start, predictions=[0,0]; errors (ŷ−y)=[−2,−3].
+m=2.
+Gradient b₀=[−2+(−3)]/2=**−2.5**.
+Gradient b₁=[(−2×1)+(−3×2)]/2=(−2−6)/2=**−4**.
+
+Update:
+b₀(new)=0−0.1(−2.5)=**0.25**
+b₁(new)=0−0.1(−4)=**0.40**
+
+New predictions:
+x=1: ŷ=0.25+0.40=0.65
+x=2: ŷ=0.25+0.80=1.05
+
+New errors (ŷ−y)=[−1.35,−1.95].
+New cost J=(1/(2×2))[(−1.35)²+(−1.95)²]
+=(1/4)(1.8225+3.8025)=**1.40625**.
+Initial cost=(1/4)(4+9)=3.25, so this update reduced the cost.
+
+
+## 16. Feature Scaling — Standardization and Min-Max
+Data x=[10,20,30]. Mean μ=(10+20+30)/3=20.
+Population standard deviation σ=√[((10−20)²+(20−20)²+(30−20)²)/3]
+=√(200/3)=8.164966.
+z=(x−μ)/σ:
+10 → −10/8.164966=**−1.2247**
+20 → **0**
+30 → **1.2247**
+
+Min-Max:
+xscaled=(x−xmin)/(xmax−xmin), xmin=10, xmax=30.
+10→0/20=**0**
+20→10/20=**0.5**
+30→20/20=**1**.
+
+
+## 17. Polynomial Regression — Fit a Quadratic
+Given points (x,y)=(0,1),(1,2),(2,5). Fit y=b₀+b₁x+b₂x².
+
+Create features [1,x,x²]. Normal equations:
+Σ1=3; Σx=3; Σx²=5; Σx³=9; Σx⁴=17
+Σy=8; Σxy=12; Σx²y=22
+
+Thus:
+3b₀+3b₁+5b₂=8 ...(1)
+3b₀+5b₁+9b₂=12 ...(2)
+5b₀+9b₁+17b₂=22 ...(3)
+
+(2)−(1): 2b₁+4b₂=4 → b₁+2b₂=2 ...(A)
+(3)−(1): 2b₀+6b₁+12b₂=14 → b₀+3b₁+6b₂=7 ...(B)
+From (1), b₀+b₁+(5/3)b₂=8/3.
+Using A: b₁=2−2b₂.
+Substitute in (1): 3b₀+3(2−2b₂)+5b₂=8 → 3b₀−b₂=2.
+Using (B): b₀+3(2−2b₂)+6b₂=7 → b₀=1.
+Then 3(1)−b₂=2 → b₂=1; b₁=0.
+**Fitted polynomial:** ŷ=1+x².
+Check: x=0→1; x=1→2; x=2→5.
+
+
+## 18. Ridge Regression — Simple Numeric Example
+For a one-feature regression through the origin with x=[1,2], y=[1,2], Ridge objective:
+J=Σ(y−bx)²+λb², λ=1.
+Differentiate: −2Σx(y−bx)+2λb=0
+⇒ b(Σx²+λ)=Σxy
+Σx²=1+4=5; Σxy=1+4=5.
+b=5/(5+1)=**0.833333**.
+Without penalty, b=5/5=1. Ridge shrinks the coefficient toward zero.
+(Intercept is omitted in this tiny illustration; standard implementations generally do not penalize the intercept.)
+
+
+## 19. Lasso — Simple Numeric Example (soft threshold)
+For centered one-feature data and objective J=(1/2)Σ(y−bx)²+λ|b|, let Σx²=5, Σxy=5, λ=1.
+The unpenalized coefficient is z=Σxy/Σx²=1.
+For this one-dimensional case, Lasso solution is soft-thresholded:
+b=sign(z)×max(|z|−λ/Σx²,0)
+=1×max(1−1/5,0)=**0.8**.
+If λ=6: b=max(1−6/5,0)=**0**; the feature coefficient becomes zero.
+
+
+## 20. ElasticNet — Numerical Objective Example
+ElasticNet combines L1 and L2 penalties. For a one-feature centered problem, use:
+J=(1/2)Σ(y−bx)² + λ[ r|b| + (1−r)b²/2 ].
+Let Σx²=5, Σxy=5, λ=1, r=0.5.
+For positive b, derivative gives:
+−Σxy + bΣx² + λr + λ(1−r)b=0
+b(5+0.5)=5−0.5
+b=4.5/5.5=**0.818182**.
+This example illustrates the combined shrinkage; software conventions may scale the loss/penalty differently.
+
+
+## 21. VIF — Variance Inflation Factor
+Suppose predictor X₁ is regressed on all other predictors and that auxiliary regression has R₁²=0.80.
+VIF₁=1/(1−R₁²)=1/(1−0.80)=1/0.20=**5**.
+Meaning: the estimated coefficient variance is inflated by a factor of 5 relative to an orthogonal-predictor situation, under the usual VIF interpretation.
+
+
+## 22. Five-Fold Cross-Validation — Mean Score
+Suppose five validation R² scores are [0.80, 0.82, 0.78, 0.84, 0.81].
+Mean CV score=(0.80+0.82+0.78+0.84+0.81)/5
+=4.05/5=**0.81**.
+The fold scores show variation; report mean and spread rather than only the best fold.
+
+
+## 23. Robust Regression — Huber Loss Numerical Example
+Huber loss with threshold δ=1:
+Lδ(e)=0.5e² if |e|≤1; otherwise δ(|e|−0.5δ).
+For residuals e=[0.5,2,−3]:
+e=0.5: loss=0.5×0.5²=**0.125**
+e=2: loss=1×(2−0.5)=**1.5**
+e=−3: loss=1×(3−0.5)=**2.5**
+Total Huber loss=0.125+1.5+2.5=**4.125**.
+Large residuals grow linearly rather than quadratically.
+
+
+## 24. RANSAC — Tiny Consensus Example
+Suppose a fitted candidate line is ŷ=2x+1 and inlier tolerance is 1.5.
+Data points: (1,3), (2,5), (3,7), (4,20).
+Predictions at x=1,2,3,4 are 3,5,7,9.
+Absolute residuals are 0,0,0,11.
+With tolerance 1.5, first three points are inliers; last is an outlier.
+Consensus set size=**3**. RANSAC would prefer a candidate supported by a large consensus set, subject to its sampling procedure.
+
+
+## 25. Theil–Sen — Median of Pairwise Slopes
+Data: (1,2), (2,3), (3,5).
+Pairwise slopes:
+Between points 1&2: (3−2)/(2−1)=1
+1&3: (5−2)/(3−1)=1.5
+2&3: (5−3)/(3−2)=2
+Median slope=(1+1.5+2)/3=**1.5**.
+Intercept is median of (yᵢ−1.5xᵢ):
+for three points: 0.5, 0, 0.5 → median=**0.5**.
+Theil–Sen line: **ŷ=0.5+1.5x**.
+
+
+## 26. SGD — One Stochastic Update
+Use one sample (x=2,y=5), model ŷ=bx, start b=0, learning rate α=0.1.
+Squared-error loss for one sample: L=0.5(ŷ−y)².
+Gradient dL/db=(ŷ−y)x.
+At b=0: ŷ=0; gradient=(0−5)×2=−10.
+Update bnew=0−0.1(−10)=**1**.
+New prediction at x=2 is ŷ=1×2=**2**. Further updates/epochs continue learning.
+
+
+## 27. Prediction, Residual and House-Price Example
+Model ŷ=50000+0×Age+250×Size.
+Age=10, Size=1300:
+ŷ=50000+0+325000=**375000**.
+If actual price=380000:
+Residual e=y−ŷ=380000−375000=**5000**.
+Absolute error=|5000|=**5000**.
+Squared error=5000²=**25,000,000**.
+
+28. Method Coverage — What Has a Numerical Walkthrough
+
+This workbook includes numerical walkthroughs of the main hand-calculation methods covered in the notes:
+
+1. Direct Least Squares
+2. Normal Equations
+3. Mean Deviations
+4. Covariance and Variance
+5. Determinants and Cramer's Rule
+6. Regression of X on Y
+7. Simple and Multiple Linear Regression using Matrix Methods
+8. Partial Derivatives
+9. Elimination Method
+10. Residuals and SSE
+11. MAE, MSE, RMSE, R², Adjusted R², MAPE, and MSLE
+12. Gradient Descent
+13. Standardization and Min-Max Scaling
+14. Polynomial Regression
+15. Ridge, Lasso, and ElasticNet Regression
+16. VIF (Variance Inflation Factor)
+17. Cross-Validation
+18. Huber Loss
+19. RANSAC Consensus
+20. Theil–Sen Regression
+21. SGD (Stochastic Gradient Descent) Updates
+
+Methods That Cannot Be Fully Completed Through a Single Hand-Calculation Example Without Additional Datasets or Statistical Outputs:
+
+1. Confidence and Prediction Intervals
+2. Hypothesis Testing
+3. Full Bayesian Ridge Regression
+4. Tweedie, Poisson, and Gamma GLM Fitting
+5. Quantile Regressor Optimization
+6. Hyperparameter Grid Search and Random Search
+7. Full Model Deployment
+
+These methods require specific datasets, distributional assumptions, statistical outputs, or iterative software procedures. Therefore, this workbook does not claim to provide complete numerical solutions for them.
