@@ -1189,381 +1189,428 @@ The final regression equation is:
 
 # 4. MULTIPLE REGRESSION COEFFICIENTS IN MATRIX FORM
 
-## Question
+QUESTION:
 
 Find the coefficients of regression in matrix form from the following data.
 
-## Data Table
+DATA TABLE:
 
-|  Y | X₁ | X₂ |
-| -: | -: | -: |
-|  9 |  1 | 10 |
-| 10 |  3 | 14 |
-| 13 |  4 | 15 |
-| 14 |  6 | 18 |
-| 16 |  7 | 20 |
+Y     X1     X2
+9      1     10
+10     3     14
+13     4     15
+14     6     18
+16     7     20
 
-## Multiple Regression Model
 
-[
-Y=\beta_0+\beta_1X_1+\beta_2X_2
-]
+MULTIPLE REGRESSION MODEL:
+
+Y = β0 + β1X1 + β2X2
 
 Where:
 
-- β₀ = Intercept
-- β₁ = Coefficient of X₁
-- β₂ = Coefficient of X₂
-- X₁ = First Independent Variable
-- X₂ = Second Independent Variable
-- Y = Dependent Variable
+β0 = Intercept
+β1 = Coefficient of X1
+β2 = Coefficient of X2
+X1 = First Independent Variable
+X2 = Second Independent Variable
+Y = Dependent Variable
 
-## Formula
 
-[
-\beta=(X'X)^{-1}X'Y
-]
+FORMULA:
 
-### Step 1: Construct Matrices
+β = (X'X)^(-1) X'Y
 
-[
+
+STEP 1: CONSTRUCT MATRICES
+
 X =
-\begin{bmatrix}
-1&1&10\\
-1&3&14\\
-1&4&15\\
-1&6&18\\
-1&7&20
-\end{bmatrix}
-]&#x20;
 
-[
+[1  1  10]
+[1  3  14]
+[1  4  15]
+[1  6  18]
+[1  7  20]
+
+
 X' =
-\begin{bmatrix}
-1&1&1&1&1\\
-1&3&4&6&7\\
-10&14&15&18&20
-\end{bmatrix}
-]
 
-[
+[1   1   1   1   1]
+[1   3   4   6   7]
+[10  14  15  18  20]
+
+
 Y =
-\begin{bmatrix}
-9\10\13\14\16
-\end{bmatrix}
-]
 
-### Step 2: Calculate X'X
+[9 ]
+[10]
+[13]
+[14]
+[16]
 
-[
+
+β =
+
+[β0]
+[β1]
+[β2]
+
+
+STEP 2: CALCULATE X'X
+
 X'X =
-\begin{bmatrix}
-5&21&77\\
-21&111&360\\
-77&360&1245
-\end{bmatrix}
-]
 
-Explanation:
+[5    21    77]
+[21   111   360]
+[77   360  1245]
 
-- Σ1 = 5
-- ΣX₁ = 21
-- ΣX₂ = 77
-- ΣX₁² = 111
-- ΣX₁X₂ = 360
-- ΣX₂² = 1245
 
-### Step 3: Calculate X'Y
+EXPLANATION:
 
-[
+Σ1 = 5
+
+ΣX1 = 1 + 3 + 4 + 6 + 7
+    = 21
+
+ΣX2 = 10 + 14 + 15 + 18 + 20
+    = 77
+
+ΣX1² = 1 + 9 + 16 + 36 + 49
+     = 111
+
+ΣX1X2 = 10 + 42 + 60 + 108 + 140
+      = 360
+
+ΣX2² = 100 + 196 + 225 + 324 + 400
+     = 1245
+
+
+STEP 3: CALCULATE X'Y
+
 X'Y =
-\begin{bmatrix}
-1&1&1&1&1\\
-1&3&4&6&7\\
-10&14&15&18&20
-\end{bmatrix}
-\begin{bmatrix}
-9\10\13\14\16
-\end{bmatrix}
-]
 
-[
+[1   1   1   1   1]
+[1   3   4   6   7]
+[10  14  15  18  20]
+
+×
+
+[9 ]
+[10]
+[13]
+[14]
+[16]
+
+
+FIRST ROW:
+
+= 9 + 10 + 13 + 14 + 16
+
+= 62
+
+
+SECOND ROW:
+
+= (1×9) + (3×10) + (4×13) + (6×14) + (7×16)
+
+= 9 + 30 + 52 + 84 + 112
+
+= 287
+
+
+THIRD ROW:
+
+= (10×9) + (14×10) + (15×13) + (18×14) + (20×16)
+
+= 90 + 140 + 195 + 252 + 320
+
+= 997
+
+
+THEREFORE:
+
 X'Y =
-\begin{bmatrix}
-9+10+13+14+16\\
-9+30+52+84+112\\
-90+140+195+252+320
-\end{bmatrix}
-]
 
-[
-X'Y =
-\begin{bmatrix}
-62\287\997
-\end{bmatrix}
-]
+[62 ]
+[287]
+[997]
 
-### Step 4: Calculate Determinant of X'X
 
-[
-\Delta =
-\begin{vmatrix}
-5&21&77\\
-21&111&360\\
-77&360&1245
-\end{vmatrix}
-]
+STEP 4: CALCULATE DETERMINANT OF X'X
 
-Expanding along the first row:
+Δ =
 
-[
-\Delta =
-5(111\times1245-360\times360)
-]
+| 5   21    77  |
+| 21  111   360 |
+| 77  360  1245 |
 
-[
--21(21\times1245-360\times77)
-]
 
-[
-+77(21\times360-111\times77)
-]
+EXPANDING ALONG THE FIRST ROW:
 
-[
-\=5(8595)-21(-1575)+77(-987)
-]
+Δ = 5(111×1245 - 360×360)
 
-[
-\=42975+33075-75999
-]
+    - 21(21×1245 - 360×77)
 
-**Δ = 51**
+    + 77(21×360 - 111×77)
 
-### Step 5: Calculate Cofactor Matrix
 
-[
+Δ = 5(8595) - 21(-1575) + 77(-987)
+
+Δ = 42975 + 33075 - 75999
+
+Δ = 51
+
+
+STEP 5: CALCULATE COFACTOR MATRIX
+
 C =
-\begin{bmatrix}
-8595&1575&-987\\
-1575&296&-183\\
--987&-183&114
-\end{bmatrix}
-]
 
-### Step 6: Calculate Adjoint Matrix
+[8595    1575    -987]
+[1575     296    -183]
+[-987    -183     114]
 
-The adjoint is the transpose of the cofactor matrix.
 
-Since this matrix is symmetric:
+STEP 6: CALCULATE ADJOINT MATRIX
 
-[
-Adj(X'X)=
-\begin{bmatrix}
-8595&1575&-987\\
-1575&296&-183\\
--987&-183&114
-\end{bmatrix}
-]
+Adjoint is the transpose of the cofactor matrix.
 
-### Step 7: Calculate Inverse Matrix
+Since the matrix is symmetric:
+
+Adj(X'X) =
+
+[8595    1575    -987]
+[1575     296    -183]
+[-987    -183     114]
+
+
+STEP 7: CALCULATE INVERSE MATRIX
 
 Formula:
 
-[
-(X'X)^{-1}=\frac{1}{\Delta}Adj(X'X)
-]
+(X'X)^(-1) = (1/Δ) × Adj(X'X)
 
 Therefore:
 
-[
-(X'X)^{-1}=
-\frac{1}{51}
-\begin{bmatrix}
-8595&1575&-987\\
-1575&296&-183\\
--987&-183&114
-\end{bmatrix}
-]
+(X'X)^(-1) = 1/51 ×
 
-### Step 8: Calculate Regression Coefficients
+[8595    1575    -987]
+[1575     296    -183]
+[-987    -183     114]
+
+
+STEP 8: CALCULATE REGRESSION COEFFICIENTS
 
 Formula:
 
-[
-\beta=(X'X)^{-1}X'Y
-]
+β = (X'X)^(-1) X'Y
 
-[
-\beta =
-\frac{1}{51}
-\begin{bmatrix}
-8595&1575&-987\\
-1575&296&-183\\
--987&-183&114
-\end{bmatrix}
-\begin{bmatrix}
-62\287\997
-\end{bmatrix}
-]
 
-Multiplying the matrices:
+Substitute the values:
 
-First coefficient:
+β = 1/51 ×
 
-[
-\beta_0=
-\frac{8595(62)+1575(287)-987(997)}{51}
-]
+[8595    1575    -987]   [62 ]
+[1575     296    -183] × [287]
+[-987    -183     114]   [997]
 
-[
-\beta_0=\frac{306}{51}=6
-]
 
-Second coefficient:
+FIRST COEFFICIENT (β0):
 
-[
-\beta_1=
-\frac{1575(62)+296(287)-183(997)}{51}
-]
+β0 = [8595(62) + 1575(287) - 987(997)] / 51
 
-[
-\beta_1=\frac{204}{51}=4
-]
+β0 = [532890 + 452025 - 984039] / 51
 
-Third coefficient:
+β0 = 876 / 51
 
-[
-\beta_2=
-\frac{-987(62)-183(287)+114(997)}{51}
-]
+β0 = 17.1765
 
-[
-\beta_2=\frac{-153}{51}=-3
-]
 
-### Final Coefficients
+SECOND COEFFICIENT (β1):
 
-- β₀ = 6
-- β₁ = 4
-- β₂ = -3
+β1 = [1575(62) + 296(287) - 183(997)] / 51
 
-### Final Multiple Regression Equation
+β1 = [97650 + 84952 - 182451] / 51
 
-[
-\boxed{Y=6+4X_1-3X_2}
-]
+β1 = 151 / 51
 
+β1 = 2.9608
+
+
+THIRD COEFFICIENT (β2):
+
+β2 = [-987(62) - 183(287) + 114(997)] / 51
+
+β2 = [-61194 - 52521 + 113658] / 51
+
+β2 = -57 / 51
+
+β2 = -1.1176
+
+
+STEP 9: FINAL REGRESSION COEFFICIENTS
+
+β0 = 17.1765
+
+β1 = 2.9608
+
+β2 = -1.1176
+
+
+STEP 10: FINAL MULTIPLE REGRESSION EQUATION
+
+General Formula:
+
+Y = β0 + β1X1 + β2X2
+
+Substitute the values:
+
+Y = 17.1765 + 2.9608X1 - 1.1176X2
+
+
+FINAL ANSWER:
+
+β0 = 17.1765
+β1 = 2.9608
+β2 = -1.1176
+
+MULTIPLE REGRESSION EQUATION:
+
+Y = 17.1765 + 2.9608X1 - 1.1176X2
+
+
+CONCLUSION:
+
+The Multiple Linear Regression method is used to find the relationship between one dependent variable and two or more independent variables.
+
+The matrix formula β = (X'X)^(-1)X'Y is used to calculate the regression coefficients.
 ---
 
 # 5. IMPORTANT REGRESSION FORMULAS
 
-## Simple Linear Regression (Y on X)
+A. SIMPLE LINEAR REGRESSION (Y ON X)
 
 Model:
 
-[
-Y=a+bX
-]
+Y = a + bX
 
 Regression Coefficient:
 
-[
-b=\frac{n\sum XY-\sum X\sum Y}
-{n\sum X^2-(\sum X)^2}
-]
+b = [nΣXY - (ΣX)(ΣY)] / [nΣX² - (ΣX)²]
 
 Intercept:
 
-[
-a=\bar Y-b\bar X
-]
+a = Ȳ - bX̄
 
 Regression Line:
 
-[
-Y=a+bX
-]
+Y = a + bX
 
-## Regression of X on Y
+
+B. REGRESSION OF X ON Y
 
 Model:
 
-[
-X=\alpha+\beta Y
-]
+X = α + βY
 
 Regression Coefficient:
 
-[
-\beta=\frac{n\sum XY-\sum X\sum Y}
-{n\sum Y^2-(\sum Y)^2}
-]
+β = [nΣXY - (ΣX)(ΣY)] / [nΣY² - (ΣY)²]
 
 Intercept:
 
-[
-\alpha=\bar X-\beta\bar Y
-]
+α = X̄ - βȲ
 
 Regression Line:
 
-[
-X=\alpha+\beta Y
-]
+X = α + βY
 
-## Mean Deviation Method
 
-[
-x=X-\bar X
-]
+C. MEAN DEVIATION METHOD
 
-[
-y=Y-\bar Y
-]
+x = X - X̄
+
+y = Y - Ȳ
 
 For Y on X:
 
-[
-b=\frac{\sum xy}{\sum x^2}
-]
+b = Σxy / Σx²
 
 For X on Y:
 
-[
-\beta=\frac{\sum xy}{\sum y^2}
-]
+β = Σxy / Σy²
 
-## Matrix Method
 
-[
-\boxed{\beta=(X'X)^{-1}X'Y}
-]
+D. MATRIX METHOD
 
-## Multiple Linear Regression
+Formula:
 
-[
-Y=\beta_0+\beta_1X_1+\beta_2X_2+\cdots+\beta_nX_n
-]
+β = (X'X)^(-1) X'Y
+
+
+E. MULTIPLE LINEAR REGRESSION
+
+Model:
+
+Y = β0 + β1X1 + β2X2 + ... + βnXn
 
 Where:
 
-- β₀ = Intercept
-- β₁, β₂, ..., βₙ = Regression Coefficients
-- X₁, X₂, ..., Xₙ = Independent Variables
-- Y = Dependent Variable
+β0 = Intercept
 
----
+β1, β2, ..., βn = Regression Coefficients
+
+X1, X2, ..., Xn = Independent Variables
+
+Y = Dependent Variable
+
+
+--------------------------------------------------
 
 # 6. FINAL ANSWER SUMMARY
 
-| Example | Regression Type                     | Final Regression Equation |
-| ------- | ----------------------------------- | ------------------------- |
-| 1       | Simple Linear Regression (Y on X)   | Y = 0.75 + 0.625X         |
-| 2       | Regression of X on Y                | X = 1 + 1.2857Y           |
-| 3       | Simple Linear Regression (Matrix)   | Y = 9.4690 − 0.7920X      |
-| 4       | Multiple Linear Regression (Matrix) | Y = 6 + 4X₁ − 3X₂         |
+Example 1:
+Regression Type: Simple Linear Regression (Y on X)
 
----
+Final Regression Equation:
+
+Y = 0.75 + 0.625X
+
+
+Example 2:
+Regression Type: Regression of X on Y
+
+Final Regression Equation:
+
+X = 1 + 1.2857Y
+
+
+Example 3:
+Regression Type: Simple Linear Regression (Matrix Method)
+
+Final Regression Equation:
+
+Y = 9.4690 - 0.7920X
+
+
+Example 4:
+Regression Type: Multiple Linear Regression (Matrix Method)
+
+Final Regression Equation:
+
+Y = 17.1765 + 2.9608X1 - 1.1176X2
+
+
+--------------------------------------------------
+
+IMPORTANT FINAL ANSWERS:
+
+Example 1: Y = 0.75 + 0.625X
+
+Example 2: X = 1 + 1.2857Y
+
+Example 3: Y = 9.4690 - 0.7920X
+
+Example 4: Y = 17.1765 + 2.9608X1 - 1.1176X2
 
 **END OF REGRESSION ANALYSIS NOTES**
 
