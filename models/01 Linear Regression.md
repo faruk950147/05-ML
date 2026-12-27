@@ -636,7 +636,7 @@ a = 5.125 − 4.375
 
 ---
 
-## Method 4: Matrix / Determinant Method
+## Method 4: Matrix or Determinant Method
 
 From the normal equations:
 
