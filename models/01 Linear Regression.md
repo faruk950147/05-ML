@@ -314,7 +314,7 @@ Product = (xi - x̄)(yi - ȳ)
 Square = (xi - x̄)²
 
 
-| xi - x̄ | yi - ȳ | Product | Square  |
+| xi - x̄  | yi - ȳ  | Product | Square  |
 |---------|---------|---------|---------|
 | -500    | -100    | 50000   | 250000  |
 | 0       | 0       | 0       | 0       |
