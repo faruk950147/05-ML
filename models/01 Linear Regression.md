@@ -843,14 +843,14 @@ Given:
 
 ## Regression Model
 
-X = α + βY
+Y = α + βx
 
 Where:
 
 - α = Intercept
 - β = Regression Coefficient
-- X = Dependent Variable
-- Y = Independent Variable
+- Y = Dependent Variable
+- X = Independent Variable
 
 ## Method 1: Direct Formula Method
 
