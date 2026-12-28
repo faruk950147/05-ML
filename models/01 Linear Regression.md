@@ -417,9 +417,6 @@ Output:
 Prediction: 500.0
 ```
 
-# PART 2: WORKED REGRESSION ANALYSIS
----
-
 ## Data Table
 
 Y            X             XY            X²
@@ -685,7 +682,7 @@ b = 0.625
 Y = 0.75 + 0.625X
 ---
 
-# 3. SIMPLE LINEAR REGRESSION USING MATRIX FORM
+## Methood 5: Simplle  Lineaar reegression Using Matrix Forrm
 
 ## Question
 
@@ -1065,7 +1062,7 @@ Y = 17.1765 + 2.9608X1 - 1.1176X2
 **END OF REGRESSION ANALYSIS NOTES**
 
 ---
-# PART 3: MODEL ERRORS AND EVALUATION
+# PART 2: MODEL ERRORS AND EVALUATION
 
 ## 9. Residual / Error
 
