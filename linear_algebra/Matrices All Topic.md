@@ -630,21 +630,43 @@ B =
 [ 5  6 ]
 [ 7  8 ]
 
-Now,
+**Step 1: Calculate AB**
 
 AB =
-[ (1×5)+(2×7)    (1×6)+(2×8) ]
-[ (3×5)+(4×7)    (3×6)+(4×8) ]
+
+[ (1 × 5) + (2 × 7)    (1 × 6) + (2 × 8) ]
+[ (3 × 5) + (4 × 7)    (3 × 6) + (4 × 8) ]
+
+**Step 2: Solve Each Element**
+
+First Row, First Column:
+(1 × 5) + (2 × 7) = 5 + 14 = 19
+
+First Row, Second Column:
+(1 × 6) + (2 × 8) = 6 + 16 = 22
+
+Second Row, First Column:
+(3 × 5) + (4 × 7) = 15 + 28 = 43
+
+Second Row, Second Column:
+(3 × 6) + (4 × 8) = 18 + 32 = 50
+
+**Step 3: Final Result**
 
 AB =
-[ 5+14    6+16 ]
-[ 15+28   18+32 ]
 
-Therefore,
-
-AB =
 [ 19  22 ]
 [ 43  50 ]
+
+**Conclusion:**
+
+Matrix multiplication is performed by multiplying each row of the first matrix by each column of the second matrix and then adding the results.
+
+Note: Matrix multiplication is generally not commutative.
+
+This means:
+
+AB ≠ BA (in general)
 
 ### Example 2: 3 × 3 Matrix Multiplication
 
@@ -660,28 +682,46 @@ B =
 [ 6  5  4 ]
 [ 3  2  1 ]
 
-Now,
+**Step 1: Calculate AB**
 
 AB =
 
-[ (1×9)+(2×6)+(3×3)   (1×8)+(2×5)+(3×2)   (1×7)+(2×4)+(3×1) ]
+[ (1×9)+(2×6)+(3×3)    (1×8)+(2×5)+(3×2)    (1×7)+(2×4)+(3×1) ]
 
-[ (4×9)+(5×6)+(6×3)   (4×8)+(5×5)+(6×2)   (4×7)+(5×4)+(6×1) ]
+[ (4×9)+(5×6)+(6×3)    (4×8)+(5×5)+(6×2)    (4×7)+(5×4)+(6×1) ]
 
-[ (7×9)+(8×6)+(9×3)   (7×8)+(8×5)+(9×2)   (7×7)+(8×4)+(9×1) ]
+[ (7×9)+(8×6)+(9×3)    (7×8)+(8×5)+(9×2)    (7×7)+(8×4)+(9×1) ]
+
+**Step 2: Solve Each Element**
+
+First Row:
+- (1×9)+(2×6)+(3×3) = 9+12+9 = 30
+- (1×8)+(2×5)+(3×2) = 8+10+6 = 24
+- (1×7)+(2×4)+(3×1) = 7+8+3 = 18
+
+Second Row:
+- (4×9)+(5×6)+(6×3) = 36+30+18 = 84
+- (4×8)+(5×5)+(6×2) = 32+25+12 = 69
+- (4×7)+(5×4)+(6×1) = 28+20+6 = 54
+
+Third Row:
+- (7×9)+(8×6)+(9×3) = 63+48+27 = 138
+- (7×8)+(8×5)+(9×2) = 56+40+18 = 114
+- (7×7)+(8×4)+(9×1) = 49+32+9 = 90
+
+**Step 3: Final Result**
 
 AB =
 
-[ 9+12+9    8+10+6    7+8+3  ]
-[ 36+30+18  32+25+12  28+20+6 ]
-[ 63+48+27  56+40+18  49+32+9 ]
+[ 30   24   18  ]
+[ 84   69   54  ]
+[ 138  114  90  ]
 
-Therefore,
+**Conclusion:**
 
-AB =
-[ 30   24   18 ]
-[ 84   69   54 ]
-[ 138  114  90 ]
+To multiply two 3 × 3 matrices, multiply each row of the first matrix by each column of the second matrix and add the products.
+
+The result will also be a 3 × 3 matrix.
 
 ### Important Properties of Matrix Multiplication
 
