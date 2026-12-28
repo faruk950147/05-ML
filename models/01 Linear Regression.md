@@ -34,6 +34,8 @@ GammaRegressor
 ```
 
 ## 2. What is Regression?
+Regression is a Supervised Machine Learning algorithm used to predict
+numerical target values.
 
 Examples:
 
