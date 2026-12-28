@@ -719,23 +719,77 @@ I =
 [ 1  0 ]
 [ 0  1 ]
 
-Then,
+**Step 1: Calculate AI**
+
+AI =
+
+[ 1  2 ]   [ 1  0 ]
+[ 3  4 ] × [ 0  1 ]
+
+Multiply Row × Column:
+
+First Row, First Column:
+(1 × 1) + (2 × 0) = 1
+
+First Row, Second Column:
+(1 × 0) + (2 × 1) = 2
+
+Second Row, First Column:
+(3 × 1) + (4 × 0) = 3
+
+Second Row, Second Column:
+(3 × 0) + (4 × 1) = 4
+
+Therefore,
 
 AI =
 [ 1  2 ]
 [ 3  4 ]
 
-Similarly,
+**Step 2: Calculate IA**
+
+IA =
+
+[ 1  0 ]   [ 1  2 ]
+[ 0  1 ] × [ 3  4 ]
+
+Multiply Row × Column:
+
+First Row, First Column:
+(1 × 1) + (0 × 3) = 1
+
+First Row, Second Column:
+(1 × 2) + (0 × 4) = 2
+
+Second Row, First Column:
+(0 × 1) + (1 × 3) = 3
+
+Second Row, Second Column:
+(0 × 2) + (1 × 4) = 4
+
+Therefore,
 
 IA =
 [ 1  2 ]
 [ 3  4 ]
 
-Therefore,
+**Final Result:**
 
 AI = IA = A
 
----
+**Conclusion:**
+
+When any matrix is multiplied by an identity matrix, the original matrix remains unchanged.
+
+Identity Matrix works like the number 1 in normal multiplication.
+
+Example:
+5 × 1 = 5
+
+Similarly:
+A × I = A
+I × A = A
+
 
 # 25. Transpose of Matrix
 
