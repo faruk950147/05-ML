@@ -2,20 +2,6 @@
 
 **Beginner → Intermediate → Advanced Theory • Mathematical Derivations • Worked Problems • Python • Interview Preparation**
 
-## Study Roadmap
-
-1. **Foundations:** regression, linear regression, variables, slope, intercept and prediction.
-2. **Worked mathematical problems:** simple regression (Y on X), regression (X on Y), and matrix-based examples.
-3. **Model errors and evaluation:** residuals, cost functions, MAE, MSE, RMSE, R² and train-test split.
-4. **Multiple Linear Regression:** model, least squares, partial derivatives, normal equations, elimination and prediction.
-5. **Python implementation:** from scratch and with Scikit-learn.
-6. **Intermediate concepts:** vector form, normal equation, scaling, polynomial regression, bias–variance and cross-validation.
-7. **Advanced concepts:** regularization, assumptions, diagnostics, robust/GLM estimators, leakage, pipelines and deployment.
-8. **Interview preparation:** questions and concise answers.
-9. **Quick revision:** formulas, comparison tables and end-to-end workflow.
-
-> **Reading tip:** Learn the concepts first, then work through the numerical examples by hand, and finally run the Python implementations.
-
 ---
 # PART 1: BEGINNER LEVEL — FOUNDATIONS
 
