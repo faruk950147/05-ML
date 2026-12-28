@@ -745,7 +745,7 @@ Y =
 [β1]
 
 
-# STEP 2: CALCULATE X'X
+STEP 2: CALCULATE X'X
 
 X' =
 
