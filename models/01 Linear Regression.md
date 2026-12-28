@@ -682,7 +682,7 @@ b = 0.625
 Y = 0.75 + 0.625X
 ---
 
-## Methood 5: Simplle  Lineaar reegression Using Matrix Forrm
+## Methood 5: Simplle Lineaar reegression Using Matrix Forrm
 
 ## Question
 
