@@ -1644,28 +1644,6 @@ Suppose we want to predict house prices using two features:
 - Size -> Size of the house (sqft)
 - Price -> House price (Target)
 
-## 22. Simple Linear vs. Multiple Linear Regression
-
-### Simple Linear Regression
-
-Uses only one independent input feature.
-
-Formula:
-
-ŷ = b0 + b1x1
-
-Example: Area -> House Price
-
-### Multiple Linear Regression
-
-Uses two or more independent input features.
-
-Formula:
-
-ŷ = b0 + b1x1 + b2x2 + ... + bnxn
-
-Example: Age + Size + Bedrooms -> House Price
-
 ## 21. Dataset & Goal
 
 House     Age     Size (sqft)     Price 
@@ -1683,7 +1661,7 @@ House     Age     Size (sqft)     Price
 
 Goal: Predict the price of a new house with Age = 10 and Size = 1300. (See Section 29 for the worked prediction after deriving the model.)
 
-## 23. Least Squares Method
+## 22. Least Squares Method
 
 Least Squares Method finds the best coefficients that minimize the sum of squared prediction errors.
 
@@ -1700,7 +1678,7 @@ Least Squares Method finds the best coefficients that minimize the sum of square
    SSE = Σ(y - b0 - b1x1 - b2x2)²
 6. Goal: Minimize SSE with respect to b0, b1, b2.
 
-## 24. Mathematical Derivation Using Partial Derivatives
+## 23. Mathematical Derivation Using Partial Derivatives
 
 Cost function:
 
@@ -1727,7 +1705,7 @@ b0Σx2 + b1Σx1x2 + b2Σx2² = Σx2y  (Equation 3)
 2. b0Σx1 + b1Σx1² + b2Σx1x2 = Σx1y
 3. b0Σx2 + b1Σx1x2 + b2Σx2² = Σx2y
 
-## 25. Calculated Summations
+## 24. Calculated Summations
 
 Here x1 = Age, x2 = Size, and y = Price:
 
@@ -1743,13 +1721,13 @@ n         10
 Σx1y      80175000 
 Σx2y      7312500000 
 
-## 26. Forming Normal Equations
+## 25. Forming Normal Equations
 
 - Equation (1): 10b0 + 165b1 + 15700b2 = 4425000
 - Equation (2): 165b0 + 3291b1 + 287700b2 = 80175000
 - Equation (3): 15700b0 + 287700b1 + 26110000b2 = 7312500000
 
-## 27. Solving Equations Using Elimination Method
+## 26. Solving Equations Using Elimination Method
 
 ### Step 1: Express b0 from Equation (1)
 
@@ -1777,11 +1755,11 @@ b0 = 442500 - 16.5(0) - 1570(250) = 50000
 
 Final coefficients: b0 = 50000, b1 = 0, b2 = 250.
 
-## 28. Final Multiple Linear Regression Equation
+## 27. Final Multiple Linear Regression Equation
 
 ŷ = 50000 + 0(Age) + 250(Size) = 50000 + 250(Size)
 
-## 29. Predict New House Price
+## 28. Predict New House Price
 
 For Age = 10 and Size = 1300:
 
@@ -1791,13 +1769,13 @@ For Age = 10 and Size = 1300:
 - Age coefficient = 0 (dataset-specific property, not a general housing rule)
 - Size coefficient = 250 per sqft holding Age constant
 
-## 30. Prediction Error Calculation
+## 29. Prediction Error Calculation
 
 Error = Actual - Predicted,  AE = |Actual - Predicted|
 
 Example (Actual = 380000, Predicted = 375000): Error = 5000, AE = 5000.
 
-## 31. Cost Function — Mean Squared Error (Training Fit)
+## 30. Cost Function — Mean Squared Error (Training Fit)
 
 On this constructed dataset where Price = 50000 + 250 × Size:
 
@@ -1805,11 +1783,11 @@ MSE = (0² + 0² + ... + 0²) / 10 = 0
 
 Training performance only; does not prove generalization on unseen data.
 
-## 32. Root Mean Squared Error (RMSE)
+## 31. Root Mean Squared Error (RMSE)
 
 RMSE = √MSE = √0 = 0
 
-## 33. R-Squared (R²)
+## 32. R-Squared (R²)
 
 With SSres = 0:
 
@@ -1817,7 +1795,7 @@ R² = 1 - (SSres / SStot) = 1 - (0 / SStot) = 1
 
 Training R² = 1 does not guarantee perfect predictions on unseen data.
 
-## 34. Gradient Descent Mathematics
+## 33. Gradient Descent Mathematics
 
 Cost function:
 
@@ -1899,10 +1877,6 @@ Using the adjugate form recorded in your notes:
 β2 = -57 / 51 ≈ -1.1176
 
 Y = 17.1765 + 2.9608X1 - 1.1176X2
-
-## Conclusion
-
-Multiple Linear Regression models one dependent variable using two or more independent variables, with coefficients obtainable either via normal equations / gradient descent or in matrix form via β = (X'X)^(-1) X'Y.
 
 # PART 5: PYTHON IMPLEMENTATION
 
