@@ -1500,7 +1500,7 @@ The intercept is the predicted target when all input features are zero.
 
 ------------------------------------------------------------------------
 
-# PART 4: MULTIPLE LINEAR REGRESSION
+# PART 3: MULTIPLE LINEAR REGRESSION
 
 ## 20. What is Multiple Linear Regression?
 
@@ -1765,7 +1765,7 @@ Using the adjugate form recorded in your notes:
 
 Y = 17.1765 + 2.9608X1 - 1.1176X2
 
-# PART 5: PYTHON IMPLEMENTATION
+# PART 4: PYTHON IMPLEMENTATION
 
 ## 35. Python Implementation from Scratch
 
@@ -1914,7 +1914,7 @@ performance on unseen observations.
 
 ------------------------------------------------------------------------
 
-# PART 6: INTERMEDIATE LEVEL
+# PART 5: INTERMEDIATE LEVEL
 
 ## 37. Vector Form
 
@@ -2221,7 +2221,7 @@ print("Mean Score:", scores.mean())
 
 ------------------------------------------------------------------------
 
-# PART 7: ADVANCED LEVEL
+# PART 6: ADVANCED LEVEL
 
 ## 46. Regularization
 
@@ -2944,9 +2944,382 @@ model = joblib.load("regression_model.pkl")
 
 prediction = model.predict(X_new)
 ```
+
+# PART 7: QUICK REVISION
+
+## 78. Important Formulas
+
+  Concept                      Formula
+  ---------------------------- --------------------------------------
+  Simple Linear Regression     ŷ = mx + c
+  Multiple Linear Regression   ŷ = b0 + b1x1 + ... + bnxn
+  Slope                        m = Σ\[(xi-x̄)(yi-ȳ)\] / Σ\[(xi-x̄)²\]
+  Intercept                    c = ȳ - mx̄
+  Residual                     e = y - ŷ
+  Squared Error                (y - ŷ)²
+  SSE                          Σ(y - ŷ)²
+  MSE                          Σ(y - ŷ)² / n
+  MAE                          Σ\|y - ŷ\| / n
+  RMSE                         √MSE
+  R²                           1 - (SSres / SStot)
+  Normal Equation              β = (XᵀX)⁻¹XᵀY
+  Gradient Descent             θ := θ - α∇J(θ)
+  Standardization              z = (x - μ) / σ
+  Min-Max Scaling              (x - xmin) / (xmax - xmin)
+  VIF                          1 / (1 - Rj²)
+
+## 79. Quick Revision Table
+
+  Topic                 Remember
+  --------------------- ----------------------------------------
+  Regression            Predict numerical target values
+  Linear Regression     ŷ = mx + c
+  Multiple Regression   Uses two or more features
+  Slope                 Rate of change
+  Intercept             Predicted Y when all X values are zero
+  Residual              Actual - Predicted
+  MAE                   Average absolute error
+  MSE                   Average squared error
+  RMSE                  Square root of MSE
+  R²                    Performance relative to mean baseline
+  Adjusted R²           R² adjusted for predictors
+  Ridge                 L2
+  Lasso                 L1
+  ElasticNet            L1 + L2
+  Gradient Descent      Iterative optimization
+  Normal Equation       OLS coefficient solution
+  Cross Validation      Multiple validation splits
+  Huber                 Robust to large residuals
+  RANSAC                Consensus-based robust regression
+  Theil-Sen             Robust regression
+  SGD                   Stochastic optimization
+  Passive Aggressive    Online learning
+  Quantile              Conditional quantile
+  Poisson               Count-type target
+  Gamma                 Positive continuous target
+  Tweedie               Certain non-negative distributions
+  VIF                   Multicollinearity diagnostic
+  Pipeline              Preprocessing + model
+  GridSearchCV          Hyperparameter search
+  RandomizedSearchCV    Random hyperparameter search
+
+## 80. Complete Machine Learning Workflow
+
+``` text
+Dataset
+   ↓
+Exploratory Data Analysis (EDA)
+   ↓
+Data Cleaning
+   ↓
+Feature Engineering
+   ↓
+Train-Test Split
+   ↓
+Preprocessing
+   ↓
+Model Training
+   ↓
+Prediction
+   ↓
+Evaluation
+   ↓
+Cross Validation
+   ↓
+Hyperparameter Tuning
+   ↓
+Final Model
+   ↓
+Save Model
+   ↓
+Deploy
+   ↓
+Monitor Performance
+```
+
+## 81. Final Short Summary
+
+### Linear Regression
+
+``` text
+ŷ = mx + c
+```
+
+### Multiple Linear Regression
+
+``` text
+ŷ = b0 + b1x1 + b2x2 + ... + bnxn
+```
+
+### Normal Equation
+
+``` text
+β = (XᵀX)⁻¹XᵀY
+```
+
+### Gradient Descent
+
+``` text
+θ = θ - α∇J(θ)
+```
+
+### Regularization
+
+``` text
+Ridge
+→ L2
+
+Lasso
+→ L1
+
+ElasticNet
+→ L1 + L2
+```
+
+### Main Evaluation Metrics
+
+``` text
+MAE
+MSE
+RMSE
+R²
+Adjusted R²
+MAPE
+MSLE
+```
+
+### Robust Regression
+
+``` text
+HuberRegressor
+RANSACRegressor
+TheilSenRegressor
+```
+
+### Optimization / Online Learning
+
+``` text
+SGDRegressor
+PassiveAggressiveRegressor
+```
+
+### Generalized Linear Models
+
+``` text
+PoissonRegressor
+GammaRegressor
+TweedieRegressor
+```
+
+### Advanced Concepts
+
+``` text
+Cross Validation
+Regularization
+Hyperparameter Tuning
+Feature Scaling
+Polynomial Regression
+Multicollinearity
+VIF
+Residual Analysis
+Outlier Handling
+Data Leakage
+Pipeline
+Model Selection
+Model Saving
+Model Deployment
+```
+
+**Final Note:**
+
+Linear Regression is one of the fundamental algorithms in Machine
+Learning. Understanding its mathematical foundation, assumptions,
+evaluation metrics, regularization methods and practical implementation
+is important before moving to more advanced Machine Learning algorithms.
+
 ---
 
-# PART 8: IMPORTANT INTERVIEW QUESTIONS AND ANSWERS
+# PART 8: ADDITIONAL STEP-BY-STEP NUMERICAL SOLUTIONS
+
+## 1. Covariance–Variance Method
+Given X=[1000,1500,2000], Y=[200,300,400].
+
+X̄=(1000+1500+2000)/3=1500
+Ȳ=(200+300+400)/3=300
+
+Deviations:
+(−500,−100), (0,0), (500,100)
+
+Σ(x−X̄)(y−Ȳ)=50,000+0+50,000=100,000
+Σ(x−X̄)²=250,000+0+250,000=500,000
+
+Using population covariance/variance (both divide by n):
+Cov(X,Y)=100,000/3=33,333.333
+Var(X)=500,000/3=166,666.667
+
+b=Cov/Var=33,333.333/166,666.667=**0.2**
+a=Ȳ−bX̄=300−0.2×1500=**0**
+Line: **Ŷ=0.2X**. For X=2500, Ŷ=500.
+
+## 2. Adjusted R² Numerical Example
+Adjusted R² = 1 − (1−R²)(n−1)/(n−p−1).
+For n=10 observations, p=2 predictors, R²=0.80:
+Adjusted R²=1−(1−0.80)×9/(10−2−1)
+=1−0.20×9/7=1−0.257143=**0.742857**.
+
+## 3. MAPE and MSLE
+**MAPE example:** actual=[100,200], predicted=[90,220].
+Absolute percentage errors:
+|100−90|/100×100=10%
+|200−220|/200×100=10%
+MAPE=(10%+10%)/2=**10%**.
+Caution: MAPE is undefined when an actual value is zero and unstable near zero.
+
+**MSLE example:** actual=[1,3], predicted=[2,2].
+MSLE = mean[(ln(1+y)−ln(1+ŷ))²]
+= {[ln2−ln3]²+[ln4−ln3]²}/2
+≈ [0.164402+0.082761]/2
+≈ **0.123582**.
+
+## 4. Gradient Descent — One Full Numerical Update
+Fit ŷ=b₀+b₁x using points (1,2),(2,3). Start b₀=0, b₁=0, learning rate α=0.1.
+Use J=(1/2m)Σ(ŷ−y)², so:
+∂J/∂b₀=(1/m)Σ(ŷ−y)
+∂J/∂b₁=(1/m)Σ(ŷ−y)x
+
+At start, predictions=[0,0]; errors (ŷ−y)=[−2,−3].
+m=2.
+Gradient b₀=[−2+(−3)]/2=**−2.5**.
+Gradient b₁=[(−2×1)+(−3×2)]/2=(−2−6)/2=**−4**.
+
+Update:
+b₀(new)=0−0.1(−2.5)=**0.25**
+b₁(new)=0−0.1(−4)=**0.40**
+
+New predictions:
+x=1: ŷ=0.25+0.40=0.65
+x=2: ŷ=0.25+0.80=1.05
+
+New errors (ŷ−y)=[−1.35,−1.95].
+New cost J=(1/(2×2))[(−1.35)²+(−1.95)²]
+=(1/4)(1.8225+3.8025)=**1.40625**.
+Initial cost=(1/4)(4+9)=3.25, so this update reduced the cost.
+
+## 5. Feature Scaling — Standardization and Min-Max
+Data x=[10,20,30]. Mean μ=(10+20+30)/3=20.
+Population standard deviation σ=√[((10−20)²+(20−20)²+(30−20)²)/3]
+=√(200/3)=8.164966.
+z=(x−μ)/σ:
+10 → −10/8.164966=**−1.2247**
+20 → **0**
+30 → **1.2247**
+
+Min-Max:
+xscaled=(x−xmin)/(xmax−xmin), xmin=10, xmax=30.
+10→0/20=**0**
+20→10/20=**0.5**
+30→20/20=**1**.
+
+## 6. Polynomial Regression — Fit a Quadratic
+Given points (x,y)=(0,1),(1,2),(2,5). Fit y=b₀+b₁x+b₂x².
+
+Create features [1,x,x²]. Normal equations:
+Σ1=3; Σx=3; Σx²=5; Σx³=9; Σx⁴=17
+Σy=8; Σxy=12; Σx²y=22
+
+Thus:
+3b₀+3b₁+5b₂=8 ...(1)
+3b₀+5b₁+9b₂=12 ...(2)
+5b₀+9b₁+17b₂=22 ...(3)
+
+(2)−(1): 2b₁+4b₂=4 → b₁+2b₂=2 ...(A)
+(3)−(1): 2b₀+6b₁+12b₂=14 → b₀+3b₁+6b₂=7 ...(B)
+From (1), b₀+b₁+(5/3)b₂=8/3.
+Using A: b₁=2−2b₂.
+Substitute in (1): 3b₀+3(2−2b₂)+5b₂=8 → 3b₀−b₂=2.
+Using (B): b₀+3(2−2b₂)+6b₂=7 → b₀=1.
+Then 3(1)−b₂=2 → b₂=1; b₁=0.
+**Fitted polynomial:** ŷ=1+x².
+Check: x=0→1; x=1→2; x=2→5.
+
+## 7. Ridge Regression — Simple Numeric Example
+For a one-feature regression through the origin with x=[1,2], y=[1,2], Ridge objective:
+J=Σ(y−bx)²+λb², λ=1.
+Differentiate: −2Σx(y−bx)+2λb=0
+⇒ b(Σx²+λ)=Σxy
+Σx²=1+4=5; Σxy=1+4=5.
+b=5/(5+1)=**0.833333**.
+Without penalty, b=5/5=1. Ridge shrinks the coefficient toward zero.
+(Intercept is omitted in this tiny illustration; standard implementations generally do not penalize the intercept.)
+
+## 8. Lasso — Simple Numeric Example (soft threshold)
+For centered one-feature data and objective J=(1/2)Σ(y−bx)²+λ|b|, let Σx²=5, Σxy=5, λ=1.
+The unpenalized coefficient is z=Σxy/Σx²=1.
+For this one-dimensional case, Lasso solution is soft-thresholded:
+b=sign(z)×max(|z|−λ/Σx²,0)
+=1×max(1−1/5,0)=**0.8**.
+If λ=6: b=max(1−6/5,0)=**0**; the feature coefficient becomes zero.
+
+## 9. ElasticNet — Numerical Objective Example
+ElasticNet combines L1 and L2 penalties. For a one-feature centered problem, use:
+J=(1/2)Σ(y−bx)² + λ[ r|b| + (1−r)b²/2 ].
+Let Σx²=5, Σxy=5, λ=1, r=0.5.
+For positive b, derivative gives:
+−Σxy + bΣx² + λr + λ(1−r)b=0
+b(5+0.5)=5−0.5
+b=4.5/5.5=**0.818182**.
+This example illustrates the combined shrinkage; software conventions may scale the loss/penalty differently.
+
+## 10. VIF — Variance Inflation Factor
+Suppose predictor X₁ is regressed on all other predictors and that auxiliary regression has R₁²=0.80.
+VIF₁=1/(1−R₁²)=1/(1−0.80)=1/0.20=**5**.
+Meaning: the estimated coefficient variance is inflated by a factor of 5 relative to an orthogonal-predictor situation, under the usual VIF interpretation.
+
+## 11. Five-Fold Cross-Validation — Mean Score
+Suppose five validation R² scores are [0.80, 0.82, 0.78, 0.84, 0.81].
+Mean CV score=(0.80+0.82+0.78+0.84+0.81)/5
+=4.05/5=**0.81**.
+The fold scores show variation; report mean and spread rather than only the best fold.
+
+## 12. Robust Regression — Huber Loss Numerical Example
+Huber loss with threshold δ=1:
+Lδ(e)=0.5e² if |e|≤1; otherwise δ(|e|−0.5δ).
+For residuals e=[0.5,2,−3]:
+e=0.5: loss=0.5×0.5²=**0.125**
+e=2: loss=1×(2−0.5)=**1.5**
+e=−3: loss=1×(3−0.5)=**2.5**
+Total Huber loss=0.125+1.5+2.5=**4.125**.
+Large residuals grow linearly rather than quadratically.
+
+## 13. RANSAC — Tiny Consensus Example
+Suppose a fitted candidate line is ŷ=2x+1 and inlier tolerance is 1.5.
+Data points: (1,3), (2,5), (3,7), (4,20).
+Predictions at x=1,2,3,4 are 3,5,7,9.
+Absolute residuals are 0,0,0,11.
+With tolerance 1.5, first three points are inliers; last is an outlier.
+Consensus set size=**3**. RANSAC would prefer a candidate supported by a large consensus set, subject to its sampling procedure.
+
+## 14. Theil–Sen — Median of Pairwise Slopes
+Data: (1,2), (2,3), (3,5).
+Pairwise slopes:
+Between points 1&2: (3−2)/(2−1)=1
+1&3: (5−2)/(3−1)=1.5
+2&3: (5−3)/(3−2)=2
+Median slope=(1+1.5+2)/3=**1.5**.
+Intercept is median of (yᵢ−1.5xᵢ):
+for three points: 0.5, 0, 0.5 → median=**0.5**.
+Theil–Sen line: **ŷ=0.5+1.5x**.
+
+## 15. SGD — One Stochastic Update
+Use one sample (x=2,y=5), model ŷ=bx, start b=0, learning rate α=0.1.
+Squared-error loss for one sample: L=0.5(ŷ−y)².
+Gradient dL/db=(ŷ−y)x.
+At b=0: ŷ=0; gradient=(0−5)×2=−10.
+Update bnew=0−0.1(−10)=**1**.
+New prediction at x=2 is ŷ=1×2=**2**. Further updates/epochs continue learning.
+
+
+# PART 9: IMPORTANT INTERVIEW QUESTIONS AND ANSWERS
 
 ## Q1. What is Regression?
 
@@ -3255,376 +3628,3 @@ Investigate:
 -   Data quality.
 
 ------------------------------------------------------------------------
-
-# PART 9: QUICK REVISION
-
-## 78. Important Formulas
-
-  Concept                      Formula
-  ---------------------------- --------------------------------------
-  Simple Linear Regression     ŷ = mx + c
-  Multiple Linear Regression   ŷ = b0 + b1x1 + ... + bnxn
-  Slope                        m = Σ\[(xi-x̄)(yi-ȳ)\] / Σ\[(xi-x̄)²\]
-  Intercept                    c = ȳ - mx̄
-  Residual                     e = y - ŷ
-  Squared Error                (y - ŷ)²
-  SSE                          Σ(y - ŷ)²
-  MSE                          Σ(y - ŷ)² / n
-  MAE                          Σ\|y - ŷ\| / n
-  RMSE                         √MSE
-  R²                           1 - (SSres / SStot)
-  Normal Equation              β = (XᵀX)⁻¹XᵀY
-  Gradient Descent             θ := θ - α∇J(θ)
-  Standardization              z = (x - μ) / σ
-  Min-Max Scaling              (x - xmin) / (xmax - xmin)
-  VIF                          1 / (1 - Rj²)
-
-## 79. Quick Revision Table
-
-  Topic                 Remember
-  --------------------- ----------------------------------------
-  Regression            Predict numerical target values
-  Linear Regression     ŷ = mx + c
-  Multiple Regression   Uses two or more features
-  Slope                 Rate of change
-  Intercept             Predicted Y when all X values are zero
-  Residual              Actual - Predicted
-  MAE                   Average absolute error
-  MSE                   Average squared error
-  RMSE                  Square root of MSE
-  R²                    Performance relative to mean baseline
-  Adjusted R²           R² adjusted for predictors
-  Ridge                 L2
-  Lasso                 L1
-  ElasticNet            L1 + L2
-  Gradient Descent      Iterative optimization
-  Normal Equation       OLS coefficient solution
-  Cross Validation      Multiple validation splits
-  Huber                 Robust to large residuals
-  RANSAC                Consensus-based robust regression
-  Theil-Sen             Robust regression
-  SGD                   Stochastic optimization
-  Passive Aggressive    Online learning
-  Quantile              Conditional quantile
-  Poisson               Count-type target
-  Gamma                 Positive continuous target
-  Tweedie               Certain non-negative distributions
-  VIF                   Multicollinearity diagnostic
-  Pipeline              Preprocessing + model
-  GridSearchCV          Hyperparameter search
-  RandomizedSearchCV    Random hyperparameter search
-
-## 80. Complete Machine Learning Workflow
-
-``` text
-Dataset
-   ↓
-Exploratory Data Analysis (EDA)
-   ↓
-Data Cleaning
-   ↓
-Feature Engineering
-   ↓
-Train-Test Split
-   ↓
-Preprocessing
-   ↓
-Model Training
-   ↓
-Prediction
-   ↓
-Evaluation
-   ↓
-Cross Validation
-   ↓
-Hyperparameter Tuning
-   ↓
-Final Model
-   ↓
-Save Model
-   ↓
-Deploy
-   ↓
-Monitor Performance
-```
-
-## 81. Final Short Summary
-
-### Linear Regression
-
-``` text
-ŷ = mx + c
-```
-
-### Multiple Linear Regression
-
-``` text
-ŷ = b0 + b1x1 + b2x2 + ... + bnxn
-```
-
-### Normal Equation
-
-``` text
-β = (XᵀX)⁻¹XᵀY
-```
-
-### Gradient Descent
-
-``` text
-θ = θ - α∇J(θ)
-```
-
-### Regularization
-
-``` text
-Ridge
-→ L2
-
-Lasso
-→ L1
-
-ElasticNet
-→ L1 + L2
-```
-
-### Main Evaluation Metrics
-
-``` text
-MAE
-MSE
-RMSE
-R²
-Adjusted R²
-MAPE
-MSLE
-```
-
-### Robust Regression
-
-``` text
-HuberRegressor
-RANSACRegressor
-TheilSenRegressor
-```
-
-### Optimization / Online Learning
-
-``` text
-SGDRegressor
-PassiveAggressiveRegressor
-```
-
-### Generalized Linear Models
-
-``` text
-PoissonRegressor
-GammaRegressor
-TweedieRegressor
-```
-
-### Advanced Concepts
-
-``` text
-Cross Validation
-Regularization
-Hyperparameter Tuning
-Feature Scaling
-Polynomial Regression
-Multicollinearity
-VIF
-Residual Analysis
-Outlier Handling
-Data Leakage
-Pipeline
-Model Selection
-Model Saving
-Model Deployment
-```
-
-**Final Note:**
-
-Linear Regression is one of the fundamental algorithms in Machine
-Learning. Understanding its mathematical foundation, assumptions,
-evaluation metrics, regularization methods and practical implementation
-is important before moving to more advanced Machine Learning algorithms.
-
----
-
-# PART 10: ADDITIONAL STEP-BY-STEP NUMERICAL SOLUTIONS
-
-## 1. Covariance–Variance Method
-Given X=[1000,1500,2000], Y=[200,300,400].
-
-X̄=(1000+1500+2000)/3=1500
-Ȳ=(200+300+400)/3=300
-
-Deviations:
-(−500,−100), (0,0), (500,100)
-
-Σ(x−X̄)(y−Ȳ)=50,000+0+50,000=100,000
-Σ(x−X̄)²=250,000+0+250,000=500,000
-
-Using population covariance/variance (both divide by n):
-Cov(X,Y)=100,000/3=33,333.333
-Var(X)=500,000/3=166,666.667
-
-b=Cov/Var=33,333.333/166,666.667=**0.2**
-a=Ȳ−bX̄=300−0.2×1500=**0**
-Line: **Ŷ=0.2X**. For X=2500, Ŷ=500.
-
-## 2. Adjusted R² Numerical Example
-Adjusted R² = 1 − (1−R²)(n−1)/(n−p−1).
-For n=10 observations, p=2 predictors, R²=0.80:
-Adjusted R²=1−(1−0.80)×9/(10−2−1)
-=1−0.20×9/7=1−0.257143=**0.742857**.
-
-## 3. MAPE and MSLE
-**MAPE example:** actual=[100,200], predicted=[90,220].
-Absolute percentage errors:
-|100−90|/100×100=10%
-|200−220|/200×100=10%
-MAPE=(10%+10%)/2=**10%**.
-Caution: MAPE is undefined when an actual value is zero and unstable near zero.
-
-**MSLE example:** actual=[1,3], predicted=[2,2].
-MSLE = mean[(ln(1+y)−ln(1+ŷ))²]
-= {[ln2−ln3]²+[ln4−ln3]²}/2
-≈ [0.164402+0.082761]/2
-≈ **0.123582**.
-
-## 4. Gradient Descent — One Full Numerical Update
-Fit ŷ=b₀+b₁x using points (1,2),(2,3). Start b₀=0, b₁=0, learning rate α=0.1.
-Use J=(1/2m)Σ(ŷ−y)², so:
-∂J/∂b₀=(1/m)Σ(ŷ−y)
-∂J/∂b₁=(1/m)Σ(ŷ−y)x
-
-At start, predictions=[0,0]; errors (ŷ−y)=[−2,−3].
-m=2.
-Gradient b₀=[−2+(−3)]/2=**−2.5**.
-Gradient b₁=[(−2×1)+(−3×2)]/2=(−2−6)/2=**−4**.
-
-Update:
-b₀(new)=0−0.1(−2.5)=**0.25**
-b₁(new)=0−0.1(−4)=**0.40**
-
-New predictions:
-x=1: ŷ=0.25+0.40=0.65
-x=2: ŷ=0.25+0.80=1.05
-
-New errors (ŷ−y)=[−1.35,−1.95].
-New cost J=(1/(2×2))[(−1.35)²+(−1.95)²]
-=(1/4)(1.8225+3.8025)=**1.40625**.
-Initial cost=(1/4)(4+9)=3.25, so this update reduced the cost.
-
-## 5. Feature Scaling — Standardization and Min-Max
-Data x=[10,20,30]. Mean μ=(10+20+30)/3=20.
-Population standard deviation σ=√[((10−20)²+(20−20)²+(30−20)²)/3]
-=√(200/3)=8.164966.
-z=(x−μ)/σ:
-10 → −10/8.164966=**−1.2247**
-20 → **0**
-30 → **1.2247**
-
-Min-Max:
-xscaled=(x−xmin)/(xmax−xmin), xmin=10, xmax=30.
-10→0/20=**0**
-20→10/20=**0.5**
-30→20/20=**1**.
-
-## 6. Polynomial Regression — Fit a Quadratic
-Given points (x,y)=(0,1),(1,2),(2,5). Fit y=b₀+b₁x+b₂x².
-
-Create features [1,x,x²]. Normal equations:
-Σ1=3; Σx=3; Σx²=5; Σx³=9; Σx⁴=17
-Σy=8; Σxy=12; Σx²y=22
-
-Thus:
-3b₀+3b₁+5b₂=8 ...(1)
-3b₀+5b₁+9b₂=12 ...(2)
-5b₀+9b₁+17b₂=22 ...(3)
-
-(2)−(1): 2b₁+4b₂=4 → b₁+2b₂=2 ...(A)
-(3)−(1): 2b₀+6b₁+12b₂=14 → b₀+3b₁+6b₂=7 ...(B)
-From (1), b₀+b₁+(5/3)b₂=8/3.
-Using A: b₁=2−2b₂.
-Substitute in (1): 3b₀+3(2−2b₂)+5b₂=8 → 3b₀−b₂=2.
-Using (B): b₀+3(2−2b₂)+6b₂=7 → b₀=1.
-Then 3(1)−b₂=2 → b₂=1; b₁=0.
-**Fitted polynomial:** ŷ=1+x².
-Check: x=0→1; x=1→2; x=2→5.
-
-## 7. Ridge Regression — Simple Numeric Example
-For a one-feature regression through the origin with x=[1,2], y=[1,2], Ridge objective:
-J=Σ(y−bx)²+λb², λ=1.
-Differentiate: −2Σx(y−bx)+2λb=0
-⇒ b(Σx²+λ)=Σxy
-Σx²=1+4=5; Σxy=1+4=5.
-b=5/(5+1)=**0.833333**.
-Without penalty, b=5/5=1. Ridge shrinks the coefficient toward zero.
-(Intercept is omitted in this tiny illustration; standard implementations generally do not penalize the intercept.)
-
-## 8. Lasso — Simple Numeric Example (soft threshold)
-For centered one-feature data and objective J=(1/2)Σ(y−bx)²+λ|b|, let Σx²=5, Σxy=5, λ=1.
-The unpenalized coefficient is z=Σxy/Σx²=1.
-For this one-dimensional case, Lasso solution is soft-thresholded:
-b=sign(z)×max(|z|−λ/Σx²,0)
-=1×max(1−1/5,0)=**0.8**.
-If λ=6: b=max(1−6/5,0)=**0**; the feature coefficient becomes zero.
-
-## 9. ElasticNet — Numerical Objective Example
-ElasticNet combines L1 and L2 penalties. For a one-feature centered problem, use:
-J=(1/2)Σ(y−bx)² + λ[ r|b| + (1−r)b²/2 ].
-Let Σx²=5, Σxy=5, λ=1, r=0.5.
-For positive b, derivative gives:
-−Σxy + bΣx² + λr + λ(1−r)b=0
-b(5+0.5)=5−0.5
-b=4.5/5.5=**0.818182**.
-This example illustrates the combined shrinkage; software conventions may scale the loss/penalty differently.
-
-## 10. VIF — Variance Inflation Factor
-Suppose predictor X₁ is regressed on all other predictors and that auxiliary regression has R₁²=0.80.
-VIF₁=1/(1−R₁²)=1/(1−0.80)=1/0.20=**5**.
-Meaning: the estimated coefficient variance is inflated by a factor of 5 relative to an orthogonal-predictor situation, under the usual VIF interpretation.
-
-## 11. Five-Fold Cross-Validation — Mean Score
-Suppose five validation R² scores are [0.80, 0.82, 0.78, 0.84, 0.81].
-Mean CV score=(0.80+0.82+0.78+0.84+0.81)/5
-=4.05/5=**0.81**.
-The fold scores show variation; report mean and spread rather than only the best fold.
-
-## 12. Robust Regression — Huber Loss Numerical Example
-Huber loss with threshold δ=1:
-Lδ(e)=0.5e² if |e|≤1; otherwise δ(|e|−0.5δ).
-For residuals e=[0.5,2,−3]:
-e=0.5: loss=0.5×0.5²=**0.125**
-e=2: loss=1×(2−0.5)=**1.5**
-e=−3: loss=1×(3−0.5)=**2.5**
-Total Huber loss=0.125+1.5+2.5=**4.125**.
-Large residuals grow linearly rather than quadratically.
-
-## 13. RANSAC — Tiny Consensus Example
-Suppose a fitted candidate line is ŷ=2x+1 and inlier tolerance is 1.5.
-Data points: (1,3), (2,5), (3,7), (4,20).
-Predictions at x=1,2,3,4 are 3,5,7,9.
-Absolute residuals are 0,0,0,11.
-With tolerance 1.5, first three points are inliers; last is an outlier.
-Consensus set size=**3**. RANSAC would prefer a candidate supported by a large consensus set, subject to its sampling procedure.
-
-## 14. Theil–Sen — Median of Pairwise Slopes
-Data: (1,2), (2,3), (3,5).
-Pairwise slopes:
-Between points 1&2: (3−2)/(2−1)=1
-1&3: (5−2)/(3−1)=1.5
-2&3: (5−3)/(3−2)=2
-Median slope=(1+1.5+2)/3=**1.5**.
-Intercept is median of (yᵢ−1.5xᵢ):
-for three points: 0.5, 0, 0.5 → median=**0.5**.
-Theil–Sen line: **ŷ=0.5+1.5x**.
-
-## 15. SGD — One Stochastic Update
-Use one sample (x=2,y=5), model ŷ=bx, start b=0, learning rate α=0.1.
-Squared-error loss for one sample: L=0.5(ŷ−y)².
-Gradient dL/db=(ŷ−y)x.
-At b=0: ŷ=0; gradient=(0−5)×2=−10.
-Update bnew=0−0.1(−10)=**1**.
-New prediction at x=2 is ŷ=1×2=**2**. Further updates/epochs continue learning.
