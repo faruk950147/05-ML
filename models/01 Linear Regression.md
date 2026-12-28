@@ -418,14 +418,7 @@ Prediction: 500.0
 ```
 
 # PART 2: WORKED REGRESSION ANALYSIS
-
 ---
-
-# 1. SIMPLE LINEAR REGRESSION (Y ON X)
-
-## Question
-
-Calculate the regression coefficient and obtain the line of regression for the following data.
 
 ## Data Table
 
@@ -1813,7 +1806,7 @@ b0 <- b0 - α(∂J/∂b0)
 b1 <- b1 - α(∂J/∂b1)
 b2 <- b2 - α(∂J/∂b2)
 
-## 35. Multiple Regression Coefficients in Matrix Form
+## 34. Multiple Regression Coefficients in Matrix Form
 
 (Note: β0, β1, β2 and X' correspond to the same regression parameters and transpose notation as b0, b1, b2 and X'.)
 
@@ -1880,7 +1873,7 @@ Y = 17.1765 + 2.9608X1 - 1.1176X2
 
 # PART 5: PYTHON IMPLEMENTATION
 
-## 36. Python Implementation from Scratch
+## 35. Python Implementation from Scratch
 
 ``` python
 import numpy as np
@@ -1937,7 +1930,7 @@ Size Coefficient: 250
 Predicted Price: 375000
 ```
 
-## 37. Python Implementation Using Scikit-Learn
+## 36. Python Implementation Using Scikit-Learn
 
 Scikit-Learn provides a ready-made LinearRegression model.
 
@@ -2029,7 +2022,7 @@ performance on unseen observations.
 
 # PART 6: INTERMEDIATE LEVEL
 
-## 38. Vector Form
+## 37. Vector Form
 
 Multiple Linear Regression can be represented using matrix notation.
 
