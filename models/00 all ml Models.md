@@ -1,4 +1,82 @@
-MACHINE LEARNING ALGORITHMS – MATHEMATICAL FORMULAS
+# Types of Machine Learning (ML)
+
+Machine Learning (ML) is mainly divided into four types:
+
+## 1. Supervised Learning
+Supervised Learning is a type of Machine Learning where a model is trained using labeled data. It learns from input data and its correct output to make predictions on new data.
+
+**Example:** Predicting house prices using house size, age, and location.
+
+**Main Tasks:**
+- Classification
+- Regression
+
+**Algorithms:**
+- Linear Regression
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- Support Vector Machine (SVM)
+- K-Nearest Neighbors (KNN)
+
+## 2. Unsupervised Learning
+Unsupervised Learning is a type of Machine Learning where a model is trained using unlabeled data. It finds hidden patterns, relationships, and groups in the data without predefined outputs.
+
+**Example:** Grouping customers based on their shopping behavior.
+
+**Main Tasks:**
+- Clustering
+- Association
+- Dimensionality Reduction
+
+**Algorithms:**
+- K-Means Clustering
+- Hierarchical Clustering
+- DBSCAN
+- Apriori Algorithm
+- Principal Component Analysis (PCA)
+
+## 3. Semi-Supervised Learning
+Semi-Supervised Learning is a type of Machine Learning where a model is trained using a small amount of labeled data and a large amount of unlabeled data.
+
+**Example:** Training an image recognition model using a few labeled images and thousands of unlabeled images.
+
+**Uses:**
+- Image Classification
+- Speech Recognition
+- Medical Image Analysis
+
+## 4. Reinforcement Learning
+Reinforcement Learning is a type of Machine Learning where an agent learns by interacting with an environment. It takes actions and receives rewards or penalties to improve its performance.
+
+**Example:** Training a robot to walk or teaching an AI to play chess.
+
+**Main Elements:**
+- Agent
+- Environment
+- Action
+- Reward
+- Policy
+
+**Algorithms:**
+- Q-Learning
+- Deep Q-Network (DQN)
+- SARSA
+- Policy Gradient
+
+## Short Summary
+
+| Type                     | Learning Method                 | Example                |
+|--------------------------|---------------------------------|------------------------|
+| Supervised Learning      | Labeled Data                    | House Price Prediction |
+| Unsupervised Learning    | Unlabeled Data                  | Customer Grouping      |
+| Semi-Supervised Learning | Both Labeled and Unlabeled Data | Image Recognition      |
+| Reinforcement Learning   | Reward and Penalty              | Game Playing           |
+
+**Note:** The four main types of Machine Learning are Supervised Learning, Unsupervised Learning, Semi-Supervised Learning, and Reinforcement Learning.
+
+
+ LEARNING ALGORITHMS – MATHEMATICAL FORMULAS
 
 1. SUPERVISED LEARNING
 
