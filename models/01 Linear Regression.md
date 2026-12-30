@@ -1696,17 +1696,17 @@ b2 <- b2 - α(∂J/∂b2)
 
  Y     X1     X2 
 ----  ------ ------
-9	    1	  10
-10	    3	  14
-13	    4	  15
-14	    6	  18
-16	    7	  20
+9      1      10
+10     3      14
+13     4      15
+14     6      18
+16     7      20
 
 Model: Y = β0 + β1X1 + β2X2
 
 Formula: β = (X'X)^(-1) X'Y
 
-## Steps 1-3: Matrices and Products
+STEP 1: CONSTRUCT MATRICES
 
 X =
 [1  1  10]
@@ -1715,6 +1715,11 @@ X =
 [1  6  18]
 [1  7  20]
 
+X' =
+[1   1   1   1   1]
+[1   3   4   6   7]
+[10  14  15  18  20]
+
 Y =
 [9 ]
 [10]
@@ -1722,36 +1727,126 @@ Y =
 [14]
 [16]
 
+STEP 2: CALCULATE X'X
+
+X'X =
+[1   1   1   1   1]      [1  1  10]
+[1   3   4   6   7]  ×   [1  3  14]
+[10  14  15  18  20]     [1  4  15]
+                         [1  6  18]
+                         [1  7  20]
+
+Multiply Row × Column:
+- (1,1) Element: (1×1) + (1×1) + (1×1) + (1×1) + (1×1) = 5
+- (1,2) Element: (1×1) + (1×3) + (1×4) + (1×6) + (1×7) = 21
+- (1,3) Element: (1×10) + (1×14) + (1×15) + (1×18) + (1×20) = 77
+- (2,1) Element: (1×1) + (3×1) + (4×1) + (6×1) + (7×1) = 21
+- (2,2) Element: (1×1) + (3×3) + (4×4) + (6×6) + (7×7) = 1 + 9 + 16 + 36 + 49 = 111
+- (2,3) Element: (1×10) + (3×14) + (4×15) + (6×18) + (7×20) = 10 + 42 + 60 + 108 + 140 = 360
+- (3,1) Element: (10×1) + (14×1) + (15×1) + (18×1) + (20×1) = 77
+- (3,2) Element: (10×1) + (14×3) + (15×4) + (18×6) + (20×7) = 10 + 42 + 60 + 108 + 140 = 360
+- (3,3) Element: (10×10) + (14×14) + (15×15) + (18×18) + (20×20) = 100 + 196 + 225 + 324 + 400 = 1245
+
+Final Answer:
 X'X =
 [5    21    77]
 [21   111   360]
 [77   360  1245]
 
+STEP 3: CALCULATE (X'X)^(-1)
+
+Determinant:
+det(X'X) = 5(111 × 1245 - 360 × 360) - 21(21 × 1245 - 360 × 77) + 77(21 × 360 - 111 × 77)
+         = 5(138195 - 129600) - 21(26145 - 27720) + 77(7560 - 8547)
+         = 5(8595) - 21(-1575) + 77(-987)
+         = 42975 + 33075 - 75999
+         = 51
+
+Cofactor & Adjugate Matrix (since X'X is symmetric, adj(X'X) = C):
+- C11 = +(111 × 1245 - 360 × 360) = 8595
+- C12 = -(21 × 1245 - 360 × 77) = -(-1575) = 1575
+- C13 = +(21 × 360 - 111 × 77) = -987
+- C21 = 1575
+- C22 = +(5 × 1245 - 77 × 77) = 6225 - 5929 = 296
+- C23 = -(5 × 360 - 21 × 77) = -(1800 - 1617) = -183
+- C31 = -987
+- C32 = -183
+- C33 = +(5 × 111 - 21 × 21) = 555 - 441 = 114
+
+Therefore,
+(X'X)^(-1) = (1/51) ×
+[8595    1575    -987]
+[1575     296    -183]
+[-987    -183     114]
+
+STEP 4: CALCULATE X'Y
+
+X'Y =
+[1   1   1   1   1]      [9 ]
+[1   3   4   6   7]  ×   [10]
+[10  14  15  18  20]     [13]
+                         [14]
+                         [16]
+
+- First Row:  (1×9) + (1×10) + (1×13) + (1×14) + (1×16) = 9 + 10 + 13 + 14 + 16 = 62
+- Second Row: (1×9) + (3×10) + (4×13) + (6×14) + (7×16) = 9 + 30 + 52 + 84 + 112 = 287
+- Third Row:  (10×9) + (14×10) + (15×13) + (18×14) + (20×16) = 90 + 140 + 195 + 252 + 320 = 997
+
+Therefore,
 X'Y =
 [62 ]
 [287]
 [997]
 
-## Steps 4-7: Determinant, Adjugate, and Inverse
+STEP 5: CALCULATE BETA (β)
 
-det(X'X) = 5(8595) - 21(-1575) + 77(-987) = 51
+β = (X'X)^(-1) X'Y = (1/51) ×
+[8595    1575    -987]      [62 ]
+[1575     296    -183]  ×   [287]
+[-987    -183     114]      [997]
 
-Using the adjugate form recorded in your notes:
+Matrix Multiplication:
+- First Row:  (8595 × 62) + (1575 × 287) + (-987 × 997) = 532890 + 452025 - 984039 = 876
+- Second Row: (1575 × 62) + (296 × 287) + (-183 × 997) = 97650 + 84952 - 182451 = 151
+- Third Row:  (-987 × 62) + (-183 × 287) + (114 × 997) = -61194 - 52521 + 113658 = -57
 
-(X'X)^(-1) ≈ (1/51) ×
-[8595    1575    -987]
-[1575     296    -183]
-[-987    -183     114]
+Therefore,
+β = (1/51) ×
+[876]
+[151]
+[-57]
 
-(Audit reminder: verify the (1,2) and (2,1) cofactor signs in your notes before an exam; for a symmetric 3×3 matrix, checkerboard signs can flip off-diagonal entries.)
-
-## Steps 8-10: Coefficients and Final Equation
-
+Now divide:
 β0 = 876 / 51 ≈ 17.1765
 β1 = 151 / 51 ≈ 2.9608
 β2 = -57 / 51 ≈ -1.1176
 
+STEP 6: FINAL COEFFICIENTS
+
+β0 (Intercept) = 17.1765
+β1 (Coefficient of X1) = 2.9608
+β2 (Coefficient of X2) = -1.1176
+
+STEP 7: FINAL REGRESSION EQUATION
+
+Formula: Y = β0 + β1X1 + β2X2
+Substitute the values: Y = 17.1765 + 2.9608X1 + (-1.1176)X2
+
+Final Answer:
 Y = 17.1765 + 2.9608X1 - 1.1176X2
+
+STEP 8: INTERPRETATION
+
+- Holding X2 constant, when X1 increases by 1 unit, the predicted value of Y increases by approximately 2.9608 units.
+- Holding X1 constant, when X2 increases by 1 unit, the predicted value of Y decreases by approximately 1.1176 units.
+
+CONCLUSION:
+
+The Ordinary Least Squares (OLS) method is used to estimate the multiple regression parameters by minimizing the sum of squared errors.
+
+The final regression equation is:
+Y = 17.1765 + 2.9608X1 - 1.1176X2
+
 
 # PART 4: PYTHON IMPLEMENTATION
 
