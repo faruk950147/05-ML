@@ -1,1118 +1,1099 @@
-# Types of Machine Learning (ML)
 
-Machine Learning (ML) is mainly divided into four types:
+MACHINE LEARNING – COMPLETE NOTES
 
-## 1. Supervised Learning
-Supervised Learning is a type of Machine Learning where a model is trained using labeled data. It learns from input data and its correct output to make predictions on new data.
+1. WHAT IS MACHINE LEARNING?
 
-**Example:** Predicting house prices using house size, age, and location.
+Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers to learn from data and make predictions or decisions without being explicitly programmed for every task.
 
-**Main Tasks:**
-- Classification
-- Regression
+Main Goal:
+Learn patterns from data and use those patterns to make predictions or decisions.
 
-**Algorithms:**
-- Linear Regression
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- Support Vector Machine (SVM)
-- K-Nearest Neighbors (KNN)
+TYPES OF MACHINE LEARNING
 
-## 2. Unsupervised Learning
-Unsupervised Learning is a type of Machine Learning where a model is trained using unlabeled data. It finds hidden patterns, relationships, and groups in the data without predefined outputs.
+1. Supervised Learning
+2. Unsupervised Learning
+3. Semi-Supervised Learning
+4. Reinforcement Learning
+5. Self-Supervised Learning
 
-**Example:** Grouping customers based on their shopping behavior.
+--------------------------------------------------
 
-**Main Tasks:**
-- Clustering
-- Association
-- Dimensionality Reduction
+2. SUPERVISED LEARNING
 
-**Algorithms:**
-- K-Means Clustering
-- Hierarchical Clustering
-- DBSCAN
-- Apriori Algorithm
-- Principal Component Analysis (PCA)
+Supervised Learning is a type of Machine Learning where a model learns from labeled data. Each training example contains input features and a known output (target).
 
-## 3. Semi-Supervised Learning
-Semi-Supervised Learning is a type of Machine Learning where a model is trained using a small amount of labeled data and a large amount of unlabeled data.
+Examples:
+- House Price Prediction
+- Salary Prediction
+- Email Spam Detection
+- Disease Prediction
 
-**Example:** Training an image recognition model using a few labeled images and thousands of unlabeled images.
+Main Types:
+1. Regression
+2. Classification
 
-**Uses:**
-- Image Classification
-- Speech Recognition
-- Medical Image Analysis
+2.1 REGRESSION
 
-## 4. Reinforcement Learning
-Reinforcement Learning is a type of Machine Learning where an agent learns by interacting with an environment. It takes actions and receives rewards or penalties to improve its performance.
+Regression is used to predict a continuous numerical value.
 
-**Example:** Training a robot to walk or teaching an AI to play chess.
+1. Simple Linear Regression
 
-**Main Elements:**
+Formula:
+y = b0 + b1x + ε
+
+Prediction:
+ŷ = b0 + b1x
+
+Where:
+y = Target / Output
+b0 = Intercept
+b1 = Coefficient / Slope
+x = Input Feature
+ε = Error Term
+
+2. Multiple Linear Regression
+
+Formula:
+y = b0 + b1x1 + b2x2 + ... + bnxn + ε
+
+Prediction:
+ŷ = b0 + b1x1 + b2x2 + ... + bnxn
+
+Where:
+y = Target Value
+b0 = Intercept
+x1, x2, ..., xn = Input Features
+b1, b2, ..., bn = Coefficients
+n = Total Number of Features
+ε = Error Term
+
+3. Polynomial Regression
+
+Formula:
+y = b0 + b1x + b2x² + ... + bnxⁿ + ε
+
+4. Ridge Regression (L2 Regularization)
+
+Formula:
+J(β) = Σ(yi - ŷi)² + λΣβj²
+
+5. Lasso Regression (L1 Regularization)
+
+Formula:
+J(β) = Σ(yi - ŷi)² + λΣ|βj|
+
+6. Elastic Net Regression
+
+Formula:
+J(β) = SSE + λ1Σ|βj| + λ2Σβj²
+
+7. Support Vector Regression (SVR)
+
+Objective:
+Minimize 1/2 ||w||² + CΣ(ξi + ξi*)
+
+Subject to:
+yi - (wᵀxi + b) ≤ ε + ξi
+(wᵀxi + b) - yi ≤ ε + ξi*
+ξi, ξi* ≥ 0
+
+8. Decision Tree Regression
+
+Prediction:
+ŷ = (1/N)Σyi
+
+9. Random Forest Regression
+
+Prediction:
+ŷ = (1/T)Σŷt
+
+10. Gradient Boosting Regression
+
+Formula:
+Fm(x) = Fm-1(x) + ηhm(x)
+
+11. XGBoost Regression
+
+Objective:
+Obj = Σl(yi, ŷi) + ΣΩ(fk)
+
+12. LightGBM Regression
+
+Objective:
+Obj = Σl(yi, ŷi) + ΣΩ(fk)
+
+13. CatBoost Regression
+
+Objective:
+Obj = Σl(yi, ŷi) + Regularization
+
+14. Bayesian Regression
+
+Bayes' Theorem:
+P(θ|D) = P(D|θ)P(θ) / P(D)
+
+15. Quantile Regression
+
+Pinball Loss:
+Lτ(y, ŷ) =
+τ(y - ŷ), if y ≥ ŷ
+(1 - τ)(ŷ - y), if y < ŷ
+
+16. Huber Regression
+
+Huber Loss:
+Lδ(r) = 1/2 r², if |r| ≤ δ
+Lδ(r) = δ(|r| - 1/2 δ), if |r| > δ
+
+--------------------------------------------------
+
+2.2 CLASSIFICATION
+
+Classification is used to predict a categorical class or label.
+
+Examples:
+- Spam or Not Spam
+- Disease or No Disease
+- Cat or Dog
+- Fraud or Not Fraud
+
+1. Logistic Regression
+
+Formula:
+P(y=1|x) = 1 / (1 + e⁻ᶻ)
+
+Where:
+z = b0 + b1x1 + ... + bnxn
+
+2. K-Nearest Neighbors (KNN)
+
+Euclidean Distance:
+d(x,y) = √Σ(xi - yi)²
+
+Classification:
+ŷ = Mode(y1, y2, ..., yK)
+
+Regression:
+ŷ = (1/K)Σyi
+
+3. Decision Tree Classification
+
+Entropy:
+H(S) = -Σpi log2(pi)
+
+Information Gain:
+IG = H(S) - Σ(|Sv|/|S|)H(Sv)
+
+4. Random Forest Classification
+
+Prediction:
+ŷ = Mode(ŷ1, ŷ2, ..., ŷT)
+
+5. Support Vector Machine (SVM)
+
+Hyperplane:
+wᵀx + b = 0
+
+Decision Function:
+ŷ = sign(wᵀx + b)
+
+Optimization:
+Minimize 1/2 ||w||²
+
+Subject to:
+yi(wᵀxi + b) ≥ 1
+
+6. Naive Bayes
+
+Formula:
+P(C|X) = P(X|C)P(C) / P(X)
+
+7. Gradient Boosting Classification
+
+Formula:
+Fm(x) = Fm-1(x) + ηhm(x)
+
+8. XGBoost Classification
+
+Objective:
+Obj = Σl(yi, ŷi) + ΣΩ(fk)
+
+9. LightGBM Classification
+
+An efficient gradient boosting algorithm used for classification.
+
+10. CatBoost Classification
+
+A gradient boosting algorithm that handles categorical features effectively.
+
+11. Linear Discriminant Analysis (LDA)
+
+Objective:
+J(w) = (wᵀSBw) / (wᵀSWw)
+
+12. Quadratic Discriminant Analysis (QDA)
+
+A probabilistic classification algorithm that assumes each class follows a Gaussian distribution with its own covariance matrix.
+
+13. Perceptron
+
+Formula:
+ŷ = sign(wᵀx + b)
+
+Weight Update:
+w = w + ηyx
+
+14. Passive-Aggressive Classifier
+
+Hinge Loss:
+L = max(0, 1 - y(wᵀx + b))
+
+15. Calibrated Classifier
+
+Platt Scaling:
+P(y=1|f) = 1 / (1 + e^(Af+B))
+
+--------------------------------------------------
+
+3. UNSUPERVISED LEARNING
+
+Unsupervised Learning is a type of Machine Learning where a model learns patterns from unlabeled data.
+
+Examples:
+- Customer Segmentation
+- Grouping Similar Documents
+- Anomaly Detection
+- Data Compression
+
+Main Types:
+1. Clustering
+2. Dimensionality Reduction
+3. Association Rule Learning
+4. Anomaly Detection
+
+3.1 CLUSTERING
+
+Clustering groups similar data points together based on their features.
+
+1. K-Means Clustering
+
+Objective:
+J = ΣΣ ||x - μi||²
+
+2. K-Medoids Clustering
+
+Objective:
+J = ΣΣ d(x, mi)
+
+3. Hierarchical Clustering
+
+Types:
+- Agglomerative Clustering
+- Divisive Clustering
+
+Linkage Methods:
+- Single Linkage
+- Complete Linkage
+- Average Linkage
+
+4. DBSCAN
+
+Neighborhood:
+Nε(p) = {q ∈ D : d(p,q) ≤ ε}
+
+Parameters:
+- Epsilon (ε)
+- MinPts
+
+5. Mean Shift Clustering
+
+Update:
+xnew = m(x)
+
+6. Gaussian Mixture Model (GMM)
+
+Formula:
+p(x) = Σπk N(x|μk, Σk)
+
+7. Spectral Clustering
+
+Graph Laplacian:
+L = D - W
+
+8. BIRCH
+
+Clustering Feature:
+CF = (N, LS, SS)
+
+9. Affinity Propagation
+
+Uses responsibility and availability messages to identify representative data points called exemplars.
+
+10. OPTICS
+
+Important Concepts:
+- Core Distance
+- Reachability Distance
+- Ordering of Data Points
+
+11. Fuzzy C-Means
+
+Objective:
+Jm = ΣΣ uijᵐ ||xi - cj||²
+
+--------------------------------------------------
+
+3.2 DIMENSIONALITY REDUCTION
+
+Dimensionality Reduction reduces the number of features while preserving important information.
+
+1. Principal Component Analysis (PCA)
+
+Covariance Matrix:
+C = (1/(n-1))XᵀX
+
+Eigenvalue Equation:
+Cv = λv
+
+2. Kernel PCA
+
+Kernel Function:
+K(xi,xj) = φ(xi)ᵀφ(xj)
+
+3. t-SNE
+
+KL Divergence:
+KL(P||Q) = Σpij log(pij/qij)
+
+4. UMAP
+
+A nonlinear dimensionality reduction technique used to preserve important data structures.
+
+5. Linear Discriminant Analysis (LDA)
+
+Objective:
+J(w) = (wᵀSBw) / (wᵀSWw)
+
+6. Independent Component Analysis (ICA)
+
+Model:
+X = AS
+
+7. Autoencoder
+
+Encoder:
+z = fθ(x)
+
+Decoder:
+x̂ = gφ(z)
+
+Loss:
+L = ||x - x̂||²
+
+8. Truncated SVD
+
+Formula:
+X = UΣVᵀ
+
+9. Factor Analysis
+
+Formula:
+X = ΛF + ε
+
+10. Isomap
+
+A nonlinear dimensionality reduction method that preserves geodesic distances.
+
+11. Locally Linear Embedding (LLE)
+
+Weight Constraint:
+Σj wij = 1
+
+12. Multidimensional Scaling (MDS)
+
+Preserves pairwise distances between data points in lower-dimensional space.
+
+13. Random Projection
+
+Formula:
+Y = XR
+
+--------------------------------------------------
+
+3.3 ASSOCIATION RULE LEARNING
+
+Association Rule Learning identifies relationships and patterns among items in datasets.
+
+1. Apriori Algorithm
+
+Support:
+Support(A) = Transactions containing A / Total Transactions
+
+Confidence:
+Confidence(A → B) = Support(A ∪ B) / Support(A)
+
+Lift:
+Lift(A → B) = Confidence(A → B) / Support(B)
+
+2. FP-Growth
+
+Uses an FP-Tree to find frequent itemsets without generating large numbers of candidate itemsets.
+
+3. Eclat
+
+Uses vertical transaction ID sets to discover frequent itemsets.
+
+--------------------------------------------------
+
+3.4 ANOMALY DETECTION
+
+Anomaly Detection identifies unusual data points that differ from normal patterns.
+
+1. Isolation Forest
+2. Local Outlier Factor (LOF)
+3. One-Class SVM
+4. Elliptic Envelope
+5. Autoencoder-Based Anomaly Detection
+
+Autoencoder Anomaly Score:
+AnomalyScore = ||x - x̂||²
+
+--------------------------------------------------
+
+4. SEMI-SUPERVISED LEARNING
+
+Semi-Supervised Learning uses a small amount of labeled data and a large amount of unlabeled data.
+
+1. Self-Training
+2. Co-Training
+3. Label Propagation
+4. Label Spreading
+5. Pseudo-Labeling
+6. Consistency Regularization
+7. MixMatch
+8. FixMatch
+
+--------------------------------------------------
+
+5. REINFORCEMENT LEARNING
+
+Reinforcement Learning is a type of Machine Learning where an agent learns by interacting with an environment and receiving rewards or penalties.
+
+Main Components:
 - Agent
 - Environment
+- State
 - Action
 - Reward
 - Policy
 
-**Algorithms:**
-- Q-Learning
-- Deep Q-Network (DQN)
-- SARSA
-- Policy Gradient
-
-## Short Summary
-
-| Type                     | Learning Method                 | Example                |
-|--------------------------|---------------------------------|------------------------|
-| Supervised Learning      | Labeled Data                    | House Price Prediction |
-| Unsupervised Learning    | Unlabeled Data                  | Customer Grouping      |
-| Semi-Supervised Learning | Both Labeled and Unlabeled Data | Image Recognition      |
-| Reinforcement Learning   | Reward and Penalty              | Game Playing           |
-
-**Note:** The four main types of Machine Learning are Supervised Learning, Unsupervised Learning, Semi-Supervised Learning, and Reinforcement Learning.
-
-
- LEARNING ALGORITHMS – MATHEMATICAL FORMULAS
-
-1. SUPERVISED LEARNING
-
-A. REGRESSION ALGORITHMS
-
-1. Simple Linear Regression
-ŷ = b₀ + b₁x
-b₁ = Σ(xᵢ - x̄)(yᵢ - ȳ) / Σ(xᵢ - x̄)²
-b₀ = ȳ - b₁x̄
-
-2. Multiple Linear Regression
-ŷ = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ
-β = (XᵀX)⁻¹XᵀY
-
-3. Polynomial Regression
-ŷ = b₀ + b₁x + b₂x² + ... + bₙxⁿ
-
-4. Ridge Regression (L2)
-J(β) = Σ(yᵢ - ŷᵢ)² + λΣβⱼ²
-
-5. Lasso Regression (L1)
-J(β) = Σ(yᵢ - ŷᵢ)² + λΣ|βⱼ|
-
-6. Elastic Net Regression
-J(β) = MSE + λ₁Σ|βⱼ| + λ₂Σβⱼ²
-
-7. Bayesian Linear Regression
-P(β|X,Y) ∝ P(Y|X,β)P(β)
-
-8. Decision Tree Regression
-MSE = (1/N)Σ(yᵢ - ȳ)²
-
-9. Random Forest Regression
-ŷ = (1/B)ΣTᵦ(x)
-
-10. Extra Trees Regression
-ŷ = (1/B)ΣTᵦ(x)
-
-11. Gradient Boosting Regression
-Fₘ(x) = Fₘ₋₁(x) + γₘhₘ(x)
-
-12. XGBoost Regression
-Obj = Σl(yᵢ, ŷᵢ) + ΣΩ(fₖ)
-Ω(f) = γT + (λ/2)Σwⱼ²
-
-13. LightGBM Regression
-Obj = ΣL(yᵢ, ŷᵢ) + Ω(f)
-
-14. CatBoost Regression
-F(x) = Σαₜhₜ(x)
-J = ΣL(yᵢ, F(xᵢ))
-
-15. Support Vector Regression (SVR)
-f(x) = wᵀx + b
-Minimize: (1/2)||w||² + CΣ(ξᵢ + ξᵢ*)
-
-16. K-Nearest Neighbors Regression
-ŷ = (1/K)Σyᵢ
-d(x,z) = √Σ(xⱼ-zⱼ)²
-
-17. AdaBoost Regression
-F(x) = Σαₜhₜ(x)
-
-18. Huber Regression
-Lδ(r) = ½r², if |r| ≤ δ
-Lδ(r) = δ(|r| - δ/2), otherwise
-
-19. Quantile Regression
-Minimize: Σρτ(yᵢ - xᵢᵀβ)
-ρτ(u) = u(τ - I(u < 0))
-
-20. Poisson Regression
-P(Y=y) = e⁻λλʸ/y!
-log(λ) = β₀ + β₁x₁ + ... + βₙxₙ
-
-
-B. CLASSIFICATION ALGORITHMS
-
-1. Logistic Regression
-P(Y=1|X) = 1/(1+e⁻ᶻ)
-z = b₀ + b₁x₁ + ... + bₙxₙ
-
-2. K-Nearest Neighbors (KNN)
-d(x,z) = √Σ(xⱼ-zⱼ)²
-ŷ = Mode(y₁,y₂,...,yₖ)
-
-3. Support Vector Machine (SVM)
-wᵀx + b = 0
-Minimize: ½||w||² + CΣξᵢ
-Constraint: yᵢ(wᵀxᵢ+b) ≥ 1-ξᵢ
-
-4. Decision Tree Classifier
-Gini = 1 - Σpᵢ²
-Entropy = -Σpᵢlog₂pᵢ
-
-5. Random Forest Classifier
-ŷ = Mode(T₁(x),T₂(x),...,Tᵦ(x))
-
-6. Extra Trees Classifier
-ŷ = Mode(T₁(x),T₂(x),...,Tᵦ(x))
-
-7. Naive Bayes
-P(C|X) = P(X|C)P(C)/P(X)
-
-8. Gaussian Naive Bayes
-P(x|C) = 1/√(2πσ²) × e^(-(x-μ)²/(2σ²))
-
-9. Multinomial Naive Bayes
-P(X|C) ∝ ΠP(xᵢ|C)^xᵢ
-
-10. Bernoulli Naive Bayes
-P(X|C) = Πpᵢ^xᵢ(1-pᵢ)^(1-xᵢ)
-
-11. Complement Naive Bayes
-P(xᵢ|C) = (Nᵢ,¬C + α)/(ΣⱼNⱼ,¬C + αn)
-
-12. AdaBoost Classifier
-F(x) = Σαₜhₜ(x)
-αₜ = ½ln((1-εₜ)/εₜ)
-
-13. Gradient Boosting Classifier
-Fₘ(x) = Fₘ₋₁(x) + γₘhₘ(x)
-
-14. XGBoost Classifier
-Obj = Σl(yᵢ, ŷᵢ) + ΣΩ(fₖ)
-
-15. LightGBM Classifier
-Obj = ΣL(yᵢ, ŷᵢ) + Ω(f)
-
-16. CatBoost Classifier
-P(Y=1|X) = 1/(1+e^(-F(x)))
-
-17. Linear Discriminant Analysis (LDA)
-δₖ(x) = xᵀΣ⁻¹μₖ - ½μₖᵀΣ⁻¹μₖ + log(πₖ)
-
-18. Quadratic Discriminant Analysis (QDA)
-δₖ(x) = -½log|Σₖ| - ½(x-μₖ)ᵀΣₖ⁻¹(x-μₖ) + log(πₖ)
-
-19. Perceptron
-ŷ = sign(wᵀx+b)
-w(new) = w(old) + ηyᵢxᵢ
-
-20. Passive Aggressive Classifier
-Lᵢ = max(0, 1-yᵢwᵀxᵢ)
-τᵢ = Lᵢ/||xᵢ||²
-
-21. SGD Classifier
-wₜ₊₁ = wₜ - η∇L(wₜ)
-
-22. Calibrated Classifier
-P(Y=1|X) = g(f(X))
-Platt Scaling: P = 1/(1+e^(Af(X)+B))
-
-
-2. UNSUPERVISED LEARNING
-
-A. CLUSTERING ALGORITHMS
-
-1. K-Means
-J = ΣₖΣ(xᵢ∈Cₖ)||xᵢ-μₖ||²
-
-2. K-Medoids
-J = ΣₖΣ(xᵢ∈Cₖ)d(xᵢ,mₖ)
-
-3. Hierarchical Clustering
-D(A,B) = min d(a,b)
-
-4. Agglomerative Clustering
-D(A,B) = min d(a,b)
-
-5. Divisive Clustering
-C → C₁ ∪ C₂
-
-6. DBSCAN
-Nε(p) = {q : d(p,q) ≤ ε}
-Core Point: |Nε(p)| ≥ MinPts
-
-7. HDBSCAN
-dₘᵣ(a,b) = max(coreₖ(a), coreₖ(b), d(a,b))
-
-8. OPTICS
-ReachabilityDistance(p,o) = max(CoreDistance(o), d(o,p))
-
-9. Mean Shift
-m(x) = [ΣK(x-xᵢ)xᵢ / ΣK(x-xᵢ)] - x
-
-10. Gaussian Mixture Model (GMM)
-P(x) = ΣπₖN(x|μₖ,Σₖ)
-
-11. Spectral Clustering
-L = D - A
-Lsym = I - D⁻¹/²AD⁻¹/²
-
-12. BIRCH
-CF = (N, LS, SS)
-Centroid = LS/N
-
-13. Affinity Propagation
-r(i,k) = s(i,k) - max[a(i,k')+s(i,k')]
-a(i,k) = min(0, r(k,k)+Σmax(0,r(i',k)))
-
-14. Fuzzy C-Means
-Jₘ = ΣᵢΣⱼuᵢⱼᵐ||xᵢ-cⱼ||²
-
-15. Self-Organizing Maps (SOM)
-wᵢ(t+1) = wᵢ(t) + η(t)h꜀ᵢ(t)[x-wᵢ(t)]
-
-
-B. DIMENSIONALITY REDUCTION
-
-1. PCA
-Cov(X) = (1/(n-1))(X-X̄)ᵀ(X-X̄)
-Cv = λv
-Z = XW
-
-2. Kernel PCA
-Kᵢⱼ = k(xᵢ,xⱼ)
-Kα = λα
-
-3. LDA
-J(W) = |WᵀSᴮW|/|WᵀSᵂW|
-
-4. t-SNE
-KL(P||Q) = ΣPᵢⱼlog(Pᵢⱼ/Qᵢⱼ)
-
-5. UMAP
-wᵢⱼ = exp(-max(0,d(xᵢ,xⱼ)-ρᵢ)/σᵢ)
-
-6. ICA
-X = AS
-S = WX
-
-7. Truncated SVD
-X ≈ UₖΣₖVₖᵀ
-
-8. Factor Analysis
-X = ΛF + ε
-
-9. NMF
-X ≈ WH
-Minimize: ||X-WH||², W,H ≥ 0
-
-10. Random Projection
-Y = XR
-
-11. Autoencoders
-z = fθ(x)
-x̂ = gφ(z)
-L = ||x-x̂||²
-
-12. Isomap
-Dᵢⱼ = GeodesicDistance(xᵢ,xⱼ)
-
-13. LLE
-Minimize: Σᵢ||xᵢ-ΣⱼWᵢⱼxⱼ||²
-
-
-C. ASSOCIATION RULE LEARNING
-
-1. Apriori
-Support(A) = Count(A)/N
-Confidence(A→B) = Support(A∪B)/Support(A)
-
-2. Eclat
-Support(X) = |T(X)|/N
-
-3. FP-Growth
-Support(X) = Count(X)/N
-
-4. Association Rule Mining
-Lift(A→B) = Support(A∪B)/(Support(A)Support(B))
-
-
-D. ANOMALY DETECTION
-
-1. Isolation Forest
-s(x,n) = 2^(-E(h(x))/c(n))
-
-2. Local Outlier Factor (LOF)
-LOFₖ(p) = Average(lrdₖ(o)/lrdₖ(p))
-
-3. One-Class SVM
-Minimize: ½||w||² + (1/(νn))Σξᵢ - ρ
-
-4. Elliptic Envelope
-D²(x) = (x-μ)ᵀΣ⁻¹(x-μ)
-
-5. DBSCAN-Based Anomaly Detection
-|Nε(p)| < MinPts
-
-6. Robust Covariance
-D²(x) = (x-μ̂)ᵀΣ̂⁻¹(x-μ̂)
-
-7. Autoencoder-Based Anomaly Detection
-Error(x) = ||x-x̂||²
-
-
-3. SEMI-SUPERVISED LEARNING
-
-1. Self-Training
-L = Lsupervised + λLpseudo
-
-2. Co-Training
-L = L₁ + L₂
-
-3. Label Propagation
-F(t+1) = SF(t)
-
-4. Label Spreading
-F(t+1) = αSF(t) + (1-α)Y
-
-5. Semi-Supervised SVM
-Minimize: ½||w||² + CΣLξᵢ + C*ΣUξⱼ
-
-6. Pseudo-Labeling
-ŷ = argmax P(c|x)
-
-7. Mean Teacher
-θ't = αθ't-1 + (1-α)θt
-
-8. MixMatch
-L = Lx + λuLu
-
-9. FixMatch
-L = Ls + λuLu
-
-10. FlexMatch
-L = Ls + λuLu
-
-11. Virtual Adversarial Training (VAT)
-r_adv = argmax D_KL(p(y|x)||p(y|x+r))
-
-12. Ladder Networks
-L = Lsupervised + λΣLdenoising(l)
-
-
-4. REINFORCEMENT LEARNING
-
-A. VALUE-BASED ALGORITHMS
+Return:
+Gt = Σγᵏ Rt+k+1
 
 1. Q-Learning
-Q(s,a) ← Q(s,a) + α[r + γmax Q(s',a') - Q(s,a)]
 
-2. DQN
-L(θ) = E[(r + γmax Q(s',a';θ⁻) - Q(s,a;θ))²]
+Update:
+Q(s,a) ← Q(s,a) + α[r + γ max Q(s',a') - Q(s,a)]
 
-3. Double DQN
-Y = r + γQ(s', argmax Q(s',a';θ); θ⁻)
+2. SARSA
 
-4. Dueling DQN
-Q(s,a) = V(s) + A(s,a) - Average(A(s,a'))
-
-5. SARSA
+Update:
 Q(s,a) ← Q(s,a) + α[r + γQ(s',a') - Q(s,a)]
 
-6. Expected SARSA
-Q(s,a) ← Q(s,a) + α[r + γΣπ(a'|s')Q(s',a') - Q(s,a)]
+3. Deep Q-Network (DQN)
 
-7. C51
-Z(s,a) = Σpᵢ(s,a)zᵢ
+Target:
+y = r + γ(1-d) max Qtarget(s',a')
 
-8. Rainbow DQN
-Q(s,a) = Σpᵢ(s,a)zᵢ
+Loss:
+L = (y - Q(s,a))²
 
+4. Double DQN
 
-B. POLICY-BASED ALGORITHMS
+Target:
+y = r + γ(1-d)Qtarget(s', argmax Qonline(s',a'))
 
-1. REINFORCE
-∇J(θ) = E[∇logπθ(a|s)Gₜ]
+5. Dueling DQN
 
-2. Vanilla Policy Gradient
-θ ← θ + α∇J(θ)
+Formula:
+Q(s,a) = V(s) + A(s,a) - Mean(A(s,a'))
 
-3. Natural Policy Gradient
-θ ← θ + αF⁻¹∇J(θ)
+6. Policy Gradient
 
-4. TRPO
-Maximize: E[(πθ/πold)A]
-Constraint: E[DKL(πold||πθ)] ≤ δ
+Objective:
+J(θ) = Eπθ[Gt]
 
+7. REINFORCE
 
-C. ACTOR-CRITIC ALGORITHMS
+Gradient:
+∇θJ(θ) = E[Gt∇θ log πθ(at|st)]
 
-1. Actor-Critic
+8. Actor-Critic
+
+TD Error:
 δ = r + γV(s') - V(s)
 
-2. A2C
-Lactor = -logπ(a|s)A(s,a)
+9. Advantage Actor-Critic (A2C)
 
-3. A3C
-θ ← θ + α∇logπ(a|s)A(s,a)
-
-4. DDPG
-∇J ≈ E[∇aQ(s,a)∇θμθ(s)]
-
-5. TD3
-y = r + γmin(Q₁'(s',a'), Q₂'(s',a'))
-
-6. SAC
-J(π) = E[Σr(s,a) + αH(π)]
-
-7. PPO
-Lclip = E[min(rₜAₜ, clip(rₜ,1-ε,1+ε)Aₜ)]
-
-8. Advantage Actor-Critic
+Advantage:
 A(s,a) = Q(s,a) - V(s)
 
+10. Proximal Policy Optimization (PPO)
 
-D. MODEL-BASED REINFORCEMENT LEARNING
+Uses a clipped objective to limit large policy updates.
 
-1. Dyna-Q
-Q(s,a) ← Q(s,a) + α[r+γmaxQ(s',a')-Q(s,a)]
+11. Trust Region Policy Optimization (TRPO)
 
-2. MPC
-Minimize: Σc(sₜ,aₜ) + cf(sH)
+Optimizes policies while limiting policy changes using a KL-divergence constraint.
 
-3. MuZero
-rₜ,vₜ,pₜ = fθ(sₜ)
+12. Soft Actor-Critic (SAC)
 
-4. Dreamer
-L = Lreconstruction + LKL + Lreward
+Maximizes expected reward and policy entropy.
 
-5. World Models
-zₜ = Encoder(xₜ)
-zₜ₊₁ = Dynamics(zₜ,aₜ)
+13. Monte Carlo Method
 
+Estimates value functions using complete sampled episodes.
 
-5. SELF-SUPERVISED LEARNING
+14. Temporal Difference Learning
+
+Update:
+V(s) ← V(s) + α[r + γV(s') - V(s)]
+
+--------------------------------------------------
+
+6. SELF-SUPERVISED LEARNING
+
+Self-Supervised Learning creates training targets from the input data itself without requiring manual labels.
 
 1. Contrastive Learning
-L = -log[exp(sim(zᵢ,zⱼ)/τ)/Σexp(sim(zᵢ,zₖ)/τ)]
 
-2. SimCLR
-LNT-Xent = -log[exp(sim(zᵢ,zⱼ)/τ)/Σₖ≠ᵢexp(sim(zᵢ,zₖ)/τ)]
+InfoNCE Loss:
+L = -log[exp(sim(zi,zj)/τ) / Σexp(sim(zi,zk)/τ)]
 
-3. MoCo
-L = -log[exp(q·k+/τ)/(exp(q·k+/τ)+Σexp(q·k-/τ))]
+2. Masked Language Modeling (MLM)
 
-4. BYOL
-L = 2 - 2cos(qθ(zθ), zξ')
+Predicts missing or masked words in a sentence.
 
-5. SimSiam
-L = -½[cos(p₁,stopgrad(z₂))+cos(p₂,stopgrad(z₁))]
+3. Masked Autoencoders (MAE)
 
-6. DINO
-L = -ΣPteacher log(Pstudent)
+Reconstructs masked portions of an image.
 
-7. Masked Autoencoders (MAE)
-L = (1/|M|)Σᵢ∈M||xᵢ-x̂ᵢ||²
+4. Next Token Prediction
 
-8. BERT MLM
-L = -Σᵢ∈M logP(xᵢ|X\M)
+P(xt | x1, x2, ..., xt-1)
 
-9. GPT Causal Language Modeling
-L = -ΣₜlogP(xₜ|x₁,...,xₜ₋₁)
+5. BYOL
+6. SimCLR
+7. SimSiam
 
-10. Word2Vec
-P(wo|wc) = exp(vwoᵀvwc)/Σexp(vwᵀvwc)
+--------------------------------------------------
 
-11. FastText
-vw = Σg∈Gw zg
+7. ENSEMBLE LEARNING
 
-12. SwAV
-L = -Σᵢₖqᵢₖlogpᵢₖ
+Ensemble Learning combines multiple models to improve prediction performance.
 
-13. VICReg
-L = λLinvariance + μLvariance + νLcovariance
+1. Bagging
+2. Random Forest
+3. Boosting
+4. AdaBoost
+5. Gradient Boosting
+6. XGBoost
+7. LightGBM
+8. CatBoost
+9. Voting Classifier
+10. Stacking
+11. Blending
 
-14. CLIP
-L = ½(Limage→text + Ltext→image)
+AdaBoost Prediction:
+H(x) = sign(Σαt ht(x))
 
+Soft Voting:
+P(y|x) = (1/T)ΣPt(y|x)
 
-6. ENSEMBLE LEARNING
+--------------------------------------------------
 
-A. BAGGING
+8. DEEP LEARNING
 
-1. Bagging Classifier
-ŷ = Mode(h₁(x),...,hB(x))
+Deep Learning is a subfield of Machine Learning that uses multi-layer neural networks to learn complex patterns from data.
 
-2. Bagging Regressor
-ŷ = (1/B)Σhᵦ(x)
+8.1 ARTIFICIAL NEURAL NETWORK (ANN)
 
-3. Random Forest
-ŷ = (1/B)ΣTᵦ(x)
+Neuron Formula:
+z = Σwixi + b
 
-4. Extra Trees
-ŷ = (1/B)ΣTᵦ(x)
+Activation:
+a = f(z)
 
-5. Random Subspace
-Xᵦ = X[:,Sᵦ]
+Activation Functions:
 
-B. BOOSTING
+Sigmoid:
+f(x) = 1/(1+e⁻ˣ)
 
-1. AdaBoost
-F(x) = Σαₜhₜ(x)
-
-2. Gradient Boosting
-Fₘ(x) = Fₘ₋₁(x) + γₘhₘ(x)
-
-3. XGBoost
-Obj = Σl(yᵢ,ŷᵢ) + ΣΩ(fₖ)
-
-4. LightGBM
-Obj = ΣL(yᵢ,ŷᵢ) + Ω(f)
-
-5. CatBoost
-F(x) = Σαₜhₜ(x)
-
-6. HistGradientBoosting
-Fₘ(x) = Fₘ₋₁(x) + γₘhₘ(x)
-
-C. STACKING AND VOTING
-
-1. Stacking Classifier
-ŷ = MetaModel(h₁(x),...,hB(x))
-
-2. Stacking Regressor
-ŷ = g(h₁(x),...,hB(x))
-
-3. Voting Classifier
-ŷ = Mode(h₁(x),...,hB(x))
-
-4. Voting Regressor
-ŷ = (1/B)Σhᵦ(x)
-
-5. Blending
-ŷ = g(h₁(x),...,hB(x))
-
-6. Weighted Averaging
-ŷ = Σwᵢhᵢ(x)
-Σwᵢ = 1
-
-
-7. DEEP LEARNING
-
-A. ARTIFICIAL NEURAL NETWORKS
-
-1. ANN
-y = f(WX+b)
-
-2. FNN
-a(l) = f(W(l)a(l-1)+b(l))
-
-3. MLP
-h = f(W₁x+b₁)
-y = g(W₂h+b₂)
-
-4. DNN
-a(l) = f(W(l)a(l-1)+b(l))
-
-5. RBFN
-y = Σwᵢexp(-||x-cᵢ||²/(2σᵢ²))
-
-
-B. CONVOLUTIONAL NEURAL NETWORKS
-
-1. LeNet
-Y = f(X*K+b)
-
-2. AlexNet
-Y = f(W*X+b)
-
-3. VGG16
-Y = Conv3×3(X)
-
-4. VGG19
-Y = Conv3×3(X)
-
-5. GoogLeNet
-Y = Concat(f₁(X),f₂(X),f₃(X),f₄(X))
-
-6. Inception
-Y = Concat(Conv₁(X),Conv₃(X),Conv₅(X),Pool(X))
-
-7. ResNet
-y = F(x)+x
-
-8. DenseNet
-xₗ = Hₗ([x₀,x₁,...,xₗ₋₁])
-
-9. MobileNet
-Y = Pointwise(Depthwise(X))
-
-10. EfficientNet
-d = α^φ, w = β^φ, r = γ^φ
-αβ²γ² ≈ 2
-
-11. ConvNeXt
-Y = ConvNeXtBlock(X)
-
-12. Xception
-Y = Pointwise(Depthwise(X))
-
-
-C. RECURRENT NEURAL NETWORKS
-
-1. Simple RNN
-hₜ = tanh(Wₓₕxₜ + Wₕₕhₜ₋₁ + bₕ)
-
-2. LSTM
-fₜ = σ(Wf[hₜ₋₁,xₜ]+bf)
-iₜ = σ(Wi[hₜ₋₁,xₜ]+bi)
-C̃ₜ = tanh(Wc[hₜ₋₁,xₜ]+bc)
-Cₜ = fₜCₜ₋₁ + iₜC̃ₜ
-oₜ = σ(Wo[hₜ₋₁,xₜ]+bo)
-hₜ = oₜtanh(Cₜ)
-
-3. GRU
-zₜ = σ(Wzxₜ+Uzhₜ₋₁)
-rₜ = σ(Wrxₜ+Urhₜ₋₁)
-h̃ₜ = tanh(Whxₜ+Uh(rₜ⊙hₜ₋₁))
-hₜ = (1-zₜ)⊙hₜ₋₁ + zₜ⊙h̃ₜ
-
-4. Bidirectional RNN
-hₜ = [hforward; hbackward]
-
-5. Bidirectional LSTM
-hₜ = [LSTMforward; LSTMbackward]
-
-6. Bidirectional GRU
-hₜ = [GRUforward; GRUbackward]
-
-7. Stacked LSTM
-hₜ(l) = LSTM(l)(hₜ(l-1))
-
-8. Seq2Seq
-P(Y|X) = ΠₜP(yₜ|y<ₜ,X)
-
-
-D. TRANSFORMER MODELS
-
-1. Transformer
-Attention(Q,K,V) = softmax(QKᵀ/√dk)V
-
-2. BERT
-L = LMLM + LNSP
-
-3. GPT
-P(X) = ΠₜP(xₜ|x₁,...,xₜ₋₁)
-
-4. RoBERTa
-L = -Σᵢ∈MlogP(xᵢ|X\M)
-
-5. DistilBERT
-L = αLMLM + βLdistillation + γLcosine
-
-6. ALBERT
-L = LMLM + LSOP
-
-7. XLNet
-L = -ΣₜlogP(xzₜ|xz<ₜ)
-
-8. T5
-L = -ΣₜlogP(yₜ|y<ₜ,X)
-
-9. BART
-L = -ΣₜlogP(xₜ|x<ₜ,Corrupted(X))
-
-10. Vision Transformer
-Z₀ = [xclass; xₚ¹E;...;xₚᴺE] + Epos
-
-11. Swin Transformer
-Attention = softmax(QKᵀ/√dk+B)V
-
-12. DeBERTa
-Attention = softmax((QcKcᵀ+QrKrᵀ)/√d)V
-
-13. ELECTRA
-L = LMLM + LRTD
-
-14. Longformer
-Attention = LocalAttention + GlobalAttention
-
-15. Transformer-XL
-hₜ = Transformer(xₜ,hₜ₋₁memory)
-
-
-E. AUTOENCODER MODELS
-
-1. Basic Autoencoder
-z = fθ(x), x̂ = gφ(z)
-L = ||x-x̂||²
-
-2. Sparse Autoencoder
-L = ||x-x̂||² + λΣ|hⱼ|
-
-3. Denoising Autoencoder
-L = ||x-g(f(x̃))||²
-
-4. Variational Autoencoder
-L = -E[log p(x|z)] + KL(q(z|x)||p(z))
-
-5. Convolutional Autoencoder
-z = ConvEncoder(x)
-x̂ = ConvDecoder(z)
-
-6. Contractive Autoencoder
-L = ||x-x̂||² + λ||∂h/∂x||F²
-
-7. Adversarial Autoencoder
-L = Lreconstruction + Ladversarial
-
-
-F. GENERATIVE MODELS
-
-1. GAN
-MinG MaxD V(D,G)
-V = E[logD(x)] + E[log(1-D(G(z)))]
-
-2. DCGAN
-G(z) → FakeImage
-D(x) → P(Real)
-
-3. Conditional GAN
-MinG MaxD E[logD(x|y)] + E[log(1-D(G(z|y)|y))]
-
-4. CycleGAN
-L = LGAN + λLcycle
-
-5. StyleGAN
-w = f(z)
-x = G(w)
-
-6. Pix2Pix
-L = LGAN + λLL1
-
-7. WGAN
-L = E[D(fake)] - E[D(real)]
-
-8. Diffusion Models
-q(xt|xt-1) = N(√(1-βt)xt-1, βtI)
-
-9. DDPM
-L = E[||ε-εθ(xt,t)||²]
-
-10. Stable Diffusion
-L = Ldiffusion + Ltext-conditioning
-
-11. Flow-Based Models
-log pX(x) = log pZ(f(x)) + log|det(∂f/∂x)|
-
-12. Autoregressive Models
-P(X) = ΠᵢP(xᵢ|x₁,...,xᵢ₋₁)
-
-
-8. PROBABILISTIC AND BAYESIAN MODELS
-
-1. Bayesian Linear Regression
-P(β|X,Y) ∝ P(Y|X,β)P(β)
-
-2. Bayesian Logistic Regression
-P(Y=1|X,β) = σ(Xβ)
-P(β|X,Y) ∝ P(Y|X,β)P(β)
-
-3. Naive Bayes
-P(C|X) ∝ P(C)ΠP(xᵢ|C)
-
-4. Bayesian Networks
-P(X₁,...,Xₙ) = ΠP(Xᵢ|Parents(Xᵢ))
-
-5. Hidden Markov Model
-P(X,Z) = P(z₁)ΠP(zₜ|zₜ₋₁)ΠP(xₜ|zₜ)
-
-6. Gaussian Mixture Model
-P(x) = ΣπₖN(x|μₖ,Σₖ)
-
-7. Gaussian Processes
-f(x) ~ GP(m(x),k(x,x'))
-
-8. Markov Random Fields
-P(X) = (1/Z)Πψc(Xc)
-
-9. Conditional Random Fields
-P(Y|X) = (1/Z(X))exp(Σλₖfₖ(Y,X))
-
-10. Dynamic Bayesian Networks
-P(X₁:T) = P(X₁)ΠP(Xₜ|Xₜ₋₁)
-
-
-9. TIME SERIES FORECASTING MODELS
-
-1. Autoregression (AR)
-Yₜ = c + ΣφᵢYₜ₋ᵢ + εₜ
-
-2. Moving Average (MA)
-Yₜ = μ + εₜ + Σθᵢεₜ₋ᵢ
-
-3. ARMA
-Yₜ = c + ΣφᵢYₜ₋ᵢ + εₜ + Σθⱼεₜ₋ⱼ
-
-4. ARIMA
-φ(B)(1-B)ᵈYₜ = c + θ(B)εₜ
-
-5. SARIMA
-ARIMA(p,d,q)(P,D,Q)s
-
-6. SARIMAX
-φ(B)Φ(Bs)(1-B)ᵈ(1-Bs)ᴰYₜ = θ(B)Θ(Bs)εₜ + βXₜ
-
-7. VAR
-Yₜ = c + A₁Yₜ₋₁ + ... + AₚYₜ₋ₚ + εₜ
-
-8. VECM
-ΔYₜ = ΠYₜ₋₁ + ΣΓᵢΔYₜ₋ᵢ + εₜ
-
-9. Exponential Smoothing
-ŷₜ₊₁ = αyₜ + (1-α)ŷₜ
-
-10. Holt-Winters
-Lₜ = α(yₜ-Sₜ₋ₛ)+(1-α)(Lₜ₋₁+Tₜ₋₁)
-Tₜ = β(Lₜ-Lₜ₋₁)+(1-β)Tₜ₋₁
-
-11. Prophet
-y(t) = g(t) + s(t) + h(t) + εₜ
-
-12. TBATS
-yₜ = lₜ + φbₜ + Σsₜ(i) + εₜ
-
-13. Theta Model
-Yₜ = θZₜ + (1-θ)Tₜ
-
-14. N-BEATS
-Forecast = Backcast + ForecastComponent
-
-15. N-HiTS
-ŷ = Σŷ(l)
-
-16. DeepAR
-P(Y1:T|X) = ΠP(yₜ|y<ₜ,X)
-
-17. Temporal Fusion Transformer
-ŷₜ = TFT(X₁:ₜ)
-
-18. LSTM Forecasting
-hₜ = LSTM(xₜ,hₜ₋₁)
-ŷₜ₊₁ = Wohₜ + bo
-
-19. GRU Forecasting
-hₜ = GRU(xₜ,hₜ₋₁)
-ŷₜ₊₁ = Wohₜ + bo
-
-20. PatchTST
-X → Patches → Transformer → Forecast
-
-
-10. SPECIALIZED MACHINE LEARNING MODELS
-
-A. RECOMMENDATION SYSTEMS
-
-1. Collaborative Filtering
-r̂ui = μ + bu + bi + puᵀqi
-
-2. Content-Based Filtering
-Similarity(A,B) = (A·B)/(||A||||B||)
-
-3. Matrix Factorization
-R ≈ UVᵀ
-r̂ui = UuᵀVi
-
-4. Singular Value Decomposition
-A = UΣVᵀ
-
-
-B. RANKING MODELS
-
-1. RankNet
-Pij = 1/(1+e^(-(si-sj)))
-
-2. LambdaRank
-λij = -σ/(1+e^(σ(si-sj))) × |ΔNDCGij|
-
-3. LambdaMART
-Fm(x) = Fm-1(x) + ηhm(x)
-
-
-C. SURVIVAL ANALYSIS
-
-1. Cox Proportional Hazards
-h(t|X) = h₀(t)e^(βᵀX)
-
-2. Random Survival Forest
-Ŝ(t|x) = (1/B)ΣŜb(t|x)
-
-
-D. GRAPH MACHINE LEARNING
-
-1. GCN
-H(l+1) = σ(D̃⁻¹/²ÃD̃⁻¹/²H(l)W(l))
-
-2. GAT
-αij = softmax(LeakyReLU(aᵀ[Whi||Whj]))
-hi' = σ(ΣαijWhj)
-
-3. GraphSAGE
-hv(k) = σ(W(k)[hv(k-1)||AGG(hu(k-1))])
-
-4. GIN
-hv(k) = MLP((1+ε)hv(k-1)+Σhu(k-1))
-
-
-E. EVOLUTIONARY ALGORITHMS
-
-1. Genetic Algorithm
-Fitness = f(x)
-NewPopulation = Mutation(Crossover(Population))
-
-2. Genetic Programming
-f* = argmax Fitness(f)
-
-3. Differential Evolution
-vi = xr1 + F(xr2-xr3)
-
-
-F. ONLINE LEARNING
-
-1. Passive Aggressive
-τ = max(0,1-ywᵀx)/||x||²
-wnew = w + τyx
-
-2. Online SGD
-wₜ₊₁ = wₜ - η∇Lₜ(wₜ)
-
-3. Perceptron
-wnew = w + ηyx
-
-
-G. ACTIVE LEARNING
-
-1. Uncertainty Sampling
-x* = argmin maxc P(c|x)
-
-2. Query-by-Committee
-x* = argmax Disagreement(H₁(x),...,HB(x))
-
-3. Expected Model Change
-x* = argmax Eᵧ[||∇θL(x,y)||]
-
-
-H. TRANSFER LEARNING
-
-1. Fine-Tuning
-θ* = argmin Ltarget(θ)
-
-2. Feature Extraction
-z = fpretrained(x)
-ŷ = gφ(z)
-
-3. Domain Adaptation
-L = Lsource + λLdomain
-
-
-I. CAUSAL MACHINE LEARNING
-
-1. Causal Forest
-τ(x) = E[Y(1)-Y(0)|X=x]
-
-2. Double Machine Learning
-θ̂ = [Σ(Dᵢ-m̂(Xᵢ))²]⁻¹
-     × Σ(Dᵢ-m̂(Xᵢ))(Yᵢ-ĝ(Xᵢ))
-
-3. Causal BART
-Yᵢ = μ(Xᵢ) + τ(Xᵢ)Wᵢ + εᵢ
-
-
-IMPORTANT MACHINE LEARNING FORMULAS
-
-1. Mean
-x̄ = Σxᵢ/n
-
-2. Variance
-σ² = Σ(xᵢ-x̄)²/n
-
-3. Standard Deviation
-σ = √σ²
-
-4. Covariance
-Cov(X,Y) = E[(X-μx)(Y-μy)]
-
-5. Correlation
-r = Cov(X,Y)/(σxσy)
-
-6. Euclidean Distance
-d = √Σ(xᵢ-yᵢ)²
-
-7. Manhattan Distance
-d = Σ|xᵢ-yᵢ|
-
-8. Minkowski Distance
-d = (Σ|xᵢ-yᵢ|ᵖ)^(1/p)
-
-9. Dot Product
-A·B = Σaᵢbᵢ
-
-10. Sigmoid
-σ(x) = 1/(1+e⁻ˣ)
-
-11. ReLU
+ReLU:
 f(x) = max(0,x)
 
-12. Tanh
-f(x) = tanh(x)
+Tanh:
+f(x) = (eˣ-e⁻ˣ)/(eˣ+e⁻ˣ)
 
-13. Softmax
-Pᵢ = eᶻⁱ/Σeᶻʲ
+Softmax:
+P(y=i) = eᶻⁱ / Σeᶻʲ
 
+8.2 CONVOLUTIONAL NEURAL NETWORK (CNN)
 
-MODEL EVALUATION FORMULAS
+Main Layers:
+1. Convolution Layer
+2. Activation Layer
+3. Pooling Layer
+4. Flatten Layer
+5. Fully Connected Layer
 
-REGRESSION METRICS
+Convolution:
+Y(i,j) = ΣΣ X(i+m,j+n)K(m,n)
 
-1. MAE
-MAE = (1/n)Σ|yᵢ-ŷᵢ|
+CNN Architectures:
+- LeNet-5
+- AlexNet
+- VGG16
+- VGG19
+- GoogLeNet
+- Inception
+- ResNet
+- DenseNet
+- MobileNet
+- EfficientNet
+- Vision Transformer (ViT)
 
-2. MSE
-MSE = (1/n)Σ(yᵢ-ŷᵢ)²
+Residual Connection:
+y = F(x) + x
 
-3. RMSE
-RMSE = √[(1/n)Σ(yᵢ-ŷᵢ)²]
+EfficientNet Scaling:
+d = αᵠ
+w = βᵠ
+r = γᵠ
 
-4. R-Squared
-R² = 1 - [Σ(yᵢ-ŷᵢ)²/Σ(yᵢ-ȳ)²]
+αβ²γ² ≈ 2
 
+8.3 RECURRENT NEURAL NETWORK (RNN)
 
-CLASSIFICATION METRICS
+Hidden State:
+ht = f(Wxh xt + Whh ht-1 + bh)
+
+Output:
+yt = Why ht + by
+
+8.4 LONG SHORT-TERM MEMORY (LSTM)
+
+Forget Gate:
+ft = σ(Wf[ht-1,xt] + bf)
+
+Input Gate:
+it = σ(Wi[ht-1,xt] + bi)
+
+Candidate Cell State:
+C̃t = tanh(WC[ht-1,xt] + bC)
+
+Cell State:
+Ct = ft * Ct-1 + it * C̃t
+
+Output Gate:
+ot = σ(Wo[ht-1,xt] + bo)
+
+Hidden State:
+ht = ot * tanh(Ct)
+
+8.5 GATED RECURRENT UNIT (GRU)
+
+Update Gate:
+zt = σ(Wzxt + Uzh t-1)
+
+Reset Gate:
+rt = σ(Wrxt + Urht-1)
+
+Candidate Hidden State:
+h̃t = tanh(Whxt + Uh(rt * ht-1))
+
+Final Hidden State:
+ht = (1-zt)*ht-1 + zt*h̃t
+
+8.6 TRANSFORMER
+
+Scaled Dot-Product Attention:
+Attention(Q,K,V) = softmax(QKᵀ/√dk)V
+
+Multi-Head Attention:
+MHA(Q,K,V) = Concat(head1,...,headh)WO
+
+Transformer Models:
+- BERT
+- GPT
+- T5
+- RoBERTa
+- DistilBERT
+- Vision Transformer
+
+8.7 AUTOENCODER
+
+Encoder:
+z = fθ(x)
+
+Decoder:
+x̂ = gφ(z)
+
+Reconstruction Loss:
+L = ||x-x̂||²
+
+Types:
+- Basic Autoencoder
+- Sparse Autoencoder
+- Denoising Autoencoder
+- Variational Autoencoder (VAE)
+- Contractive Autoencoder
+
+8.8 GENERATIVE ADVERSARIAL NETWORK (GAN)
+
+GAN consists of:
+- Generator
+- Discriminator
+
+GAN Objective:
+minG maxD E[log D(x)] + E[log(1-D(G(z)))]
+
+GAN Types:
+- DCGAN
+- Conditional GAN
+- CycleGAN
+- StyleGAN
+- Pix2Pix
+- Wasserstein GAN (WGAN)
+
+--------------------------------------------------
+
+9. BAYESIAN AND PROBABILISTIC MACHINE LEARNING
+
+1. Bayesian Linear Regression
+
+P(w|D) ∝ P(D|w)P(w)
+
+2. Gaussian Process Regression
+
+f(x) ~ GP(m(x), k(x,x'))
+
+3. Hidden Markov Model (HMM)
+
+A probabilistic model for sequential data with hidden states and observable outputs.
+
+4. Bayesian Networks
+
+Represent probabilistic relationships using a directed acyclic graph.
+
+5. Markov Random Fields
+
+Model relationships between variables using an undirected graph.
+
+--------------------------------------------------
+
+10. TIME SERIES MACHINE LEARNING
+
+Time Series Analysis is used to analyze and predict data collected over time.
+
+1. Autoregression (AR)
+
+yt = c + Σφiyt-i + εt
+
+2. Moving Average (MA)
+
+yt = μ + εt + Σθiεt-i
+
+3. ARMA
+4. ARIMA
+5. SARIMA
+6. Exponential Smoothing
+7. Prophet
+8. LSTM for Time Series
+
+ARIMA(p,d,q):
+p = Autoregressive Order
+d = Differencing Order
+q = Moving Average Order
+
+SARIMA:
+SARIMA(p,d,q)(P,D,Q)s
+
+Exponential Smoothing:
+ŷt+1 = αyt + (1-α)ŷt
+
+Prophet:
+y(t) = g(t) + s(t) + h(t) + εt
+
+--------------------------------------------------
+
+11. SPECIALIZED MACHINE LEARNING ALGORITHMS
+
+1. Recommendation Systems
+
+Collaborative Filtering:
+r̂ui = μ + bu + bi + qiᵀpu
+
+2. Learning to Rank
+
+Examples:
+- RankNet
+- LambdaMART
+- ListNet
+
+3. Survival Analysis
+
+Survival Function:
+S(t) = P(T > t)
+
+Hazard Function:
+h(t) = lim Δt→0 P(t≤T<t+Δt | T≥t)/Δt
+
+4. Graph Neural Networks (GNN)
+
+General Message Passing:
+h_v(l+1) = UPDATE(h_v(l), AGGREGATE(neighbor features))
+
+5. Evolutionary Algorithms
+
+Examples:
+- Genetic Algorithm
+- Genetic Programming
+- Differential Evolution
+- Evolution Strategies
+
+6. Online Learning
+
+Update:
+wt+1 = wt - η∇Lt(wt)
+
+7. Active Learning
+
+Selects the most informative unlabeled samples for human labeling.
+
+8. Transfer Learning
+
+Reuses knowledge from one task or dataset to improve performance on another related task.
+
+9. Causal Machine Learning
+
+Average Treatment Effect:
+ATE = E[Y(1) - Y(0)]
+
+Double Machine Learning Estimator:
+θ̂ = Σ(Di-m̂(Xi))(Yi-ĝ(Xi)) / Σ(Di-m̂(Xi))²
+
+--------------------------------------------------
+
+12. IMPORTANT MATHEMATICAL CONCEPTS
+
+1. Mean
+
+Mean = Σxi / n
+
+2. Variance
+
+Variance = Σ(xi - x̄)² / n
+
+3. Standard Deviation
+
+SD = √Variance
+
+4. Covariance
+
+Cov(X,Y) = Σ(xi-x̄)(yi-ȳ)/(n-1)
+
+5. Correlation
+
+r = Cov(X,Y)/(σXσY)
+
+6. Euclidean Distance
+
+d(x,y) = √Σ(xi-yi)²
+
+7. Manhattan Distance
+
+d(x,y) = Σ|xi-yi|
+
+8. Minkowski Distance
+
+d(x,y) = (Σ|xi-yi|ᵖ)^(1/p)
+
+9. Cosine Similarity
+
+Cosine Similarity = (A·B)/(||A||||B||)
+
+10. Gradient Descent
+
+θnew = θold - η∇J(θ)
+
+11. Mean Squared Error
+
+MSE = (1/n)Σ(yi-ŷi)²
+
+12. Mean Absolute Error
+
+MAE = (1/n)Σ|yi-ŷi|
+
+13. Root Mean Squared Error
+
+RMSE = √MSE
+
+14. Cross-Entropy Loss
+
+L = -Σyi log(ŷi)
+
+15. Binary Cross-Entropy
+
+L = -[ylog(ŷ)+(1-y)log(1-ŷ)]
+
+16. Hinge Loss
+
+L = max(0,1-yŷ)
+
+17. Regularization
+
+L1 = λΣ|wj|
+
+L2 = λΣwj²
+
+--------------------------------------------------
+
+13. MODEL EVALUATION METRICS
+
+13.1 REGRESSION METRICS
+
+1. Mean Absolute Error (MAE)
+
+MAE = (1/n)Σ|yi-ŷi|
+
+2. Mean Squared Error (MSE)
+
+MSE = (1/n)Σ(yi-ŷi)²
+
+3. Root Mean Squared Error (RMSE)
+
+RMSE = √[(1/n)Σ(yi-ŷi)²]
+
+4. R-Squared Score
+
+R² = 1 - SSres/SStot
+
+5. Adjusted R-Squared
+
+Adjusted R² = 1 - (1-R²)(n-1)/(n-p-1)
+
+6. Mean Absolute Percentage Error (MAPE)
+
+MAPE = (100/n)Σ|(yi-ŷi)/yi|
+
+Note: MAPE is undefined when actual values are zero.
+
+13.2 CLASSIFICATION METRICS
+
+Confusion Matrix:
+
+TP = True Positive
+TN = True Negative
+FP = False Positive
+FN = False Negative
 
 1. Accuracy
+
 Accuracy = (TP+TN)/(TP+TN+FP+FN)
 
 2. Precision
+
 Precision = TP/(TP+FP)
 
 3. Recall
+
 Recall = TP/(TP+FN)
 
-4. F1 Score
-F1 = 2×(Precision×Recall)/(Precision+Recall)
+4. Specificity
 
-5. Specificity
 Specificity = TN/(TN+FP)
+
+5. F1-Score
+
+F1 = 2 × (Precision × Recall)/(Precision + Recall)
+
+6. ROC-AUC
+
+Measures how well a classifier separates positive and negative classes across different thresholds.
+
+7. Log Loss
+
+LogLoss = -(1/n)Σ[yilog(pi)+(1-yi)log(1-pi)]
+
+8. Balanced Accuracy
+
+Balanced Accuracy = (Sensitivity + Specificity)/2
+
+9. Matthews Correlation Coefficient (MCC)
+
+MCC = (TP×TN - FP×FN) /
+√[(TP+FP)(TP+FN)(TN+FP)(TN+FN)]
+
+--------------------------------------------------
+
+14. IMPORTANT DIFFERENCES
+
+Regression:
+Predicts continuous numerical values.
+
+Classification:
+Predicts categories or classes.
+
+Clustering:
+Groups similar data points.
+
+Dimensionality Reduction:
+Reduces the number of features.
+
+Association:
+Finds relationships between items.
+
+Anomaly Detection:
+Finds unusual data points.
+
+Semi-Supervised Learning:
+Learns from labeled and unlabeled data.
+
+Reinforcement Learning:
+Learns actions through rewards.
+
+Self-Supervised Learning:
+Generates training targets from data itself.
+
+Ensemble Learning:
+Combines multiple models.
+
+Deep Learning:
+Uses neural networks with multiple layers.
+
+Transfer Learning:
+Reuses knowledge from another task.
+
+Active Learning:
+Selects informative data for labeling.
+
+Online Learning:
+Learns continuously from incoming data.
+
+--------------------------------------------------
+
+15. IMPORTANT NOTES ABOUT ALGORITHM CATEGORIES
+
+- LDA is a supervised classification and dimensionality reduction method.
+- PCA is an unsupervised dimensionality reduction method.
+- Random Forest is an ensemble method used for regression and classification.
+- XGBoost, LightGBM, and CatBoost are gradient boosting algorithms.
+- CNN, RNN, LSTM, GRU, and Transformer are deep learning architectures.
+- Self-Supervised Learning is a learning approach, not a model architecture.
+- Bagging, Boosting, and Stacking are ensemble learning techniques.
+- Q-Learning, SARSA, PPO, and DQN are reinforcement learning algorithms.
+
+CONCLUSION
+
+Machine Learning contains different learning paradigms, algorithms, model architectures, optimization techniques, and evaluation methods. The appropriate method depends on the type of data, learning objective, and problem being solved.
