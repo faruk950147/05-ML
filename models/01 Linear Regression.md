@@ -2005,80 +2005,358 @@ Multiple Linear Regression can be represented using matrix notation.
 
 Formula:
 
-``` text
 Y = Xβ + ε
-```
 
 Where:
 
-``` text
 Y = Target vector
 X = Feature matrix
 β = Coefficient vector
 ε = Error vector
-```
 
-If there are m observations and p predictors, including the intercept
-column:
+If there are m observations and p predictors, including the intercept column:
 
-``` text
 X has shape m × p
 
 β has shape p × 1
 
 Y has shape m × 1
-```
+
+ε has shape m × 1
 
 Example:
 
-``` text
+Target Vector:
+
 Y =
 
 [200
  300
  400]
-```
 
 Feature Matrix including an intercept column:
 
-``` text
 X =
 
 [1  1000]
 [1  1500]
 [1  2000]
-```
+
+Coefficient Calculation:
+
+1. Slope (β1):
+
+β1 = (Y2 - Y1) / (X2 - X1)
+
+β1 = (300 - 200) / (1500 - 1000)
+
+β1 = 100 / 500
+
+β1 = 0.2
+
+2. Intercept (β0):
+
+Y1 = β0 + β1 × X1
+
+200 = β0 + 0.2 × 1000
+
+200 = β0 + 200
+
+β0 = 200 - 200
+
+β0 = 0
+
+General Normal Equation:
+
+For Ordinary Least Squares, when X has full column rank, the coefficient vector can be calculated using the Normal Equation.
+
+β̂ = (Xᵀ X)⁻¹ Xᵀ Y
+
+Where:
+
+Xᵀ = Transpose of the feature matrix
+(Xᵀ X)⁻¹ = Inverse of the matrix
+β̂ = Estimated coefficient vector
 
 Coefficient Vector:
 
-``` text
 β =
 
 [0
  0.2]
-```
+
+Verification:
+
+Y = Xβ + ε
+
+[1  1000]   [0]     [200]
+[1  1500] × [0.2] = [300]
+[1  2000]           [400]
 
 Calculation:
 
-``` text
-1000(0.2) + 1(0) = 200
+First observation:
 
-1500(0.2) + 1(0) = 300
+1 × 0 + 1000 × 0.2 = 200
 
-2000(0.2) + 1(0) = 400
-```
+Second observation:
+
+1 × 0 + 1500 × 0.2 = 300
+
+Third observation:
+
+1 × 0 + 2000 × 0.2 = 400
+
+Therefore, the predicted target vector is:
+
+Ŷ =
+
+[200
+ 300
+ 400]
+
+Error Calculation:
+
+ε = Y - Ŷ
+
+ε =
+
+[200    [200
+ 300  -  300
+ 400]    400]
+
+ε =
+
+[0
+ 0
+ 0]
 
 Therefore:
 
-``` text
 Y = Xβ
-```
 
-Since predicted values equal actual values:
+Since predicted values are exactly equal to actual values, the error is zero for all observations.
 
-``` text
-ε = 0
-```
+Conclusion:
+
+Vector form represents Multiple Linear Regression using matrices. It makes calculations easier, especially when there are multiple observations and multiple input features.
+
+1. Dataset
+
+X1    X2    X3    X4    Y
+
+1     2     1     3     19
+2     1     2     1     15
+3     2     1     2     18
+4     3     2     1     22
+5     2     3     2     27
+6     3     2     3     29
+
+2. Multiple Linear Regression Formula
+
+Y = β0 + β1X1 + β2X2 + β3X3 + β4X4 + ε
+
+Where:
+
+β0 = Intercept
+β1 = Slope of X1
+β2 = Slope of X2
+β3 = Slope of X3
+β4 = Slope of X4
+ε = Error
+
+3. Vector Form
+
+Y =
+
+[19
+15
+18
+22
+27
+29]
+
+Feature Matrix including an intercept column:
+
+X =
+
+[1  1  2  1  3]
+[1  2  1  2  1]
+[1  3  2  1  2]
+[1  4  3  2  1]
+[1  5  2  3  2]
+[1  6  3  2  3]
+
+Matrix Shape:
+
+X = 6 × 5
+
+Y = 6 × 1
+
+β = 5 × 1
+
+### 4. Coefficient Calculation
+
+General Normal Equation:
+
+β̂ = (XᵀX)⁻¹ XᵀY
+
+Step 1: Calculate Xᵀ
+
+Xᵀ =
+
+[1  1  1  1  1  1]
+[1  2  3  4  5  6]
+[2  1  2  3  2  3]
+[1  2  1  2  3  2]
+[3  1  2  1  2  3]
+
+Step 2: Calculate XᵀX
+
+XᵀX =
+
+[6   21  13  11  12]
+[21  91  50  43  43]
+[13  50  31  24  27]
+[11  43  24  23  21]
+[12  43  27  21  28]
+
+Step 3: Calculate XᵀY
+
+XᵀY =
+
+[130]
+[500]
+[296]
+[250]
+[271]
+
+Step 4: Calculate (XᵀX)⁻¹
+
+(XᵀX)⁻¹ =
+
+[ 6.5000   0.8333  -1.6667  -2.1667  -0.8333]
+[ 0.8333   0.2708  -0.3750  -0.4375  -0.0833]
+[-1.6667  -0.3750   0.9167   0.5417   0]
+[-2.1667  -0.4375   0.5417   1.1042   0.2500]
+[-0.8333  -0.0833   0         0.2500   0.3333]
+
+Step 5: Apply Normal Equation
+
+β̂ = (XᵀX)⁻¹ XᵀY
+
+β̂ =
+
+[ 6.5000   0.8333  -1.6667  -2.1667  -0.8333]
+[ 0.8333   0.2708  -0.3750  -0.4375  -0.0833]
+[-1.6667  -0.3750   0.9167   0.5417   0]
+[-2.1667  -0.4375   0.5417   1.1042   0.2500]
+[-0.8333  -0.0833   0         0.2500   0.3333]
+
+×
+
+[130]
+[500]
+[296]
+[250]
+[271]
+
+Step 6: Final Coefficient Vector
+
+β̂ =
+
+[0.8333]
+[0.7917]
+[2.5833]
+[3.7083]
+[2.8333]
+
+Therefore:
+
+β0 = 0.8333
+
+β1 = 0.7917
+
+β2 = 2.5833
+
+β3 = 3.7083
+
+β4 = 2.8333
+
+5. Coefficient Vector
+
+β =
+
+[0.8333
+0.7917
+2.5833
+3.7083
+2.8333]
+
+6. Final Regression Equation
+
+Ŷ = 0.8333 + 0.7917X1 + 2.5833X2 + 3.7083X3 + 2.8333X4
+
+7. Prediction Verification
+
+First Observation:
+
+Ŷ = 0.8333 + 0.7917(1) + 2.5833(2) + 3.7083(1) + 2.8333(3)
+
+Ŷ = 19
+
+Second Observation:
+
+Ŷ = 0.8333 + 0.7917(2) + 2.5833(1) + 3.7083(2) + 2.8333(1)
+
+Ŷ = 15.25
+
+Third Observation:
+
+Ŷ = 0.8333 + 0.7917(3) + 2.5833(2) + 3.7083(1) + 2.8333(2)
+
+Ŷ = 17.75
+
+8. Error Calculation
+
+ε = Y - Ŷ
+
+Actual Y:
+
+[19
+15
+18
+22
+27
+29]
+
+Predicted Ŷ:
+
+[19
+15.25
+17.75
+22
+26.75
+29.25]
+
+Error:
+
+ε =
+
+[0
+-0.25
+0.25
+0
+0.25
+-0.25]
+
+Conclusion
+
+In Multiple Linear Regression, when there are 4 input features (X1, X2, X3, X4), we calculate 4 slopes (β1, β2, β3, β4) and 1 intercept (β0).
+
+All coefficients are calculated together using the Normal Equation.
+
+Therefore, the coefficient vector contains 5 values.
 
 ## 39. Normal Equation
 
