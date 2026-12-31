@@ -1672,6 +1672,22 @@ Training R² = 1 does not guarantee perfect predictions on unseen data.
 
 ## 33. Gradient Descent Mathematics
 
+Cost function:
+
+J(b0, b1, b2) = (1 / 2m) × Σ(ŷ - y)²
+
+Partial derivatives:
+
+∂J/∂b0 = (1/m) × Σ(ŷ - y)
+∂J/∂b1 = (1/m) × Σ(ŷ - y)x1
+∂J/∂b2 = (1/m) × Σ(ŷ - y)x2
+
+Update rules (learning rate α):
+
+b0 <- b0 - α(∂J/∂b0)
+b1 <- b1 - α(∂J/∂b1)
+b2 <- b2 - α(∂J/∂b2)
+
 Dataset & Parameters:
 X = [3, 5], y = [60, 100], n = 2
 m_0 = 0, b_0 = 0, alpha = 0.01, T = 5
@@ -1696,6 +1712,7 @@ Stop if |J_prev - J_curr| < epsilon, else J_prev <- J_curr
 Compare with Previous:
 Same initial m_0 = 0, b_0 = 0, n = 2, alpha = 0.01 with T = 1
 ```[cite: 1, 2, 3, 4, 5, 6, 7]
+
 
 import numpy as np
 
