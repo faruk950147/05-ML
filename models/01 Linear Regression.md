@@ -1672,21 +1672,108 @@ Training R² = 1 does not guarantee perfect predictions on unseen data.
 
 ## 33. Gradient Descent Mathematics
 
-Cost function:
+Dataset & Parameters:
+X = [3, 5], y = [60, 100], n = 2
+m_0 = 0, b_0 = 0, alpha = 0.01, T = 5
 
-J(b0, b1, b2) = (1 / 2m) × Σ(ŷ - y)²
+Basic Gradient Descent (t = 0, 1, ..., T-1):
+y_hat = b + m * X
+J(m, b) = (1 / (2 * n)) * sum((y_hat_i - y_i)^2)
+dJ/db = (1 / n) * sum(y_hat_i - y_i)
+dJ/dm = (1 / n) * sum((y_hat_i - y_i) * X_i)
+b <- b - alpha * (dJ/db)
+m <- m - alpha * (dJ/dm)
 
-Partial derivatives:
+Prediction for x = 6:
+y_hat(6) = m * 6 + b
 
-∂J/∂b0 = (1/m) × Σ(ŷ - y)
-∂J/∂b1 = (1/m) × Σ(ŷ - y)x1
-∂J/∂b2 = (1/m) × Σ(ŷ - y)x2
+Early Stopping (Tolerance):
+T_max = 10000, epsilon = 0.001
+J_prev = J(m_0, b_0)
+After update: J_curr = J(m, b)
+Stop if |J_prev - J_curr| < epsilon, else J_prev <- J_curr
 
-Update rules (learning rate α):
+Compare with Previous:
+Same initial m_0 = 0, b_0 = 0, n = 2, alpha = 0.01 with T = 1
+```[cite: 1, 2, 3, 4, 5, 6, 7]
 
-b0 <- b0 - α(∂J/∂b0)
-b1 <- b1 - α(∂J/∂b1)
-b2 <- b2 - α(∂J/∂b2)
+import numpy as np
+
+# Dataset
+X = np.array([3, 5])
+y = np.array([60, 100])
+
+# 1. Basic Gradient Descent
+m, b = 0, 0
+n = 2
+learning_rate = 0.01
+iterations = 5
+
+for _ in range(iterations):
+    # step 01 : Compute predictions
+    predictions = b + m * X
+    cost = (1 / (2 * n)) * np.sum((predictions - y) ** 2)
+
+    # Step 02: Compute gradients
+    db = (1 / n) * np.sum(predictions - y)  # Gradient for bias
+    dm = (1 / n) * np.sum((predictions - y) * X)  # Gradient for slope
+
+    # Step 03 : Update Coefficient
+    b = b - learning_rate * db
+    m = m - learning_rate * dm
+    print(f"m (slope): {m:.4f}, b (intercept): {b:.4f}, Cost : {cost}")
+
+print("\nFinal Parameters:")
+print(f"m (slope): {m:.4f}, b (intercept): {b:.4f}")
+
+# Prediction for x = 6
+x = 6
+y_pred = m * x + b
+print(f" y = {y_pred:.3f}")
+
+
+# 2. Gradient Descent with Early Stopping
+def compute_cost(b, m, X, y):
+    predictions = b + m * X
+    cost = (1 / (2 * n)) * np.sum((predictions - y) ** 2)
+    return cost
+
+m, b = 0, 0
+n = 2
+iterations = 10000
+tolerance = 0.001
+
+# Initial cost
+prev_cost = compute_cost(b, m, X, y)
+for iteration in range(iterations):
+
+    # step 01 : Compute predictions
+    predictions = b + m * X
+
+    # Step 02: Compute gradients
+    db = (1 / n) * np.sum(predictions - y)  # Gradient for bias
+    dm = (1 / n) * np.sum((predictions - y) * X)  # Gradient for weight
+
+    # Step 03 : Update Coefficient
+    b -= learning_rate * db
+    m -= learning_rate * dm
+
+    # step 04 : Compute the new cost after the update
+    current_cost = compute_cost(b, m, X, y)
+
+    # Step 05 : convergence
+    if abs(prev_cost - current_cost) < tolerance:
+        print(f"Convergence reached at iteration {iteration+1}")
+        break
+    prev_cost = current_cost
+
+
+# 3. Compare with Previous (single iteration setup)
+m, b = 0, 0
+n = 2
+learning_rate = 0.01
+iterations = 1
+```[cite: 1, 2, 3, 4, 5, 6, 7]
 
 ## 34. Multiple Regression Coefficients in Matrix Form
 
