@@ -1,5 +1,80 @@
 # Multiple Linear Regression: Partial Derivative
 
+## ধাপ ১: Cost Function
+
+আমরা জানি,
+
+J = (1/2n) Σ(i=1 to n) (ŷᵢ - yᵢ)²
+
+এখানে,
+
+- J = Cost Function
+- ŷᵢ = Predicted Value (অনুমানকৃত মান)
+- yᵢ = Actual Value (প্রকৃত মান)
+- n = মোট Data-এর সংখ্যা
+- Σ = Summation (যোগফল)
+
+## ধাপ ২: Prediction Equation
+
+আমরা জানি,
+
+ŷᵢ = β₀ + β₁xᵢ
+
+## ধাপ ৩: Partial Derivative
+
+এখন Cost Function-কে β₁ অনুযায়ী Differentiation করব।
+
+∂J/∂β₁
+
+= ∂/∂β₁ [(1/2n) Σ(ŷᵢ - yᵢ)²]
+
+যেহেতু 1/2n একটি ধ্রুবক, তাই একে বাইরে রাখব।
+
+= (1/2n) Σ 2(ŷᵢ - yᵢ) × ∂/∂β₁ (ŷᵢ - yᵢ)
+
+এখন ২ এবং ২ কাটাকাটি হবে।
+
+= (1/n) Σ(ŷᵢ - yᵢ) × ∂/∂β₁ (ŷᵢ - yᵢ)
+
+## ধাপ ৪: Prediction Equation বসাই
+
+আমরা জানি,
+
+ŷᵢ = β₀ + β₁xᵢ
+
+সুতরাং,
+
+= (1/n) Σ(ŷᵢ - yᵢ) × ∂/∂β₁ (β₀ + β₁xᵢ - yᵢ)
+
+এখন একে একে Partial Derivative করব।
+
+১. β₀-এর Derivative = 0 (ধ্রুবক)
+
+২. β₁xᵢ-এর Derivative = xᵢ
+
+৩. yᵢ-এর Derivative = 0 (ধ্রুবক)
+
+তাহলে,
+
+= (1/n) Σ(ŷᵢ - yᵢ) × (0 + xᵢ - 0)
+
+= (1/n) Σ(ŷᵢ - yᵢ) × xᵢ
+
+## চূড়ান্ত উত্তর (Final Answer)
+
+∂J/∂β₁ = (1/n) Σ(i=1 to n) (ŷᵢ - yᵢ)xᵢ
+
+## গুরুত্বপূর্ণ বিষয়
+
+β₁ অনুযায়ী Partial Derivative করার সময়:
+
+- β₀ ধ্রুবক, তাই Derivative = 0।
+- β₁xᵢ-এর Derivative = xᵢ।
+- yᵢ ধ্রুবক, তাই Derivative = 0।
+
+তাই শেষ উত্তরে xᵢ পাওয়া যায়।
+
+
 ## 1. Mean Squared Error (MSE)
 
 Mean Squared Error (MSE) is the average of the squared differences between Actual Values and Predicted Values.
