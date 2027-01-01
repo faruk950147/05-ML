@@ -574,20 +574,7 @@ Suppose we want to predict house prices using two features:
 
 ## 21. Dataset & Goal
 
-House     Age     Size (sqft)     Price 
--------  -------  ----------      ------- 
- 1         5        1000          300000 
- 2         10       1200          350000 
- 3         15       1500          425000 
- 4         20       1800          500000 
- 5         25       2000          550000
- 6         8        1100          325000 
- 7         12       1400          400000 
- 8         18       1600          450000 
- 9         22       1900          525000 
- 10        30       2200          600000
 
-Goal: Predict the price of a new house with Age = 10 and Size = 1300. (See Section 29 for the worked prediction after deriving the model.)
 
 ## 22. Least Squares Method
 
