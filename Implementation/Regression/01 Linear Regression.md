@@ -543,55 +543,6 @@ The intercept is the predicted target when all input features are zero.
 
 # PART 3: MULTIPLE LINEAR REGRESSION
 
-## 20. What is Multiple Linear Regression?
-
-Multiple Linear Regression is a supervised machine learning algorithm used to predict a target value using two or more input features.
-
-Formula:
-
-y = b0 + b1x1 + b2x2 + ... + bnxn + ε
-
-Where:
-
-- y = Actual target
-- b0 = Intercept (Bias)
-- x1, x2, ..., xn = Input features
-- b1, b2, ..., bn = Coefficients / Weights
-- n = Total number of features
-- ε = Error term
-
-Prediction formula:
-
-ŷ = b0 + b1x1 + b2x2 + ... + bnxn
-
-Example:
-
-Suppose we want to predict house prices using two features:
-
-- Age -> Age of the house
-- Size -> Size of the house (sqft)
-- Price -> House price (Target)
-
-## 21. Dataset & Goal
-
-
-
-## 22. Least Squares Method
-
-Least Squares Method finds the best coefficients that minimize the sum of squared prediction errors.
-
-1. Prediction Formula: ŷ = b0 + b1x1 + b2x2
-   - Example (b0 = 100000, b1 = 2000, b2 = 300, x1 = 5, x2 = 1000):
-     ŷ = 100000 + (2000 × 5) + (300 × 1000) = 410000
-2. Residual: e = y - ŷ
-   - Example (y = 450000, ŷ = 410000): e = 450000 - 410000 = 40000
-3. Squared Error: e² = (y - ŷ)²
-   - Example: 40000² = 1600000000
-4. Sum of Squared Errors: SSE = Σ(y - ŷ)²
-   - Example (errors 40000, 30000, 50000): SSE = 1600000000 + 900000000 + 2500000000 = 5000000000
-5. Substitute Prediction Formula:
-   SSE = Σ(y - b0 - b1x1 - b2x2)²
-6. Goal: Minimize SSE with respect to b0, b1, b2.
 
 ## 23. Mathematical Derivation Using Partial Derivatives
 
